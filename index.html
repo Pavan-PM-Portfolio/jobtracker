@@ -518,6 +518,22 @@ body.signed-out .rail, body.signed-out .topbar, body.signed-out .drawer, body.si
 .acct-item .ms { font-size: 20px; color: var(--fg-2); }
 [hidden] { display: none !important; }
 
+/* ---------- Progress, To do, Drive links ---------- */
+.stat .v small.of { font-size: 18px; color: var(--fg-3); margin-left: 2px; }
+.funnel { display: flex; flex-direction: column; gap: 14px; }
+.frow2 { display: grid; grid-template-columns: 150px minmax(0, 1fr) 40px; gap: 12px; align-items: center; }
+.frow2 .fl { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font); font-weight: 500; font-size: 14px; color: var(--fg-2); }
+.frow2 .fl .ms { font-size: 18px; }
+.frow2 .bar { height: 10px; border-radius: 5px; }
+.frow2 b { text-align: right; font-family: var(--font); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .frow2 { grid-template-columns: 110px minmax(0, 1fr) 32px; } }
+.doclink { display: inline-flex; align-items: center; gap: 4px; margin: 0 10px 4px 0; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.doclink .ms { font-size: 16px; }
+table.apps tr.queued td { background: color-mix(in srgb, var(--info-bg) 40%, transparent); }
+.chip.st-queued, .stsel.st-queued { background: var(--info-bg); color: var(--info); }
+.tick input { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+.list-row.done .t { color: var(--fg-3); text-decoration: line-through; }
+
 </style>
 </head>
 <body>
@@ -916,8 +932,10 @@ window.SEED.candidates = {
   'use strict';
   const SEED = window.SEED;
   const CFG = window.APP_CONFIG || {};
-  const STATUSES = ['Ready to submit', 'Submit now', 'Needs you', 'Applied', 'Shortlisted', 'Interview', 'Offer', 'Rejected'];
+  const STATUSES = ['Queued', 'Ready to submit', 'Submit now', 'Needs you', 'Applied', 'Shortlisted', 'Interview', 'Offer', 'Rejected'];
   const WAITING = ['Ready to submit', 'Needs you'];
+  const NOT_APPLIED = ['Ready to submit', 'Needs you', 'Submit now', 'Queued'];
+  const DAILY_LIMIT = 25;
   const PREP_STATUSES = ['To apply', 'Applied', 'Interviewing', 'Offer', 'Rejected', 'Closed'];
   const DEFAULT_CHECKS = ['Read the job description and highlight 5 keywords', 'Research the company on LinkedIn and its website', 'Re-read the exact resume that was sent', 'Prepare 3 STAR stories with numbers', 'Practise "Tell me about yourself" in under 2 minutes', 'Prepare questions to ask', 'Decide salary range and notice period answer'];
 
@@ -948,7 +966,7 @@ window.SEED.candidates = {
   };
   function readLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function writeLS(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
-  const D = () => state.d[state.cand] || (state.d[state.cand] = { apps: [], skipped: [], runs: [], companies: [], jobs: [], progress: {}, loaded: false });
+  const D = () => state.d[state.cand] || (state.d[state.cand] = { apps: [], skipped: [], runs: [], companies: [], jobs: [], progress: {}, actions: [], loaded: false });
   const C = () => state.candidates[state.cand] || SEED.candidates[state.cand];
   const who = () => (C() && C().short) || 'you';
   const prog = (id) => { const d = D(); if (!d.progress[id]) d.progress[id] = { checks: {}, notes: '', known: {} }; return d.progress[id]; };
@@ -997,24 +1015,26 @@ window.SEED.candidates = {
   }
 
   async function loadCand(cand) {
-    const d = state.d[cand] || (state.d[cand] = { apps: [], skipped: [], runs: [], companies: [], jobs: [], progress: {}, loaded: false });
+    const d = state.d[cand] || (state.d[cand] = { apps: [], skipped: [], runs: [], companies: [], jobs: [], progress: {}, actions: [], loaded: false });
     if (state.mode !== 'live') {
       if (!d.loaded) { const s = SEED.candidates[cand]; d.jobs = clone(s.jobs); d.apps = demoApps(cand); d.runs = demoRuns(cand); d.companies = []; d.skipped = []; d.loaded = true; }
       return;
     }
     const q = (t, cols = '*') => sb.from(t).select(cols).eq('candidate', cand);
-    const [a, s, r, co, j, p] = await Promise.all([
+    const [a, s, r, co, j, p, ac] = await Promise.all([
       fetchAll(() => q('apps').order('date', { ascending: false })),
       fetchAll(() => q('skipped')),
       q('runs').order('started', { ascending: false }).limit(300),
       fetchAll(() => q('companies').order('fit_score', { ascending: false })),
       q('jobs').order('created_at', { ascending: false }),
-      q('progress')
+      q('progress'),
+      q('actions').order('date', { ascending: false })
     ]);
     d.apps = a; d.skipped = s; d.runs = (r.data || []);
     d.companies = co.map(x => Object.assign({ id: x.id, fit_score: x.fit_score }, x.data));
     d.jobs = (j.data || []).map(x => x.data);
     d.progress = {}; (p.data || []).forEach(x => { d.progress[x.job_id] = x.data; });
+    d.actions = (ac && ac.data) || [];
     d.loaded = true;
   }
   async function fetchAll(mk) { const out = []; for (let from = 0; ; from += 1000) { const { data, error } = await mk().range(from, from + 999); if (error) { toast('Could not load: ' + error.message); break; } out.push(...data); if (data.length < 1000) break; } return out; }
@@ -1090,9 +1110,9 @@ window.SEED.candidates = {
   const NAV = [
     { id: 'home', label: 'Dashboard', ic: 'space_dashboard' },
     { id: 'applications', label: 'Applications', ic: 'send' },
+    { id: 'todo', label: 'To do', ic: 'checklist' },
+    { id: 'progress', label: 'Progress', ic: 'insights' },
     { id: 'interviews', label: 'Interviews', ic: 'forum' },
-    { id: 'companies', label: 'Companies', ic: 'apartment' },
-    { id: 'runs', label: 'Runs', ic: 'autorenew' },
     { id: 'skipped', label: 'Skipped', ic: 'block' },
     { id: 'prep', label: 'Prep library', ic: 'school' },
     { id: 'documents', label: 'Documents', ic: 'description' },
@@ -1104,7 +1124,7 @@ window.SEED.candidates = {
       <header class="appbar" id="appbar"><div class="row bar-inner">
         <button class="icon-btn menu-btn" id="menuBtn" title="Open menu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
         <a class="brand" href="#home" aria-label="Job Hunt Desk home"><span class="logo"><span>J</span></span><b>Job Hunt Desk</b></a>
-        <label class="search" for="q">${icon('search')}<input id="q" type="search" placeholder="Search applications, companies, interviews" autocomplete="off"></label>
+        <label class="search" for="q">${icon('search')}<input id="q" type="search" placeholder="Search applications and interviews" autocomplete="off"></label>
         <div class="spacer"></div>
         <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">${icon('refresh')}</button>
         <button class="icon-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme">${icon('dark_mode')}</button>
@@ -1127,7 +1147,7 @@ window.SEED.candidates = {
           <footer class="site"><div class="wrap">
             <div class="cols">
               <div><a class="brand" href="#home"><span class="logo"><span>J</span></span><b>Job Hunt Desk</b></a><p style="margin-top:12px;max-width:44ch">Every application, run and interview in Shreya’s job hunt, in one place. Claude adds new rows through the Import page after each run.</p></div>
-              <div><h4>Track</h4><ul><li><a href="#applications">Applications</a></li><li><a href="#runs">Runs</a></li><li><a href="#skipped">Skipped</a></li></ul></div>
+              <div><h4>Track</h4><ul><li><a href="#applications">Applications</a></li><li><a href="#progress">Progress</a></li><li><a href="#todo">To do</a></li><li><a href="#skipped">Skipped</a></li></ul></div>
               <div><h4>Prepare</h4><ul><li><a href="#interviews">Interviews</a></li><li><a href="#prep">Prep library</a></li><li><a href="#documents">Documents</a></li></ul></div>
               <div><h4>Manage</h4><ul><li><a href="#import">Import</a></li><li><a href="#settings">Settings</a></li></ul></div>
             </div>
@@ -1141,7 +1161,7 @@ window.SEED.candidates = {
     $('#sideScrim').addEventListener('click', () => setDrawer(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
     window.addEventListener('hashchange', () => { setDrawer(false); render(); window.scrollTo(0, 0); });
-    $('#q').addEventListener('input', (e) => { state.ui.q = e.target.value.trim().toLowerCase(); const v = route().view; if (!['applications', 'companies', 'interviews', 'skipped'].includes(v)) location.hash = 'applications'; else render(); });
+    $('#q').addEventListener('input', (e) => { state.ui.q = e.target.value.trim().toLowerCase(); const v = route().view; if (!['applications', 'interviews', 'skipped'].includes(v)) location.hash = 'applications'; else render(); });
     $('#themeBtn').addEventListener('click', toggleTheme);
     const setAcct = (open) => { $('#acctMenu').hidden = !open; $('#avatarBtn').setAttribute('aria-expanded', String(open)); };
     $('#avatarBtn').addEventListener('click', (e) => { e.stopPropagation(); setAcct($('#acctMenu').hidden); });
@@ -1161,6 +1181,7 @@ window.SEED.candidates = {
   function route() {
     const h = (location.hash || '').replace(/^#/, '');
     if (h.startsWith('job-')) { const [id, tab] = h.slice(4).split('--'); return { view: 'job', id, tab: tab || 'overview' }; }
+    if (h === 'runs') return { view: 'progress' };
     return { view: NAV.some(n => n.id === h) ? h : 'home' };
   }
 
@@ -1170,7 +1191,7 @@ window.SEED.candidates = {
     if (state.mode === 'live' && !state.user) { main.innerHTML = viewSignIn(); bindSignIn(); renderChrome({ view: 'none' }); return; }
     if (state.mode === 'live' && !state.member) { main.innerHTML = `<div class="empty card">${icon('lock')}<p style="margin-top:8px;font-weight:500;color:var(--fg)">${esc(state.user.email)} is not on the member list</p><p>Ask the owner to add this email in Settings, or in the members table in Supabase.</p><button class="btn text" data-act="signout" style="margin-top:12px">Sign out</button></div>`; $$('#main [data-act="signout"]').forEach(b => b.addEventListener('click', signOut)); renderChrome({ view: 'none' }); return; }
     const r = route();
-    const views = { home: viewHome, applications: viewApps, interviews: viewInterviews, job: viewJob, companies: viewCompanies, runs: viewRuns, skipped: viewSkipped, prep: viewPrep, documents: viewDocuments, import: viewImport, settings: viewSettings };
+    const views = { home: viewHome, applications: viewApps, interviews: viewInterviews, job: viewJob, progress: viewProgress, todo: viewTodo, skipped: viewSkipped, prep: viewPrep, documents: viewDocuments, import: viewImport, settings: viewSettings };
     main.innerHTML = (state.mode === 'demo' ? `<div class="banner demo">${icon('science')}Preview with example data. Add your Supabase keys in config.js to use real data.</div>` : '') + (views[r.view] || viewHome)(r);
     document.body.classList.remove('signed-out'); renderChrome(r); bind(r);
   }
@@ -1180,7 +1201,7 @@ window.SEED.candidates = {
     $$('[data-cand]').forEach(b => b.addEventListener('click', async () => { if (b.dataset.cand === state.cand) return; state.cand = b.dataset.cand; writeLS('jhd:cand', state.cand); state.ui.sel = new Set(); if (!D().loaded) { $('#main').innerHTML = '<div class="empty">Loading...</div>'; await loadCand(state.cand); } render(); }));
     const d = D(); const st = stats();
     const badge = (id, v) => { const el = document.querySelector(`[data-badge="${id}"]`); if (el) el.textContent = v || ''; };
-    badge('applications', st.waiting ? `${st.applied} · ${st.waiting}!` : st.applied); badge('interviews', d.jobs.length); badge('companies', d.companies.length); badge('skipped', d.skipped.length);
+    badge('applications', st.waiting ? `${st.applied} · ${st.waiting}!` : st.applied); badge('interviews', d.jobs.length); badge('todo', st.todo || ''); { const el = document.querySelector('[data-badge="todo"]'); if (el) el.classList.toggle('warn', !!st.todo); } badge('skipped', d.skipped.length);
     $('#sideJobs').innerHTML = d.jobs.slice(0, 8).map(j => `<a class="side-job ${r.view === 'job' && r.id === j.id ? 'active' : ''}" href="#job-${esc(j.id)}"><span class="grow"><span class="nm">${esc(j.short || j.company)}</span><span class="tt">${esc(j.title)}</span></span><span class="sdot ${stCls(j.status)}" title="${esc(j.status)}"></span></a>`).join('') || '<p class="side-empty">No interviews yet</p>';
     const last = d.runs[0];
     $('#sideCard').innerHTML = `<div class="sp-top"><span class="ring sm" style="--p:${Math.min(100, st.today * 20)}"><b>${st.today}</b></span><div><div class="sp-t">Applied today</div><div class="sp-s">${st.week} in the last 7 days</div></div></div>
@@ -1196,10 +1217,12 @@ window.SEED.candidates = {
   /* ---------- shared bits ---------- */
   function stats() {
     const a = D().apps; const t = istDate(0), w = istDate(6);
-    const applied = a.filter(x => x.status !== 'Ready to submit' && x.status !== 'Needs you' && x.status !== 'Submit now');
-    return { applied: applied.length, today: applied.filter(x => day(x.date) === t).length, week: applied.filter(x => day(x.date) >= w).length, waiting: a.filter(x => WAITING.includes(x.status)).length, approved: a.filter(x => x.status === 'Submit now').length, interviews: a.filter(x => ['Shortlisted', 'Interview'].includes(x.status)).length, offers: a.filter(x => x.status === 'Offer').length, rejected: a.filter(x => x.status === 'Rejected').length };
+    const applied = a.filter(x => !NOT_APPLIED.includes(x.status));
+    const todo = (D().actions || []).filter(x => x.status !== 'Done').length;
+    const heard = applied.filter(x => ['Shortlisted', 'Interview', 'Offer', 'Rejected'].includes(x.status)).length;
+    return { todo, heard, queued: a.filter(x => x.status === 'Queued').length, applied: applied.length, today: applied.filter(x => day(x.date) === t).length, week: applied.filter(x => day(x.date) >= w).length, waiting: a.filter(x => WAITING.includes(x.status)).length + todo, approved: a.filter(x => x.status === 'Submit now').length, interviews: a.filter(x => ['Shortlisted', 'Interview'].includes(x.status)).length, positive: a.filter(x => ['Shortlisted', 'Interview', 'Offer'].includes(x.status)).length, offers: a.filter(x => x.status === 'Offer').length, rejected: a.filter(x => x.status === 'Rejected').length };
   }
-  function statusChip(s) { const ic = { 'Ready to submit': 'pending_actions', 'Submit now': 'task_alt', 'Needs you': 'front_hand', Applied: 'send', Shortlisted: 'star', Interview: 'forum', Offer: 'celebration', Rejected: 'block', 'To apply': 'schedule', Interviewing: 'forum', Closed: 'archive' }[s] || 'send'; const label = s === 'Needs you' ? 'Needs ' + who() : s; return `<span class="chip ${stCls(s)}">${icon(ic)}${esc(label)}</span>`; }
+  function statusChip(s) { const ic = { 'Ready to submit': 'pending_actions', 'Submit now': 'task_alt', 'Needs you': 'front_hand', Applied: 'send', Shortlisted: 'star', Interview: 'forum', Offer: 'celebration', Rejected: 'block', 'To apply': 'schedule', Queued: 'bookmark_added', Interviewing: 'forum', Closed: 'archive' }[s] || 'send'; const label = s === 'Needs you' ? 'Needs ' + who() : s; return `<span class="chip ${stCls(s)}">${icon(ic)}${esc(label)}</span>`; }
   function emptyBox(title, how, boxed) { return `<div class="empty ${boxed ? 'card' : ''}" style="grid-column:1/-1">${icon('inbox')}<p style="margin-top:8px;font-weight:500;color:var(--fg)">${esc(title)}</p><p style="margin-top:4px">${esc(how)}</p></div>`; }
   function inRange(dateStr, range, from, to) {
     const d0 = day(dateStr); if (!d0) return range === 'all';
@@ -1214,7 +1237,7 @@ window.SEED.candidates = {
 
   function barChart(apps) {
     const days = []; for (let i = 13; i >= 0; i--) days.push(istDate(i));
-    const counts = days.map(dd => apps.filter(a => day(a.date) === dd && !WAITING.includes(a.status) && a.status !== 'Submit now').length);
+    const counts = days.map(dd => apps.filter(a => day(a.date) === dd && !NOT_APPLIED.includes(a.status)).length);
     const max = Math.max(1, ...counts); const W = 560, H = 150, pad = 22, bw = (W - pad * 2) / days.length;
     const bars = counts.map((c, i) => { const h = (c / max) * (H - 46); const x = pad + i * bw + 4; const y = H - 24 - h; return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 8).toFixed(1)}" height="${Math.max(h, c ? 2 : 0).toFixed(1)}" rx="4" class="${i === days.length - 1 ? 'cbar-today' : 'cbar'}"><title>${fmtDay(days[i])}: ${c}</title></rect>${c ? `<text x="${(x + (bw - 8) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" class="bar-v">${c}</text>` : ''}`; }).join('');
     const labels = days.map((dd, i) => (i % 2 === 1 || i === days.length - 1) ? `<text x="${(pad + i * bw + bw / 2).toFixed(1)}" y="${H - 6}" class="bar-l">${esc(fmtDay(dd))}</text>` : '').join('');
@@ -1233,9 +1256,9 @@ window.SEED.candidates = {
         <a class="btn tonal" href="#applications">${icon('list')}All applications</a></div>
       <div class="grid g-4" style="margin-bottom:24px">
         <a class="tonal-card stat linkcard" href="#applications"><span class="k">${icon('send')}Applied</span><span class="v">${st.applied}</span><span class="s">${st.week} in the last 7 days</span></a>
-        <a class="tonal-card stat linkcard ${st.waiting ? 'attn' : ''}" href="#applications"><span class="k">${icon('front_hand')}Waiting on ${esc(who())}</span><span class="v">${st.waiting}</span><span class="s">${st.approved ? st.approved + ' approved, submitting next run' : 'Ready to submit or needs a step'}</span></a>
+        <a class="tonal-card stat linkcard ${st.waiting ? 'attn' : ''}" href="${st.todo ? '#todo' : '#applications'}"><span class="k">${icon('front_hand')}Waiting on ${esc(who())}</span><span class="v">${st.waiting}</span><span class="s">${st.todo ? st.todo + ' from email: tests, forms, replies' : 'Steps only she can do'}</span></a>
         <a class="tonal-card stat linkcard" href="#interviews"><span class="k">${icon('forum')}Interviews</span><span class="v">${st.interviews}</span><span class="s">${st.offers} offers · ${st.rejected} rejected</span></a>
-        <a class="tonal-card stat linkcard" href="#runs"><span class="k">${icon('autorenew')}Last run</span><span class="v">${last ? (Number(last.applied) || 0) : '-'}</span><span class="s">${last ? (last.chrome_ok === false ? 'Chrome not reachable' : 'applied · ' + esc(fmtWhen(last.started))) : 'No runs yet'}</span></a>
+        <a class="tonal-card stat linkcard" href="#progress"><span class="k">${icon('today')}Today</span><span class="v">${st.today}<small class="of">/${DAILY_LIMIT}</small></span><span class="s">${st.queued ? st.queued + ' saved for the next run' : (last ? 'Last run ' + esc(fmtWhen(last.started)) : 'No runs yet')}</span></a>
       </div>
       <div class="split"><div>
         <section class="section"><div class="row"><h2>Applications per day</h2><span class="eyebrow">Last 14 days</span></div><div class="card">${barChart(d.apps)}</div></section>
@@ -1243,8 +1266,8 @@ window.SEED.candidates = {
           <div class="card" style="padding:4px 8px">${d.apps.slice(0, 6).map(a => `<div class="app-row mini"><div class="app-main"><div class="t">${esc(a.role)}</div><div class="s">${esc(a.company)} · ${esc(a.platform || 'Direct')} · ${esc(fmtWhen(a.date))}</div></div><div class="app-st">${statusChip(a.status)}</div></div>`).join('') || emptyBox('No applications yet', 'Rows appear here as soon as Claude imports them.')}</div></section>
       </div><aside class="section">
         <h2>Waiting on ${esc(who())}</h2>
-        <div class="card" style="padding:8px 14px">${waiting.map(a => `<div class="list-row"><span class="step-ic">${icon(a.status === 'Needs you' ? 'front_hand' : 'pending_actions')}</span><div class="grow"><div class="t">${esc(a.company)}</div><div class="s">${esc(a.role)}${a.note ? ' · ' + esc(a.note) : ''}</div>
-          <div class="row-acts">${a.status === 'Ready to submit' ? `<button class="btn tonal small" data-approve="${esc(a.id)}">${icon('task_alt')}Approve</button>` : ''}${safeUrl(a.url) ? `<a class="btn text small" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Open${icon('open_in_new')}</a>` : ''}</div></div></div>`).join('') || '<div class="empty" style="padding:24px 8px">All clear.</div>'}</div>
+        <div class="card" style="padding:8px 14px">${(d.actions || []).filter(x => x.status !== 'Done').slice(0, 5).map(x => `<div class="list-row"><span class="step-ic">${icon('mail')}</span><div class="grow"><div class="t">${esc(x.company || 'Email')}</div><div class="s">${esc(x.step)}${x.due ? ' · due ' + esc(fmtWhen(x.due)) : ''}</div><div class="row-acts"><a class="btn text small" href="#todo">To do</a>${safeUrl(x.link) ? `<a class="btn text small" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">Open${icon('open_in_new')}</a>` : ''}</div></div></div>`).join('')}${waiting.map(a => `<div class="list-row"><span class="step-ic">${icon(a.status === 'Needs you' ? 'front_hand' : 'pending_actions')}</span><div class="grow"><div class="t">${esc(a.company)}</div><div class="s">${esc(a.role)}${a.note ? ' · ' + esc(a.note) : ''}</div>
+          <div class="row-acts">${a.status === 'Ready to submit' ? `<button class="btn tonal small" data-approve="${esc(a.id)}">${icon('task_alt')}Approve</button>` : ''}${safeUrl(a.url) ? `<a class="btn text small" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Open${icon('open_in_new')}</a>` : ''}</div></div></div>`).join('') || ((d.actions || []).some(x => x.status !== 'Done') ? '' : '<div class="empty" style="padding:24px 8px">All clear.</div>')}</div>
         <h2>Interviews</h2>
         <div class="card" style="padding:8px 14px">${upcoming.map(j => `<a class="list-row" href="#job-${esc(j.id)}" style="color:inherit"><span class="step-ic">${icon('forum')}</span><div class="grow"><div class="t">${esc(j.short || j.company)}</div><div class="s">${esc(j.title)}</div></div>${statusChip(j.status)}</a>`).join('') || '<div class="empty" style="padding:24px 8px">No interviews yet. Move an application to Shortlisted to start prep.</div>'}</div>
         ${c && c.profile && c.profile.targets ? `<div class="tonal-card" style="font-size:14px;color:var(--fg-2)"><div class="eyebrow" style="margin-bottom:6px">Targets</div>${esc(c.profile.targets)}</div>` : ''}
@@ -1275,17 +1298,17 @@ window.SEED.candidates = {
           ${u.q ? `<span class="chip neutral">${icon('search')}"${esc(u.q)}"<button class="x" data-act="clearq" aria-label="Clear search">${icon('close')}</button></span>` : ''}</div>
       </div>
       <div class="sumrow">
-        <span><b>${list.length}</b> shown</span><span><b>${cnt(a => !WAITING.includes(a.status) && a.status !== 'Submit now')}</b> applied</span><span><b>${cnt(a => WAITING.includes(a.status))}</b> waiting</span><span><b>${cnt(a => ['Shortlisted', 'Interview'].includes(a.status))}</b> interviews</span><span><b>${cnt(a => a.status === 'Offer')}</b> offers</span><span><b>${cnt(a => a.status === 'Rejected')}</b> rejected</span>
+        <span><b>${list.length}</b> shown</span><span><b>${cnt(a => !NOT_APPLIED.includes(a.status))}</b> applied</span><span><b>${cnt(a => a.status === 'Queued')}</b> saved for next run</span><span><b>${cnt(a => WAITING.includes(a.status))}</b> waiting</span><span><b>${cnt(a => ['Shortlisted', 'Interview'].includes(a.status))}</b> interviews</span><span><b>${cnt(a => a.status === 'Offer')}</b> offers</span><span><b>${cnt(a => a.status === 'Rejected')}</b> rejected</span>
       </div>
       ${sel.size ? `<div class="bulk">${icon('check_box')}<b>${sel.size}</b> selected<div class="spacer"></div><select class="select" id="bulkStatus" aria-label="Set status for selected">${STATUSES.map(s => `<option ${s === 'Submit now' ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select><button class="btn filled small" data-act="bulk">Set status</button><button class="btn text small" data-act="unsel">Clear</button></div>` : ''}
       <div class="tablewrap card"><table class="apps">
-        <thead><tr><th class="ck"><input type="checkbox" id="ckAll" aria-label="Select all shown" ${list.length && list.every(a => sel.has(a.id)) ? 'checked' : ''}></th><th>Date</th><th>Role</th><th>Platform</th><th>Resume</th><th>Status</th><th>Note</th><th></th></tr></thead>
-        <tbody>${list.map(a => { const url = safeUrl(a.url); const linked = D().jobs.find(j => j.appId === a.id); return `<tr class="${WAITING.includes(a.status) ? 'wait' : ''}">
+        <thead><tr><th class="ck"><input type="checkbox" id="ckAll" aria-label="Select all shown" ${list.length && list.every(a => sel.has(a.id)) ? 'checked' : ''}></th><th>Date</th><th>Role</th><th>Platform</th><th>Documents</th><th>Status</th><th>Note</th><th></th></tr></thead>
+        <tbody>${list.map(a => { const url = safeUrl(a.url); const linked = D().jobs.find(j => j.appId === a.id); return `<tr class="${WAITING.includes(a.status) ? 'wait' : a.status === 'Queued' ? 'queued' : ''}">
           <td class="ck"><input type="checkbox" data-sel="${esc(a.id)}" aria-label="Select ${esc(a.company)}" ${sel.has(a.id) ? 'checked' : ''}></td>
           <td class="date">${esc(fmtWhen(a.date))}</td>
           <td><div class="t">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</div><div class="s">${esc(a.company)}${a.location ? ' · ' + esc(a.location) : ''}</div></td>
           <td><span class="chip neutral">${esc(a.platform || 'Direct')}</span></td>
-          <td class="res">${esc(a.resume || '')}</td>
+          <td class="res">${docLinks(a)}</td>
           <td><select class="stsel ${stCls(a.status)}" data-status="${esc(a.id)}" aria-label="Status for ${esc(a.company)}">${STATUSES.map(s => `<option ${s === a.status ? 'selected' : ''} value="${esc(s)}">${esc(s === 'Needs you' ? 'Needs ' + who() : s)}</option>`).join('')}${STATUSES.includes(a.status) ? '' : `<option selected>${esc(a.status)}</option>`}</select></td>
           <td class="note">${esc(a.note || '')}</td>
           <td class="acts">${linked ? `<a class="btn text small" href="#job-${esc(linked.id)}--prep">Prep</a>` : `<button class="btn text small" data-prep="${esc(a.id)}" title="Create an interview prep page">${icon('school')}Prep</button>`}</td></tr>`; }).join('') || `<tr><td colspan="8">${emptyBox(all.length ? 'No applications match these filters' : 'No applications yet', all.length ? 'Try a wider date range or clear the filters.' : 'Claude adds rows through the Import page after each run.')}</td></tr>`}</tbody></table></div>`;
@@ -1311,7 +1334,7 @@ window.SEED.candidates = {
     const name = kind === 'resume' ? j.resume : j.coverLetter; const ref = kind === 'resume' ? j.resumeUrl : j.coverUrl; const label = kind === 'resume' ? 'Resume' : 'Cover letter';
     if (ref && ref.startsWith('storage:')) return { ref, label, file: 'Uploaded file' };
     if (ref && safeUrl(ref)) return { pdf: safeUrl(ref), label, file: 'Linked file' };
-    if (name && /^[\w-]+$/.test(name)) return { pdf: `docs/${name}.pdf`, img: `docs/${name}.png`, label, file: name + '.pdf' };
+    if (name && /^[\w-]+$/.test(name)) return { label, file: name + '.pdf', missing: true };
     if (name) return { label, file: name, nofile: true };
     return null;
   }
@@ -1349,13 +1372,13 @@ window.SEED.candidates = {
   }
   function docBlock(j, kind) {
     const d = docInfo(j, kind); const label = kind === 'resume' ? 'Resume' : 'Cover letter';
-    const up = state.mode === 'live' ? `<label class="btn outlined small" for="up-${kind}">${icon('upload')}${d ? 'Replace' : 'Upload PDF'}</label><input type="file" id="up-${kind}" accept="application/pdf" data-upload="${kind}" hidden>` : '';
+    const up = '';
     if (!d) return `<div class="doc"><div class="paper blank">${icon('note_add')}</div><div class="row"><h3>${label}</h3>${up}</div></div>`;
-    const open = d.ref ? `<button class="btn tonal small" data-open="${esc(d.ref)}">${icon('open_in_new')}Open PDF</button>` : d.pdf ? `<a class="btn tonal small" href="${esc(d.pdf)}" target="_blank" rel="noopener">${icon('open_in_new')}Open PDF</a>` : '';
-    return `<div class="doc"><div class="paper">${d.img ? `<img src="${esc(d.img)}" alt="${label}, page 1">` : `<div class="blank">${icon('picture_as_pdf')}<span>${esc(d.file)}</span></div>`}</div>
+    const open = d.missing ? `<span class="s">Not in Drive yet</span>` : d.ref ? `<button class="btn tonal small" data-open="${esc(d.ref)}">${icon('open_in_new')}Open PDF</button>` : d.pdf ? `<a class="btn tonal small" href="${esc(d.pdf)}" target="_blank" rel="noopener">${icon('open_in_new')}Open in Drive</a>` : '';
+    return `<div class="doc"><div class="paper">${d.img ? `<img src="${esc(d.img)}" alt="${label}, page 1">` : `<div class="blank">${icon(d.pdf ? 'add_to_drive' : 'picture_as_pdf')}<span>${esc(d.pdf ? 'Google Drive' : d.file)}</span></div>`}</div>
       <div class="row"><div><h3>${label}</h3><div class="sub">${esc(d.file)}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${open}${up}</div></div></div>`;
   }
-  function tDocs(j) { return `<div class="banner" style="margin-bottom:20px">${icon('info')}Keep the exact files that were sent, so prep matches what the recruiter has.</div><div class="grid g-2" style="max-width:900px">${docBlock(j, 'resume')}${docBlock(j, 'cover')}</div>`; }
+  function tDocs(j) { return `<div class="banner" style="margin-bottom:20px">${icon('info')}<span style="flex:1">The exact files that were sent, kept in ${esc(who())}’s Google Drive.</span>${safeUrl(j.folderUrl) ? `<a class="btn tonal small" href="${esc(safeUrl(j.folderUrl))}" target="_blank" rel="noopener">${icon('folder_open')}Open folder</a>` : ''}</div><div class="grid g-2" style="max-width:900px">${docBlock(j, 'resume')}${docBlock(j, 'cover')}</div>`; }
   function storyCard(id) { const s = story(id); if (!s) return ''; return `<details class="qa"><summary>${icon('auto_stories')}<span class="q">${esc(s.title)}</span>${icon('expand_more', 'exp')}</summary><div class="body"><div class="star">${[['S', s.s], ['T', s.t], ['A', s.a], ['R', s.r]].map(([l, t]) => `<span class="l">${l}</span><p>${esc(t)}</p>`).join('')}</div></div></details>`; }
   function tPrep(j) {
     return `<div class="split"><div>
@@ -1395,36 +1418,6 @@ window.SEED.candidates = {
 
   const FAM = { 1: 'Customer Success', 2: 'Operations', 3: 'Partnerships', 4: 'Inside Sales', 5: 'Talent Acquisition', 6: 'Finance', 7: 'Growth Ops' };
   const famName = (f) => FAM[f] || String(f);
-  function viewCompanies() {
-    const q = state.ui.q; const all = D().companies; const fams = [...new Set(all.flatMap(c => c.families || []))].map(String);
-    const f = state.ui.coFam;
-    const list = all.filter(c => (f === 'All' || (c.families || []).map(String).includes(f)) && (!q || [c.name, c.sector, (c.hubs || []).join(' ')].join(' ').toLowerCase().includes(q)));
-    return `<div class="page-head"><div><h1>Companies</h1><p>Employers worth targeting, ranked by fit. Each run starts from the top.</p></div><span class="chip neutral">${icon('apartment')}${all.length} companies</span></div>
-      ${fams.length ? `<div class="chips" style="margin-bottom:16px">${['All', ...fams].map(n => `<button class="filter-chip ${f === n ? 'on' : ''}" data-fam="${esc(n)}">${f === n ? icon('check') : ''}${esc(n === 'All' ? 'All' : famName(n))}</button>`).join('')}</div>` : ''}
-      <div class="grid g-2">${list.map(c => `<div class="card co-card">
-        <div class="co-head"><span class="rank">${all.indexOf(c) + 1}</span><div class="grow"><h3>${esc(c.name)}</h3><div class="s">${esc(c.sector || '')}${(c.hubs || []).length ? ' · ' + esc(c.hubs.join(', ')) : ''}</div></div><span class="score" title="Fit score">${Number(c.fit_score) || 0}</span></div>
-        ${c.fit_reason ? `<p class="why">${esc(c.fit_reason)}</p>` : ''}
-        <div class="chips">${(c.families || []).map(n => `<span class="chip neutral">${esc(famName(n))}</span>`).join('')}</div>
-        ${(c.example_roles || []).length ? `<ul class="roles">${c.example_roles.slice(0, 3).map(r => `<li>${safeUrl(r.url) ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.city ? ` <span class="s">${esc(r.city)}</span>` : ''}</li>`).join('')}</ul>` : ''}
-        ${c.signals ? `<p class="sig">${icon('trending_up')}${esc(c.signals)}</p>` : ''}
-        <div class="co-foot"><span class="s">${esc(c.ats || 'ATS unknown')}${c.account_needed ? ' · account needed' : ''}</span>${safeUrl(c.careers_url) ? `<a class="btn text small" href="${esc(safeUrl(c.careers_url))}" target="_blank" rel="noopener">Careers${icon('open_in_new')}</a>` : ''}</div></div>`).join('') || emptyBox('No companies yet', 'The research list appears here once it is imported.', true)}</div>`;
-  }
-
-  function viewRuns() {
-    const u = state.ui; const runs = D().runs.filter(r => inRange(r.started, u.runRange));
-    const applied = runs.reduce((s, r) => s + (Number(r.applied) || 0), 0); const zero = runs.filter(r => !Number(r.applied) && r.chrome_ok !== false).length; const down = runs.filter(r => r.chrome_ok === false).length;
-    const chip = (r) => r.chrome_ok === false ? `<span class="chip st-rejected">${icon('wifi_off')}Chrome not reachable</span>` : (Number(r.applied) > 0 ? `<span class="chip st-offer">${icon('check_circle')}${Number(r.applied)} applied</span>` : `<span class="chip st-needs-you">${icon('error')}0 applied</span>`);
-    return `<div class="page-head"><div><h1>Runs</h1><p>Each scheduled search-and-apply run, with what it found and why it applied to nothing when that happens.</p></div></div>
-      <div class="chips" style="margin-bottom:16px">${RANGES.filter(r => r[0] !== 'custom').map(([k, l]) => `<button class="filter-chip ${u.runRange === k ? 'on' : ''}" data-runrange="${k}">${u.runRange === k ? icon('check') : ''}${l}</button>`).join('')}</div>
-      <div class="grid g-4" style="margin-bottom:20px">
-        <div class="tonal-card stat"><span class="k">${icon('autorenew')}Runs</span><span class="v">${runs.length}</span><span class="s">In this range</span></div>
-        <div class="tonal-card stat"><span class="k">${icon('send')}Applied</span><span class="v">${applied}</span><span class="s">${runs.length ? (applied / runs.length).toFixed(1) + ' per run' : '-'}</span></div>
-        <div class="tonal-card stat ${zero ? 'attn' : ''}"><span class="k">${icon('error')}Zero runs</span><span class="v">${zero}</span><span class="s">Chrome fine, nothing applied</span></div>
-        <div class="tonal-card stat"><span class="k">${icon('wifi_off')}Chrome down</span><span class="v">${down}</span><span class="s">Laptop asleep or Chrome closed</span></div>
-      </div>
-      <div class="card" style="padding:4px 8px">${runs.map(r => `<div class="app-row"><div class="app-main"><div class="t">${esc(fmtWhen(r.started))}</div><div class="s">${Number(r.searches_done) || 0} searches · ${Number(r.new_jobs_seen) || 0} new jobs seen · ${Number(r.skipped) || 0} skipped · ${Number(r.needs_you) || 0} need ${esc(who())}</div>${r.reason_if_zero ? `<div class="note">${esc(r.reason_if_zero)}</div>` : ''}</div><div class="app-st">${chip(r)}</div></div>`).join('') || emptyBox('No runs in this range', 'Each scheduled run logs itself here.')}</div>`;
-  }
-
   function viewSkipped() {
     const q = state.ui.q; const list = D().skipped.filter(x => !q || [x.company, x.role, x.why].join(' ').toLowerCase().includes(q)).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     return `<div class="page-head"><div><h1>Skipped</h1><p>Jobs reviewed once and ruled out, with the reason. Runs never look at these again.</p></div><span class="chip neutral">${icon('block')}${D().skipped.length}</span></div>
@@ -1445,12 +1438,54 @@ window.SEED.candidates = {
       </aside></div>`;
   }
 
+  function docLinks(a) {
+    const L = (u, ic, t) => safeUrl(u) ? `<a class="doclink" href="${esc(safeUrl(u))}" target="_blank" rel="noopener" title="${t}">${icon(ic)}${t}</a>` : '';
+    const out = L(a.resume_url, 'description', 'Resume') + L(a.cover_url, 'mail', 'Cover') + L(a.folder_url, 'folder_open', 'Folder');
+    return out || `<span class="s">${esc(a.resume || '')}</span>`;
+  }
+  function driveRoot() { const p = (C() && C().profile) || {}; return safeUrl(p.drive) || ''; }
   function viewDocuments() {
-    const items = []; D().jobs.forEach(j => ['resume', 'cover'].forEach(k => { const d = docInfo(j, k); if (d) items.push({ j, d }); }));
-    const resumes = [...new Set(D().apps.map(a => a.resume).filter(Boolean))];
-    return `<div class="page-head"><div><h1>Documents</h1><p>Interview files, plus every tailored resume sent with an application.</p></div></div>
-      <section class="section"><h2>Interview files</h2><div class="grid g-4">${items.map(({ j, d }) => `<div class="doc"><a class="paper" href="#job-${esc(j.id)}--documents">${d.img ? `<img src="${esc(d.img)}" alt="${d.label} for ${esc(j.short || j.company)}" loading="lazy">` : `<div class="blank">${icon('picture_as_pdf')}</div>`}</a><div><h3>${d.label}</h3><div class="sub">${esc(j.short || j.company)}</div></div></div>`).join('') || emptyBox('No interview files yet', 'Files appear here once an interview page has them.', true)}</div></section>
-      <section class="section"><h2>Resumes sent</h2><p style="color:var(--fg-3);font-size:14px">Saved on the Mac in Downloads, in the Dedicated folder, under these names.</p><div class="card" style="padding:4px 12px">${resumes.slice(0, 200).map(r => `<div class="list-row">${icon('picture_as_pdf')}<div class="grow"><div class="t">${esc(r)}</div><div class="s">${D().apps.filter(a => a.resume === r).map(a => esc(a.company)).slice(0, 3).join(', ')}</div></div></div>`).join('') || '<div class="empty">None yet</div>'}</div></section>`;
+    const byCo = {}; D().jobs.forEach(j => { const k = j.short || j.company; byCo[k] = byCo[k] || { name: k, folder: j.folderUrl, resume: j.resumeUrl, cover: j.coverUrl, when: '' }; });
+    D().apps.forEach(a => { if (!a.folder_url && !a.resume_url) return; const k = a.company; const o = byCo[k] || (byCo[k] = { name: k }); o.folder = o.folder || a.folder_url; o.resume = o.resume || a.resume_url; o.cover = o.cover || a.cover_url; o.role = o.role || a.role; o.when = o.when || a.date; });
+    const rows = Object.values(byCo).sort((x, y) => String(y.when || '').localeCompare(String(x.when || '')) || x.name.localeCompare(y.name));
+    const L = (u, ic, t) => safeUrl(u) ? `<a class="btn text small" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${icon(ic)}${t}</a>` : '';
+    const root = driveRoot();
+    return `<div class="page-head"><div><h1>Documents</h1><p>Every tailored resume and cover letter, one Google Drive folder per company. One click opens the file.</p></div>${root ? `<a class="btn filled" href="${esc(root)}" target="_blank" rel="noopener">${icon('add_to_drive')}Open Drive folder</a>` : ''}</div>
+      <div class="card" style="padding:4px 12px">${rows.map(o => `<div class="list-row"><span class="step-ic">${icon('folder')}</span><div class="grow"><div class="t">${esc(o.name)}</div><div class="s">${esc(o.role || '')}</div></div><div class="row-acts" style="margin:0">${L(o.resume, 'description', 'Resume')}${L(o.cover, 'mail', 'Cover letter')}${L(o.folder, 'folder_open', 'Folder')}</div></div>`).join('') || emptyBox('No documents yet', 'Each application adds its company folder here.')}</div>`;
+  }
+
+  function viewTodo() {
+    const all = (D().actions || []).slice().sort((x, y) => (x.status === 'Done') - (y.status === 'Done') || String(x.due || '9').localeCompare(String(y.due || '9')));
+    const open = all.filter(x => x.status !== 'Done'); const done = all.filter(x => x.status === 'Done');
+    const row = (x) => `<div class="list-row ${x.status === 'Done' ? 'done' : ''}"><label class="tick"><input type="checkbox" data-done="${esc(x.id)}" ${x.status === 'Done' ? 'checked' : ''} aria-label="Mark done"></label><div class="grow"><div class="t">${esc(x.step)}</div><div class="s">${esc(x.company || '')}${x.role ? ' · ' + esc(x.role) : ''}${x.due ? ' · due ' + esc(fmtWhen(x.due)) : ''}${x.date ? ' · from email ' + esc(fmtDay(x.date)) : ''}</div></div>${safeUrl(x.link) ? `<a class="btn tonal small" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">Open${icon('open_in_new')}</a>` : ''}</div>`;
+    return `<div class="page-head"><div><h1>To do</h1><p>Steps only ${esc(who())} can take, picked up from her email: assessments, screening forms, interview slots and replies. Tick one off when it is done.</p></div><span class="chip ${open.length ? 'st-needs-you' : 'neutral'}">${icon('checklist')}${open.length} open</span></div>
+      <div class="card" style="padding:4px 12px">${open.map(row).join('') || emptyBox('Nothing to do', 'The email check adds steps here as they arrive.')}</div>
+      ${done.length ? `<details class="qa" style="margin-top:16px"><summary><span class="q">Done (${done.length})</span>${icon('expand_more', 'exp')}</summary><div class="body" style="padding:0 12px 8px">${done.slice(0, 100).map(row).join('')}</div></details>` : ''}`;
+  }
+
+  function viewProgress() {
+    const d = D(); const st = stats(); const apps = d.apps.filter(a => !NOT_APPLIED.includes(a.status));
+    const pct = (n) => st.applied ? Math.round(n / st.applied * 100) + '%' : '-';
+    const last = d.runs[0]; const queued = d.apps.filter(a => a.status === 'Queued');
+    const funnel = [['Applied', st.applied, 'send'], ['Heard back', st.heard, 'mark_email_read'], ['Interviews', st.positive, 'forum'], ['Offers', st.offers, 'celebration']];
+    const fmax = Math.max(1, st.applied);
+    const today = apps.filter(a => day(a.date) === istDate(0));
+    return `<div class="page-head"><div><h1>Progress</h1><p>How the search is going: applications per day against the daily limit of ${DAILY_LIMIT}, and how many turn into replies and interviews.</p></div></div>
+      <div class="grid g-4" style="margin-bottom:24px">
+        <div class="tonal-card stat"><span class="k">${icon('today')}Applied today</span><span class="v">${st.today}<small class="of">/${DAILY_LIMIT}</small></span><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100, st.today / DAILY_LIMIT * 100)}%"></i></div></div>
+        <div class="tonal-card stat"><span class="k">${icon('date_range')}This week</span><span class="v">${st.week}</span><span class="s">${(st.week / 7).toFixed(1)} a day on average</span></div>
+        <div class="tonal-card stat"><span class="k">${icon('mark_email_read')}Response rate</span><span class="v">${pct(st.positive)}</span><span class="s">${st.positive} shortlisted or interviewing</span></div>
+        <a class="tonal-card stat linkcard" href="#applications"><span class="k">${icon('bookmark_added')}Saved for next run</span><span class="v">${st.queued}</span><span class="s">Good fits held over the daily limit</span></a>
+      </div>
+      <div class="split"><div>
+        <section class="section"><div class="row"><h2>Applications per day</h2><span class="eyebrow">Last 14 days</span></div><div class="card">${barChart(d.apps)}</div></section>
+        <section class="section"><h2>From application to offer</h2><div class="card funnel">${funnel.map(([l, n, ic]) => `<div class="frow2"><span class="fl">${icon(ic)}${l}</span><div class="bar"><i style="width:${n / fmax * 100}%"></i></div><b>${n}</b></div>`).join('')}</div></section>
+      </div><aside class="section">
+        <h2>Today</h2>
+        <div class="card" style="padding:4px 12px">${today.slice(0, 25).map(a => `<div class="list-row"><div class="grow"><div class="t">${esc(a.company)}</div><div class="s">${esc(a.role)}</div></div><span class="s">${esc(String(a.date).slice(11, 16))}</span></div>`).join('') || '<div class="empty" style="padding:20px 8px">Nothing yet today.</div>'}</div>
+        ${queued.length ? `<h2>Up next</h2><div class="card" style="padding:4px 12px">${queued.slice(0, 8).map(a => `<div class="list-row"><div class="grow"><div class="t">${esc(a.company)}</div><div class="s">${esc(a.role)}</div></div>${safeUrl(a.url) ? `<a class="icon-btn" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" aria-label="Open posting">${icon('open_in_new')}</a>` : ''}</div>`).join('')}</div>` : ''}
+        <div class="tonal-card" style="font-size:14px;color:var(--fg-2)">${icon('schedule')} ${last ? 'Last run ' + esc(fmtWhen(last.started)) + (last.chrome_ok === false ? ': Chrome was not reachable.' : ': ' + (Number(last.applied) || 0) + ' applied.' + (last.reason_if_zero && !Number(last.applied) ? ' ' + esc(last.reason_if_zero) : '')) : 'No runs yet.'}</div>
+      </aside></div>`;
   }
 
   function viewImport() {
@@ -1464,9 +1499,9 @@ window.SEED.candidates = {
         </div>
       </div><aside class="section">
         <div class="card section" style="gap:10px"><h3>What a batch can hold</h3><ul class="clean">
-          <li><b>candidate</b>: shreya (required)</li><li><b>apps</b>: id, date (IST), company, role, location, platform, url, resume, status, note</li>
+          <li><b>candidate</b>: shreya (required)</li><li><b>apps</b>: id, date (IST), company, role, location, platform, url, resume, resume_url, cover_url, folder_url, status (Queued, Applied, Needs you...), note</li>
           <li><b>runs</b>: id, started, finished, chrome_ok, searches_done, new_jobs_seen, applied, needs_you, skipped, reason_if_zero</li>
-          <li><b>skipped</b>: id, company, role, url, why</li><li><b>companies</b>: id, name, fit_score and the research fields</li>
+          <li><b>skipped</b>: id, company, role, url, why</li><li><b>actions</b>: id, step, company, role, due, link, source, status (Open or Done)</li>
           <li><b>jobs</b>: full interview prep pages</li><li><b>profile</b>, <b>stories</b>: replace the candidate’s profile or stories</li>
           <li><b>delete</b>: {"apps":[ids], "jobs":[ids]}</li></ul></div>
         <div class="card section" style="gap:10px"><h3>Statuses</h3><div class="chips">${STATUSES.map(statusChip).join('')}</div></div>
@@ -1493,7 +1528,7 @@ window.SEED.candidates = {
 </div>
       </div><aside class="section">
         <div class="card section" style="gap:10px"><h3>Backup</h3><p style="color:var(--fg-2);font-size:14px">Copy all of ${esc(who())}’s data as one JSON batch. Paste it on the Import page to restore.</p><button class="btn tonal" data-act="backup">${icon('content_copy')}Copy backup</button></div>
-        <div class="card"><dl class="kv"><dt>Storage</dt><dd>${state.mode === 'live' ? 'Supabase' : 'Preview data'}</dd><dt>Applications</dt><dd>${D().apps.length}</dd><dt>Interviews</dt><dd>${D().jobs.length}</dd><dt>Companies</dt><dd>${D().companies.length}</dd><dt>Runs</dt><dd>${D().runs.length}</dd></dl></div>
+        <div class="card"><dl class="kv"><dt>Storage</dt><dd>${state.mode === 'live' ? 'Supabase' : 'Preview data'}</dd><dt>Applications</dt><dd>${D().apps.length}</dd><dt>Interviews</dt><dd>${D().jobs.length}</dd><dt>To do</dt><dd>${(D().actions || []).length}</dd><dt>Runs</dt><dd>${D().runs.length}</dd></dl></div>
       </aside></div>`;
   }
 
@@ -1558,26 +1593,27 @@ window.SEED.candidates = {
     const errs = []; if (!b || typeof b !== 'object' || Array.isArray(b)) return { errs: ['The batch must be one JSON object.'] };
     const cand = String(b.candidate || '').toLowerCase(); if (!state.candidates[cand] && !SEED.candidates[cand]) errs.push('candidate must be one of: ' + Object.keys(state.candidates).join(', '));
     const str = (v) => v == null ? null : String(v);
-    const apps = (b.apps || []).map((a, i) => { if (!a.id || !a.company || !a.role) errs.push(`apps[${i}] needs id, company and role`); return { candidate: cand, id: str(a.id), date: str(a.date) || istStamp(), company: str(a.company), role: str(a.role), location: str(a.location), platform: str(a.platform), url: str(a.url), resume: str(a.resume), status: normStatus(a.status), note: str(a.note), updated_at: new Date().toISOString() }; });
+    const apps = (b.apps || []).map((a, i) => { if (!a.id || !a.company || !a.role) errs.push(`apps[${i}] needs id, company and role`); return { candidate: cand, id: str(a.id), date: str(a.date) || istStamp(), company: str(a.company), role: str(a.role), location: str(a.location), platform: str(a.platform), url: str(a.url), resume: str(a.resume), resume_url: str(a.resume_url), cover_url: str(a.cover_url), folder_url: str(a.folder_url), status: normStatus(a.status), note: str(a.note), updated_at: new Date().toISOString() }; });
     const runs = (b.runs || []).map((r, i) => { if (!r.id) errs.push(`runs[${i}] needs id`); return { candidate: cand, id: str(r.id), started: str(r.started), finished: str(r.finished), chrome_ok: r.chrome_ok == null ? null : !!r.chrome_ok, searches_done: +r.searches_done || 0, new_jobs_seen: +r.new_jobs_seen || 0, applied: +r.applied || 0, needs_you: +r.needs_you || 0, skipped: +r.skipped || 0, reason_if_zero: str(r.reason_if_zero) }; });
     const skipped = (b.skipped || []).map((x, i) => { if (!x.id) errs.push(`skipped[${i}] needs id`); return { candidate: cand, id: str(x.id), company: str(x.company), role: str(x.role), url: str(x.url), why: str(x.why), date: str(x.date) || istStamp() }; });
     const companies = (b.companies || []).map((c, i) => { const id = str(c.id) || slug(c.name || ''); if (!id || !c.name) errs.push(`companies[${i}] needs name`); const data = Object.assign({}, c); delete data.id; return { candidate: cand, id, fit_score: +c.fit_score || 0, data, updated_at: new Date().toISOString() }; });
     const jobs = (b.jobs || []).map((j, i) => { if (!j.id || !j.title) errs.push(`jobs[${i}] needs id and title`); return { candidate: cand, id: str(j.id), data: j, updated_at: new Date().toISOString() }; });
     const progress = Object.entries(b.progress || {}).map(([k, v]) => ({ candidate: cand, job_id: k, data: v, updated_at: new Date().toISOString() }));
-    return { errs, cand, apps, runs, skipped, companies, jobs, progress, profile: b.profile, stories: b.stories, del: b.delete || {} };
+    const actions = (b.actions || []).map((x, i) => { if (!x.id || !x.step) errs.push(`actions[${i}] needs id and step`); return { candidate: cand, id: str(x.id), date: str(x.date) || istStamp(), company: str(x.company), role: str(x.role), step: str(x.step), due: str(x.due), link: str(x.link), source: str(x.source), app_id: str(x.app_id), status: x.status === 'Done' ? 'Done' : 'Open', updated_at: new Date().toISOString() }; });
+    return { errs, cand, apps, runs, skipped, companies, jobs, progress, actions, profile: b.profile, stories: b.stories, del: b.delete || {} };
   }
   async function runImport(dry) {
     const out = $('#import-result'); const set = (status, html) => { out.dataset.status = status; out.innerHTML = html; };
     let b; try { b = JSON.parse($('#import-json').value); } catch (e) { return set('error', `${icon('error')}Not valid JSON: ${esc(e.message)}`); }
     const n = normalizeBatch(b); if (n.errs.length) return set('error', `${icon('error')}<b>Nothing imported.</b><ul class="clean">${n.errs.slice(0, 12).map(e => `<li>${esc(e)}</li>`).join('')}</ul>`);
-    const summary = `${n.apps.length} applications, ${n.runs.length} runs, ${n.skipped.length} skipped, ${n.companies.length} companies, ${n.jobs.length} interviews${n.profile ? ', profile' : ''}${n.stories ? ', stories' : ''} for ${esc(n.cand)}`;
+    const summary = `${n.apps.length} applications, ${n.runs.length} runs, ${n.skipped.length} skipped, ${n.actions.length} to-dos, ${n.jobs.length} interviews${n.profile ? ', profile' : ''}${n.stories ? ', stories' : ''} for ${esc(n.cand)}`;
     if (dry) return set('ok', `${icon('fact_check')}Looks good: ${summary}. Press Import to save.`);
     if (state.mode !== 'live') return set('error', `${icon('error')}Connect Supabase before importing.`);
     set('working', `${icon('hourglass_top')}Importing ${summary}...`);
     { const patch = { id: n.cand, updated_at: new Date().toISOString() }; const cur = state.candidates[n.cand] || {}; const base = (SEED.candidates[n.cand] || {}); patch.short = cur.short || base.short || n.cand; patch.color = cur.color || base.color || null; patch.profile = cur.profile || {}; patch.stories = cur.stories || {}; if (n.profile) patch.profile = Object.assign({}, cur.profile || {}, n.profile); if (n.stories) patch.stories = n.stories; const r = await write('candidates', [patch], 'id'); if (r.error) return set('error', `${icon('error')}Profile not saved: ${esc(r.error.message)}`); }
-    const steps = [['apps', n.apps, 'candidate,id'], ['runs', n.runs, 'candidate,id'], ['skipped', n.skipped, 'candidate,id'], ['companies', n.companies, 'candidate,id'], ['jobs', n.jobs, 'candidate,id'], ['progress', n.progress, 'candidate,job_id']];
+    const steps = [['apps', n.apps, 'candidate,id'], ['runs', n.runs, 'candidate,id'], ['skipped', n.skipped, 'candidate,id'], ['companies', n.companies, 'candidate,id'], ['jobs', n.jobs, 'candidate,id'], ['progress', n.progress, 'candidate,job_id'], ['actions', n.actions, 'candidate,id']];
     for (const [t, rows, conflict] of steps) { if (!rows.length) continue; const r = await write(t, rows, conflict); if (r.error) return set('error', `${icon('error')}Stopped at ${t}: ${esc(r.error.message)}. Rows before this step were saved.`); }
-    for (const [t, ids] of Object.entries(n.del)) { if (!['apps', 'jobs', 'skipped', 'runs', 'companies'].includes(t) || !Array.isArray(ids) || !ids.length) continue; const { error } = await sb.from(t).delete().eq('candidate', n.cand).in('id', ids.map(String)); if (error) return set('error', `${icon('error')}Delete failed on ${t}: ${esc(error.message)}`); }
+    for (const [t, ids] of Object.entries(n.del)) { if (!['apps', 'jobs', 'skipped', 'runs', 'companies', 'actions'].includes(t) || !Array.isArray(ids) || !ids.length) continue; const { error } = await sb.from(t).delete().eq('candidate', n.cand).in('id', ids.map(String)); if (error) return set('error', `${icon('error')}Delete failed on ${t}: ${esc(error.message)}`); }
     await loadCandidates(); state.d[n.cand] && (state.d[n.cand].loaded = false); await loadCand(n.cand);
     set('ok', `${icon('check_circle')}<b>Imported</b> ${summary} at ${esc(istStamp())} IST.`);
     renderChrome(route());
@@ -1607,8 +1643,7 @@ window.SEED.candidates = {
       main.querySelector('[data-act="csv"]').addEventListener('click', () => { const cols = ['date', 'company', 'role', 'location', 'platform', 'status', 'resume', 'url', 'note']; const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; copy([cols.join(','), ...filteredApps().map(a => cols.map(c => q(a[c])).join(','))].join('\n')); });
       main.querySelectorAll('[data-prep]').forEach(b => b.addEventListener('click', () => { const a = D().apps.find(x => x.id === b.dataset.prep); if (a) openJobDialog(null, a); }));
     }
-    if (r.view === 'companies') main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { state.ui.coFam = b.dataset.fam; render(); }));
-    if (r.view === 'runs') main.querySelectorAll('[data-runrange]').forEach(b => b.addEventListener('click', () => { state.ui.runRange = b.dataset.runrange; render(); }));
+    if (r.view === 'todo') main.querySelectorAll('[data-done]').forEach(c => c.addEventListener('change', async () => { const x = (D().actions || []).find(y => y.id === c.dataset.done); if (!x) return; x.status = c.checked ? 'Done' : 'Open'; x.updated_at = new Date().toISOString(); const res = await write('actions', [Object.assign({}, x, { candidate: state.cand })], 'candidate,id'); toast(res.error ? 'Not saved: ' + res.error.message : (c.checked ? 'Marked done' : 'Reopened')); render(); }));
     if (r.view === 'import') {
       $('#import-run').addEventListener('click', () => runImport(false));
       $('#import-check').addEventListener('click', () => runImport(true));
