@@ -533,6 +533,10 @@ table.apps tr.queued td { background: color-mix(in srgb, var(--info-bg) 40%, tra
 .chip.st-queued, .stsel.st-queued { background: var(--info-bg); color: var(--info); }
 .tick input { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
 .list-row.done .t { color: var(--fg-3); text-decoration: line-through; }
+.addtodo { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px; margin-bottom: 14px; }
+.addtodo input { height: 40px; border: 1px solid var(--outline); border-radius: 20px; padding: 0 16px; background: var(--surface); outline: none; }
+.addtodo input:focus { border-color: var(--primary); }
+.addtodo #todoText { flex: 1; min-width: 200px; }
 
 </style>
 </head>
@@ -1445,8 +1449,8 @@ window.SEED.candidates = {
   }
   function driveRoot() { const p = (C() && C().profile) || {}; return safeUrl(p.drive) || ''; }
   function viewDocuments() {
-    const byCo = {}; D().jobs.forEach(j => { const k = j.short || j.company; byCo[k] = byCo[k] || { name: k, folder: j.folderUrl, resume: j.resumeUrl, cover: j.coverUrl, when: '' }; });
-    D().apps.forEach(a => { if (!a.folder_url && !a.resume_url) return; const k = a.company; const o = byCo[k] || (byCo[k] = { name: k }); o.folder = o.folder || a.folder_url; o.resume = o.resume || a.resume_url; o.cover = o.cover || a.cover_url; o.role = o.role || a.role; o.when = o.when || a.date; });
+    const byCo = {}; D().jobs.forEach(j => { const k = j.folderUrl || j.resumeUrl || (j.short || j.company); byCo[k] = byCo[k] || { name: j.short || j.company, role: j.title, folder: j.folderUrl, resume: j.resumeUrl, cover: j.coverUrl, when: '' }; });
+    D().apps.forEach(a => { if (!a.folder_url && !a.resume_url) return; const k = a.folder_url || a.resume_url; const o = byCo[k] || (byCo[k] = { name: a.company }); o.folder = o.folder || a.folder_url; o.resume = o.resume || a.resume_url; o.cover = o.cover || a.cover_url; o.role = o.role || a.role; o.when = o.when || a.date; });
     const rows = Object.values(byCo).sort((x, y) => String(y.when || '').localeCompare(String(x.when || '')) || x.name.localeCompare(y.name));
     const L = (u, ic, t) => safeUrl(u) ? `<a class="btn text small" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${icon(ic)}${t}</a>` : '';
     const root = driveRoot();
@@ -1458,8 +1462,9 @@ window.SEED.candidates = {
     const all = (D().actions || []).slice().sort((x, y) => (x.status === 'Done') - (y.status === 'Done') || String(x.due || '9').localeCompare(String(y.due || '9')));
     const open = all.filter(x => x.status !== 'Done'); const done = all.filter(x => x.status === 'Done');
     const row = (x) => `<div class="list-row ${x.status === 'Done' ? 'done' : ''}"><label class="tick"><input type="checkbox" data-done="${esc(x.id)}" ${x.status === 'Done' ? 'checked' : ''} aria-label="Mark done"></label><div class="grow"><div class="t">${esc(x.step)}</div><div class="s">${esc(x.company || '')}${x.role ? ' · ' + esc(x.role) : ''}${x.due ? ' · due ' + esc(fmtWhen(x.due)) : ''}${x.date ? ' · from email ' + esc(fmtDay(x.date)) : ''}</div></div>${safeUrl(x.link) ? `<a class="btn tonal small" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">Open${icon('open_in_new')}</a>` : ''}</div>`;
-    return `<div class="page-head"><div><h1>To do</h1><p>Steps only ${esc(who())} can take, picked up from her email: assessments, screening forms, interview slots and replies. Tick one off when it is done.</p></div><span class="chip ${open.length ? 'st-needs-you' : 'neutral'}">${icon('checklist')}${open.length} open</span></div>
-      <div class="card" style="padding:4px 12px">${open.map(row).join('') || emptyBox('Nothing to do', 'The email check adds steps here as they arrive.')}</div>
+    return `<div class="page-head"><div><h1>To do</h1><p>Steps only ${esc(who())} can take, picked up from her email: assessments, screening forms, interview slots and replies. Add your own steps too, and tick each one off when it is done.</p></div><span class="chip ${open.length ? 'st-needs-you' : 'neutral'}">${icon('checklist')}${open.length} open</span></div>
+      <form class="card addtodo" id="todoForm"><input id="todoText" required maxlength="200" placeholder="Add a step, for example: Call Deloitte HR back" aria-label="New checklist item"><input id="todoDue" type="date" aria-label="Due date"><button class="btn filled" type="submit">${icon('add')}Add</button></form>
+      <div class="card" style="padding:4px 12px">${open.map(row).join('') || emptyBox('Nothing to do', 'Steps from email appear here, and Shreya can add her own above.')}</div>
       ${done.length ? `<details class="qa" style="margin-top:16px"><summary><span class="q">Done (${done.length})</span>${icon('expand_more', 'exp')}</summary><div class="body" style="padding:0 12px 8px">${done.slice(0, 100).map(row).join('')}</div></details>` : ''}`;
   }
 
@@ -1643,6 +1648,7 @@ window.SEED.candidates = {
       main.querySelector('[data-act="csv"]').addEventListener('click', () => { const cols = ['date', 'company', 'role', 'location', 'platform', 'status', 'resume', 'url', 'note']; const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; copy([cols.join(','), ...filteredApps().map(a => cols.map(c => q(a[c])).join(','))].join('\n')); });
       main.querySelectorAll('[data-prep]').forEach(b => b.addEventListener('click', () => { const a = D().apps.find(x => x.id === b.dataset.prep); if (a) openJobDialog(null, a); }));
     }
+    if (r.view === 'todo') { const f = $('#todoForm'); if (f) f.addEventListener('submit', async (e) => { e.preventDefault(); const step = $('#todoText').value.trim(); if (!step) return; const x = { id: 'own-' + Date.now(), date: istStamp(), step, due: $('#todoDue').value || '', source: 'Added by ' + who(), status: 'Open', company: '', role: '', link: '', app_id: '', updated_at: new Date().toISOString() }; const res = await write('actions', [Object.assign({}, x, { candidate: state.cand })], 'candidate,id'); if (res.error) return toast('Not saved: ' + res.error.message); D().actions.unshift(x); toast('Added'); render(); }); }
     if (r.view === 'todo') main.querySelectorAll('[data-done]').forEach(c => c.addEventListener('change', async () => { const x = (D().actions || []).find(y => y.id === c.dataset.done); if (!x) return; x.status = c.checked ? 'Done' : 'Open'; x.updated_at = new Date().toISOString(); const res = await write('actions', [Object.assign({}, x, { candidate: state.cand })], 'candidate,id'); toast(res.error ? 'Not saved: ' + res.error.message : (c.checked ? 'Marked done' : 'Reopened')); render(); }));
     if (r.view === 'import') {
       $('#import-run').addEventListener('click', () => runImport(false));
