@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>Job Hunt Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Applications, runs and interview prep for Pavan and Shreya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+<style>
+/* Layout: Google Material 3 app shell. Sticky top app bar with primary nav, centred 1200px content column,
+   tonal surfaces instead of heavy borders, pill chips for state, full-width footer. */
+:root {
+  --primary: #0b57d0;
+  --on-primary: #ffffff;
+  --primary-container: #d3e3fd;
+  --on-primary-container: #041e49;
+  --secondary-container: #c2e7ff;
+  --on-secondary-container: #001d35;
+  --bg: #f8fafd;
+  --surface: #ffffff;
+  --surface-1: #f0f4f9;
+  --surface-2: #e9eef6;
+  --surface-3: #dde3ea;
+  --fg: #1f1f1f;
+  --fg-2: #444746;
+  --fg-3: #5e6368;
+  --outline: #c4c7c5;
+  --outline-soft: #e1e3e1;
+  --good: #146c2e;
+  --good-bg: #c4eed0;
+  --warn: #8a5300;
+  --warn-bg: #ffdfa0;
+  --bad: #b3261e;
+  --bad-bg: #f9dedc;
+  --info: #0b57d0;
+  --info-bg: #d3e3fd;
+  --violet: #6a1b9a;
+  --violet-bg: #f3e1fb;
+  --shadow-1: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  --shadow-2: 0 1px 2px rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+  --font: 'Google Sans Flex', 'Google Sans', 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-text: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+  --r-s: 8px; --r-m: 12px; --r-l: 16px; --r-xl: 28px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --primary: #a8c7fa; --on-primary: #062e6f; --primary-container: #0842a0; --on-primary-container: #d3e3fd;
+  --secondary-container: #004a77; --on-secondary-container: #c2e7ff;
+  --bg: #111318; --surface: #1b1c1f; --surface-1: #1f2226; --surface-2: #282a2e; --surface-3: #333539;
+  --fg: #e3e3e3; --fg-2: #c4c7c5; --fg-3: #a5a8ab; --outline: #5c5f61; --outline-soft: #3a3d40;
+  --good: #6dd58c; --good-bg: #0f5223; --warn: #ffb951; --warn-bg: #5c3a00; --bad: #f2b8b5; --bad-bg: #601410;
+  --info: #a8c7fa; --info-bg: #0842a0; --violet: #e7b6ff; --violet-bg: #4a1468;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.5); --shadow-2: 0 2px 8px rgba(0,0,0,.5); color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --primary: #a8c7fa; --on-primary: #062e6f; --primary-container: #0842a0; --on-primary-container: #d3e3fd;
+  --secondary-container: #004a77; --on-secondary-container: #c2e7ff;
+  --bg: #111318; --surface: #1b1c1f; --surface-1: #1f2226; --surface-2: #282a2e; --surface-3: #333539;
+  --fg: #e3e3e3; --fg-2: #c4c7c5; --fg-3: #a5a8ab; --outline: #5c5f61; --outline-soft: #3a3d40;
+  --good: #6dd58c; --good-bg: #0f5223; --warn: #ffb951; --warn-bg: #5c3a00; --bad: #f2b8b5; --bad-bg: #601410;
+  --info: #a8c7fa; --info-bg: #0842a0; --violet: #e7b6ff; --violet-bg: #4a1468;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.5); --shadow-2: 0 2px 8px rgba(0,0,0,.5); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-text); font-size: 15px; line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { font-family: var(--font); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: 0; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; flex-shrink: 0; width: 1em; overflow: hidden; }
+.ms.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Top app bar */
+.appbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.appbar.scrolled { border-bottom-color: var(--outline-soft); }
+.appbar .row { display: flex; align-items: center; gap: 12px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-family: var(--font); font-size: 20px; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: conic-gradient(from 210deg, #4285f4 0 25%, #34a853 0 50%, #fbbc04 0 75%, #ea4335 0); }
+.logo span { width: 22px; height: 22px; border-radius: 7px; background: var(--bg); display: grid; place-items: center; color: var(--primary); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.brand b { font-weight: 500; }
+.brand small { color: var(--fg-3); font-size: 20px; }
+.search { flex: 1; max-width: 560px; margin-left: 24px; display: flex; align-items: center; gap: 8px; background: var(--surface-1); border-radius: var(--r-xl); padding: 0 16px; height: 46px; transition: background .2s, box-shadow .2s; }
+.search:focus-within { background: var(--surface); box-shadow: var(--shadow-1); }
+.search input { flex: 1; border: 0; background: transparent; outline: none; min-width: 0; font-size: 15px; }
+.search .ms { color: var(--fg-2); }
+.spacer { flex: 1; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--fg-2); display: grid; place-items: center; cursor: pointer; }
+.icon-btn:hover { background: var(--surface-2); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: #e8710a; color: #fff; display: grid; place-items: center; font-family: var(--font); font-size: 15px; border: 0; cursor: pointer; }
+.navtabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; }
+.navtabs::-webkit-scrollbar { display: none; }
+.navtabs a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 20px; color: var(--fg-2); font-family: var(--font); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.navtabs a:hover { background: var(--surface-2); text-decoration: none; }
+.navtabs a.active { background: var(--secondary-container); color: var(--on-secondary-container); }
+.navtabs a .ms { font-size: 20px; }
+
+main { flex: 1; padding-block: 24px 56px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.page-head h1 { font-size: 32px; line-height: 40px; }
+.page-head p { color: var(--fg-2); margin-top: 6px; max-width: 65ch; }
+.eyebrow { font-family: var(--font); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); font-weight: 500; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 24px; border-radius: 20px; border: 0; cursor: pointer; font-family: var(--font); font-weight: 500; font-size: 14px; white-space: nowrap; text-decoration: none !important; }
+.btn .ms { font-size: 18px; margin-left: -6px; }
+.btn.filled { background: var(--primary); color: var(--on-primary); }
+.btn.filled:hover { box-shadow: var(--shadow-1); }
+.btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+.btn.tonal:hover { box-shadow: var(--shadow-1); }
+.btn.outlined { background: transparent; color: var(--primary); border: 1px solid var(--outline); }
+.btn.outlined:hover { background: var(--surface-1); }
+.btn.text { background: transparent; color: var(--primary); padding: 0 12px; }
+.btn.text:hover { background: var(--surface-1); }
+.btn.danger { background: var(--bad-bg); color: var(--bad); }
+.btn.small { height: 32px; padding: 0 14px; font-size: 13px; }
+.fab { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px 0 16px; border-radius: 16px; border: 0; background: var(--primary-container); color: var(--on-primary-container); font-family: var(--font); font-weight: 500; font-size: 14px; box-shadow: var(--shadow-2); cursor: pointer; }
+.fab .ms { font-size: 24px; }
+
+/* Cards and surfaces */
+.card { background: var(--surface); border-radius: var(--r-l); padding: 20px; border: 1px solid var(--outline-soft); }
+.tonal-card { background: var(--surface-1); border-radius: var(--r-l); padding: 20px; }
+.grid { display: grid; gap: 16px; }
+.g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+@media (max-width: 960px) { .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-3 { grid-template-columns: repeat(2, minmax(0,1fr)); } .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .g-4, .g-3, .g-2 { grid-template-columns: minmax(0, 1fr); } .search { display: none; } .brand small { display: none; } .page-head h1 { font-size: 26px; line-height: 34px; } }
+
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat .k { color: var(--fg-2); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.stat .k .ms { font-size: 18px; }
+.stat .v { font-family: var(--font); font-size: 34px; line-height: 40px; font-variant-numeric: tabular-nums; }
+.stat .s { color: var(--fg-3); font-size: 13px; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500; font-family: var(--font); white-space: nowrap; }
+.chip .ms { font-size: 16px; }
+.chip.neutral { background: var(--surface-2); color: var(--fg-2); }
+.chip.st-to-apply { background: var(--info-bg); color: var(--info); }
+.chip.st-applied { background: var(--violet-bg); color: var(--violet); }
+.chip.st-interviewing { background: var(--warn-bg); color: var(--warn); }
+.chip.st-offer { background: var(--good-bg); color: var(--good); }
+.chip.st-closed { background: var(--surface-3); color: var(--fg-2); }
+.chip.st-rejected { background: var(--bad-bg); color: var(--bad); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-chip { height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--outline); background: transparent; cursor: pointer; font-family: var(--font); font-weight: 500; font-size: 13px; color: var(--fg-2); display: inline-flex; align-items: center; gap: 6px; }
+.filter-chip.on { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; }
+.filter-chip .ms { font-size: 18px; }
+
+/* Job cards */
+.job-card { display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--outline-soft); border-radius: var(--r-l); padding: 20px; color: var(--fg); transition: box-shadow .2s, border-color .2s; min-width: 0; }
+.job-card:hover { box-shadow: var(--shadow-2); border-color: transparent; text-decoration: none; }
+.job-top { display: flex; gap: 14px; align-items: flex-start; }
+.job-top h3 { font-size: 17px; line-height: 24px; }
+.job-top .co { color: var(--fg-2); font-size: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--fg-3); font-size: 13px; }
+.meta span { display: inline-flex; align-items: center; gap: 4px; }
+.meta .ms { font-size: 16px; }
+.job-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+.progress-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--fg-3); }
+.progress-row .bar { flex: 1; }
+
+/* Job detail */
+.job-hero { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 8px; }
+.job-hero .job-hero .t { flex: 1; min-width: 240px; }
+.job-hero h1 { font-size: 30px; line-height: 38px; }
+.job-hero .co { color: var(--fg-2); margin-top: 2px; }
+.job-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.select { height: 40px; border-radius: 20px; border: 1px solid var(--outline); background: var(--surface); padding: 0 14px; font-family: var(--font); font-weight: 500; font-size: 14px; color: var(--fg); }
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--outline-soft); overflow-x: auto; scrollbar-width: none; margin: 20px 0 24px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; height: 48px; color: var(--fg-2); font-family: var(--font); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.tabs a .ms { font-size: 20px; }
+.tabs a:hover { background: var(--surface-1); text-decoration: none; }
+.tabs a.active { color: var(--primary); }
+.tabs a.active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--primary); }
+
+.section { display: flex; flex-direction: column; gap: 12px; }
+.section + .section { margin-top: 28px; }
+.section h2 { font-size: 20px; line-height: 28px; }
+.section h3 { font-size: 16px; }
+.prose { max-width: 72ch; color: var(--fg); }
+.prose p + p { margin-top: 10px; }
+ul.clean { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li::marker { color: var(--fg-3); }
+.kv { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 10px 16px; font-size: 14px; }
+.kv dt { color: var(--fg-3); }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.fit { display: flex; align-items: center; gap: 16px; }
+.ring { --p: 70; width: 72px; height: 72px; border-radius: 50%; background: conic-gradient(var(--primary) calc(var(--p) * 1%), var(--surface-2) 0); display: grid; place-items: center; flex-shrink: 0; }
+.ring b { width: 56px; height: 56px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-family: var(--font); font-weight: 500; font-size: 17px; font-variant-numeric: tabular-nums; }
+
+/* Accordions for Q&A */
+details.qa { background: var(--surface); border: 1px solid var(--outline-soft); border-radius: var(--r-m); }
+details.qa + details.qa { margin-top: 8px; }
+details.qa summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary .q { flex: 1; font-family: var(--font); font-weight: 500; font-size: 15px; }
+details.qa summary .ms.exp { color: var(--fg-3); transition: transform .2s; }
+details.qa[open] summary .ms.exp { transform: rotate(180deg); }
+details.qa .body { padding: 0 16px 16px 16px; color: var(--fg-2); display: flex; flex-direction: column; gap: 10px; }
+.tag { font-size: 11px; font-family: var(--font); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-3); background: var(--surface-1); border-radius: 6px; padding: 3px 8px; white-space: nowrap; margin-top: 1px; }
+
+.star { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px 12px; }
+.star .l { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font); font-weight: 500; font-size: 13px; background: var(--primary-container); color: var(--on-primary-container); }
+
+.timeline { display: flex; flex-direction: column; }
+.tl { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 12px; position: relative; padding-bottom: 18px; }
+.tl:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--outline-soft); }
+.tl .n { width: 32px; height: 32px; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); display: grid; place-items: center; font-family: var(--font); font-weight: 500; font-size: 14px; }
+.tl h4 { font-size: 15px; margin-top: 4px; }
+.tl p { color: var(--fg-2); font-size: 14px; margin-top: 2px; }
+
+.gap-item { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--outline-soft); }
+.gap-item:first-of-type { border-top: 0; }
+@media (max-width: 600px) { .gap-item { grid-template-columns: minmax(0,1fr); } }
+
+/* Documents */
+.doc { display: flex; flex-direction: column; gap: 12px; }
+.doc .paper { background: #fff; border-radius: var(--r-m); border: 1px solid var(--outline-soft); overflow: hidden; aspect-ratio: 8.5 / 11; max-width: 100%; box-shadow: var(--shadow-1); }
+.doc .paper img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.doc .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.doc h3 { font-size: 15px; }
+.doc .sub { color: var(--fg-3); font-size: 13px; }
+
+/* Checklist */
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-s); cursor: pointer; }
+.check:hover { background: var(--surface-1); }
+.check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); flex-shrink: 0; cursor: pointer; }
+.check.done span { color: var(--fg-3); text-decoration: line-through; }
+
+/* Practice */
+.flash { background: var(--surface); border: 1px solid var(--outline-soft); border-radius: var(--r-xl); padding: 32px; min-height: 300px; display: flex; flex-direction: column; gap: 18px; }
+.flash .q { font-family: var(--font); font-size: 24px; line-height: 32px; }
+.flash .a { color: var(--fg-2); background: var(--surface-1); border-radius: var(--r-l); padding: 16px 18px; }
+.flash .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; align-items: center; }
+@media (max-width: 600px) { .flash { padding: 20px; } .flash .q { font-size: 20px; line-height: 28px; } }
+
+textarea.notes, .field input, .field textarea, .field select { width: 100%; border: 1px solid var(--outline); border-radius: var(--r-s); background: var(--surface); padding: 12px 14px; outline: none; }
+textarea.notes { min-height: 240px; resize: vertical; }
+textarea.notes:focus, .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; color: var(--fg-2); font-weight: 500; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.form-grid .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Dialog */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 50; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.dialog { background: var(--surface); border-radius: var(--r-xl); width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; padding: 24px; box-shadow: var(--shadow-2); display: flex; flex-direction: column; gap: 16px; }
+.dialog h2 { font-size: 24px; }
+.dialog .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+.snack { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); background: #303030; color: #f2f2f2; padding: 14px 20px; border-radius: 8px; z-index: 60; font-size: 14px; box-shadow: var(--shadow-2); max-width: calc(100% - 32px); }
+.banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-m); background: var(--surface-1); color: var(--fg-2); font-size: 14px; flex-wrap: wrap; }
+.banner .ms { color: var(--primary); }
+.empty { text-align: center; padding: 48px 16px; color: var(--fg-3); }
+.list-row { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border-top: 1px solid var(--outline-soft); }
+.list-row:first-child { border-top: 0; }
+.list-row .grow { flex: 1; min-width: 0; }
+.list-row .t { font-weight: 500; }
+.list-row .s { color: var(--fg-3); font-size: 13px; overflow-wrap: anywhere; }
+.copyable { font-family: var(--mono); font-size: 13px; background: var(--surface-1); border-radius: 6px; padding: 2px 8px; user-select: all; overflow-wrap: anywhere; }
+pre.code { background: var(--surface-1); border-radius: var(--r-m); padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; margin: 0; }
+
+/* Footer */
+footer.site { background: var(--surface-1); color: var(--fg-2); font-size: 14px; }
+footer.site .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; padding-block: 40px 24px; }
+footer.site h4 { font-size: 14px; color: var(--fg); margin-bottom: 10px; }
+footer.site ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+footer.site a { color: var(--fg-2); }
+footer.site .base { border-top: 1px solid var(--outline-soft); padding-block: 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--fg-3); }
+@media (max-width: 760px) { footer.site .cols { grid-template-columns: 1fr 1fr; } footer.site .cols > :first-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 600px) {
+  .job-hero { gap: 14px; }
+  .job-hero   .job-hero .t { min-width: 0; flex: 1 1 100%; }
+  .job-hero h1 { font-size: 22px; line-height: 30px; }
+  .job-actions { width: 100%; }
+}
+.section > .row { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+aside.section > h2 { min-height: 40px; display: flex; align-items: center; }
+
+/* ---------- Left navigation drawer (Material 3) ---------- */
+:root { --side-w: 284px; --bar-h: 64px; --side-bg: var(--bg); }
+.appbar .bar-inner { height: var(--bar-h); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.appbar .brand { min-width: calc(var(--side-w) - 24px); padding-left: 8px; }
+.appbar .search { margin-left: 0; }
+.menu-btn { display: none; }
+.layout { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); flex: 1; align-items: start; }
+.content { min-width: 0; display: flex; flex-direction: column; min-height: calc(100vh - var(--bar-h)); }
+.content main { flex: 1; }
+.content .wrap { max-width: 1160px; margin-left: 0; padding-left: 24px; }
+.sidebar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h)); height: calc(100vh - var(--bar-h) - env(safe-area-inset-top, 0px)); overflow-y: auto; padding: 8px 12px 20px max(12px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 4px; background: var(--side-bg); scrollbar-width: thin; }
+.compose { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px 0 18px; margin: 4px 0 14px 4px; align-self: flex-start; border: 0; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); font-family: var(--font); font-weight: 500; font-size: 14px; cursor: pointer; box-shadow: var(--shadow-1); transition: box-shadow .2s, transform .15s; }
+.compose:hover { box-shadow: var(--shadow-2); }
+.compose:active { transform: scale(.98); }
+.compose .ms { font-size: 22px; }
+.sidenav { display: flex; flex-direction: column; gap: 2px; }
+.sidenav a { display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 16px 0 18px; border-radius: 24px; color: var(--fg-2); font-family: var(--font); font-weight: 500; font-size: 14px; text-decoration: none; transition: background .15s; }
+.sidenav a .ms { font-size: 22px; }
+.sidenav a .lbl { flex: 1; }
+.sidenav a .badge { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--fg-3); }
+.sidenav a:hover { background: var(--surface-2); }
+.sidenav a.active { background: var(--secondary-container); color: var(--on-secondary-container); font-weight: 600; }
+.sidenav a.active .badge { color: var(--on-secondary-container); }
+.side-label { display: flex; align-items: center; justify-content: space-between; margin: 18px 4px 6px 18px; font-family: var(--font); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
+.side-more { font-size: 12px; letter-spacing: 0; text-transform: none; padding: 2px 10px; border-radius: 12px; }
+.side-more:hover { background: var(--surface-2); text-decoration: none; }
+.side-jobs { display: flex; flex-direction: column; gap: 2px; }
+.side-job { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 12px; border-radius: 16px; color: var(--fg); text-decoration: none !important; transition: background .15s; }
+.side-job:hover { background: var(--surface-2); }
+.side-job.active { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--outline-soft); }
+.side-job .grow { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.side-job .nm { font-family: var(--font); font-weight: 500; font-size: 14px; line-height: 18px; }
+.side-job .tt { font-size: 12px; color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--fg-3); }
+.sdot.st-to-apply { background: var(--info); } .sdot.st-applied { background: var(--violet); } .sdot.st-interviewing { background: var(--warn); }
+.sdot.st-offer { background: var(--good); } .sdot.st-rejected { background: var(--bad); } .sdot.st-closed { background: var(--outline); }
+.side-empty { color: var(--fg-3); font-size: 13px; padding: 6px 18px; }
+.side-card { margin-top: auto; margin-left: 4px; margin-right: 4px; padding: 16px; border-radius: 20px; background: var(--surface-1); display: flex; flex-direction: column; gap: 12px; }
+.sp-top { display: flex; align-items: center; gap: 12px; }
+.ring.sm { width: 48px; height: 48px; }
+.ring.sm b { width: 38px; height: 38px; font-size: 12px; background: var(--surface-1); }
+.sp-t { font-family: var(--font); font-weight: 500; font-size: 14px; }
+.sp-s { font-size: 12px; color: var(--fg-3); }
+.sp-mode { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-3); }
+.sp-mode .ms { font-size: 16px; }
+.side-scrim { display: none; }
+.navtabs { display: none !important; }
+
+@media (max-width: 1024px) {
+  .menu-btn { display: grid; }
+  .appbar .brand { min-width: 0; padding-left: 0; }
+  .appbar .search { margin-left: 16px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .content .wrap { margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+  .sidebar { position: fixed; z-index: 45; top: 0; left: 0; bottom: 0; height: auto; width: min(var(--side-w), 86vw); padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); background: var(--surface); border-radius: 0 16px 16px 0; box-shadow: var(--shadow-2); transform: translateX(-105%); transition: transform .25s cubic-bezier(.2,0,0,1); }
+  .sidebar.open { transform: translateX(0); }
+  .side-scrim { display: block; position: fixed; inset: 0; z-index: 44; background: rgba(0,0,0,.32); }
+  .side-scrim[hidden] { display: none; }
+  .ring.sm b { background: var(--surface-1); }
+}
+
+.step-ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-1); color: var(--primary); flex-shrink: 0; }
+.step-ic .ms { font-size: 20px; }
+.side-job { padding-left: 18px; }
+
+/* ---------- Tracker: applications, companies, runs ---------- */
+.app-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 16px; align-items: center; padding: 14px 12px; border-top: 1px solid var(--outline-soft); border-radius: 0; }
+.app-row:first-child { border-top: 0; }
+.app-row.mini { grid-template-columns: minmax(0, 1fr) auto; text-decoration: none !important; border-radius: 12px; }
+.app-row.mini:hover { background: var(--surface-1); }
+.app-row.needs { background: var(--warn-bg); border-radius: 12px; border-top-color: transparent; }
+.app-row.needs + .app-row { border-top-color: transparent; }
+.app-main { min-width: 0; }
+.app-main .t { font-family: var(--font); font-weight: 500; font-size: 15px; }
+.app-main .s { color: var(--fg-3); font-size: 13px; overflow-wrap: anywhere; }
+.app-main .note { color: var(--fg-2); font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
+.app-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.app-meta .when { font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.app-act { display: flex; align-items: center; gap: 2px; }
+@media (max-width: 760px) { .app-row { grid-template-columns: minmax(0, 1fr) auto; } .app-meta { grid-column: 1; flex-direction: row; align-items: center; justify-content: flex-start; } .app-act { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; } }
+.stat.attn { background: var(--warn-bg); }
+.stat.attn .k, .stat.attn .s { color: var(--warn); }
+.linkcard { color: inherit; text-decoration: none !important; transition: box-shadow .2s; }
+.linkcard:hover { box-shadow: var(--shadow-1); }
+.co-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.co-head { display: flex; gap: 12px; align-items: flex-start; }
+.co-head .grow { flex: 1; min-width: 0; }
+.co-head h3 { font-size: 16px; }
+.co-head .s, .co-card .s { color: var(--fg-3); font-size: 13px; }
+.rank { font-family: var(--font); font-size: 13px; color: var(--fg-3); min-width: 22px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.score { font-family: var(--font); font-weight: 600; font-size: 15px; color: var(--primary); background: var(--primary-container); border-radius: 10px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.co-card .why { color: var(--fg-2); font-size: 14px; }
+.co-card .roles { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.co-card .sig { display: flex; gap: 6px; align-items: flex-start; color: var(--fg-2); font-size: 13px; }
+.co-card .sig .ms { font-size: 16px; color: var(--good); }
+.co-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+
+.compose, .side-card, .sidenav a, .side-job { flex-shrink: 0; }
+
+/* ---------- Job Hunt Desk additions ---------- */
+.chip.st-ready-to-submit { background: var(--warn-bg); color: var(--warn); }
+.chip.st-submit-now { background: var(--good-bg); color: var(--good); }
+.chip.st-needs-you { background: var(--warn-bg); color: var(--warn); }
+.chip.st-shortlisted, .chip.st-interview { background: var(--violet-bg); color: var(--violet); }
+.sdot.st-interviewing, .sdot.st-interview { background: var(--warn); }
+.cand-switch { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 4px 4px 14px; background: var(--surface-1); border-radius: 22px; flex-shrink: 0; }
+.cand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border: 0; border-radius: 18px; background: transparent; color: var(--fg-2); font-family: var(--font); font-weight: 500; font-size: 14px; cursor: pointer; }
+.cand:hover { background: var(--surface-2); }
+.cand.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-1); }
+.cdot { width: 10px; height: 10px; border-radius: 50%; }
+.banner.demo { margin-bottom: 20px; }
+.banner.danger { margin-bottom: 20px; background: var(--bad-bg); color: var(--bad); }
+.banner.danger .ms { color: var(--bad); }
+.filters { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; margin-bottom: 14px; }
+.frow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.flabel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font); font-weight: 500; font-size: 13px; color: var(--fg-3); min-width: 72px; }
+.flabel .ms { font-size: 18px; }
+.dates { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--fg-2); }
+.dates input { height: 32px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface); padding: 0 10px; }
+.select.small, .filters .select { height: 34px; font-size: 13px; }
+.chip .x { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0; margin-left: 2px; display: inline-grid; }
+.chip .x .ms { font-size: 16px; }
+.sumrow { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--fg-3); margin: 0 4px 12px; }
+.sumrow b { color: var(--fg); font-variant-numeric: tabular-nums; font-weight: 600; }
+.bulk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 12px; border-radius: 16px; background: var(--secondary-container); color: var(--on-secondary-container); }
+.bulk .select { height: 34px; }
+.tablewrap { padding: 0; overflow-x: auto; }
+table.apps { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 14px; }
+table.apps th { text-align: left; font-family: var(--font); font-weight: 500; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-3); padding: 12px 12px; border-bottom: 1px solid var(--outline-soft); white-space: nowrap; }
+table.apps td { padding: 12px 12px; border-bottom: 1px solid var(--outline-soft); vertical-align: top; }
+table.apps tr:last-child td { border-bottom: 0; }
+table.apps tr:hover td { background: var(--surface-1); }
+table.apps tr.wait td { background: color-mix(in srgb, var(--warn-bg) 55%, transparent); }
+table.apps td.date { white-space: nowrap; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+table.apps .t { font-family: var(--font); font-weight: 500; }
+table.apps .s { color: var(--fg-3); font-size: 13px; }
+table.apps td.res { font-size: 12px; color: var(--fg-3); max-width: 200px; overflow-wrap: anywhere; }
+table.apps td.note { font-size: 13px; color: var(--fg-2); max-width: 260px; overflow-wrap: anywhere; }
+table.apps .ck { width: 36px; }
+table.apps input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--primary); }
+table.apps td.acts { white-space: nowrap; }
+.stsel { height: 30px; border-radius: 8px; border: 0; padding: 0 8px; font-family: var(--font); font-weight: 500; font-size: 13px; cursor: pointer; background: var(--surface-2); color: var(--fg); }
+.stsel.st-applied { background: var(--violet-bg); color: var(--violet); }
+.stsel.st-ready-to-submit, .stsel.st-needs-you { background: var(--warn-bg); color: var(--warn); }
+.stsel.st-submit-now, .stsel.st-offer { background: var(--good-bg); color: var(--good); }
+.stsel.st-shortlisted, .stsel.st-interview { background: var(--info-bg); color: var(--info); }
+.stsel.st-rejected { background: var(--bad-bg); color: var(--bad); }
+.row-acts { display: flex; gap: 4px; margin-top: 6px; margin-left: -10px; flex-wrap: wrap; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .cbar { fill: var(--primary-container); }
+.chart .cbar-today { fill: var(--primary); }
+.chart .bar-v { fill: var(--fg-2); font-size: 11px; text-anchor: middle; font-family: var(--font-text); }
+.chart .bar-l { fill: var(--fg-3); font-size: 10px; text-anchor: middle; font-family: var(--font-text); }
+.chart .axis { stroke: var(--outline-soft); }
+.paper.blank, .paper .blank { display: grid; place-items: center; gap: 6px; height: 100%; color: var(--fg-3); background: var(--surface-1); text-align: center; padding: 12px; font-size: 13px; }
+.doc .paper.blank { aspect-ratio: 8.5 / 11; }
+textarea.mono { font-family: var(--mono); font-size: 13px; min-height: 320px; }
+.import-result { padding: 12px 14px; border-radius: 12px; background: var(--surface-1); color: var(--fg-2); font-size: 14px; display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.import-result[data-status="ok"] { background: var(--good-bg); color: var(--good); }
+.import-result[data-status="error"] { background: var(--bad-bg); color: var(--bad); }
+.import-result ul { width: 100%; margin-top: 6px; }
+.signin { max-width: 420px; margin: 48px auto; padding: 36px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.signin h1 { font-size: 28px; }
+.signin p { color: var(--fg-2); }
+.signin .field { text-align: left; }
+.logo.big { width: 56px; height: 56px; border-radius: 16px; }
+.logo.big span { width: 38px; height: 38px; border-radius: 12px; font-size: 20px; }
+.section > .row { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+@media (max-width: 600px) { .flabel { min-width: 0; width: 100%; } }
+
+.sidenav a .badge.warn { color: var(--warn); font-weight: 600; }
+@media (max-width: 700px) {
+  .tablewrap { overflow: visible; }
+  table.apps { min-width: 0; }
+  table.apps thead { display: none; }
+  table.apps tr { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 10px; padding: 14px 12px; border-bottom: 1px solid var(--outline-soft); }
+  table.apps tr:last-child { border-bottom: 0; }
+  table.apps td { display: block; padding: 0; border: 0; background: transparent !important; }
+  table.apps td.ck { grid-row: 1 / span 3; }
+  table.apps td.date { grid-column: 2; order: -1; font-size: 12px; }
+  table.apps td:nth-child(3) { grid-column: 2 / span 2; }
+  table.apps td:nth-child(4), table.apps td.res { display: none; }
+  table.apps td:nth-child(6) { grid-column: 2; }
+  table.apps td.acts { grid-column: 3; grid-row: 1; }
+  table.apps td.note { grid-column: 2 / span 2; max-width: none; }
+  table.apps tr.wait { background: color-mix(in srgb, var(--warn-bg) 55%, transparent); }
+}
+
+/* ---------- Google-style sign-in ---------- */
+body.signed-out .rail, body.signed-out .topbar, body.signed-out .drawer, body.signed-out nav, body.signed-out header { display: none !important; }
+.gs-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); background: var(--surface-1); position: fixed; inset: 0; z-index: 50; overflow: auto; }
+.gs-card { width: 100%; max-width: 1040px; background: var(--surface); border-radius: var(--r-xl); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.gs-left h1 { font-family: var(--font); font-size: 44px; font-weight: 400; margin: 24px 0 8px; color: var(--fg); }
+.gs-sub { font-size: 16px; color: var(--fg-2); margin: 0 0 28px; }
+.gs-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; color: var(--fg-2); font-size: 15px; }
+.gs-points li { display: flex; gap: 10px; align-items: center; }
+.gs-points svg { color: var(--good); flex: none; }
+.gs-right { display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0; }
+.gs-art { width: 100%; max-width: 380px; height: auto; }
+.gs-google { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 340px; height: 48px; border-radius: 999px; border: 1px solid var(--outline); background: var(--surface); color: var(--fg); font: 500 15px var(--font); cursor: pointer; transition: background .15s, box-shadow .15s; }
+.gs-google:hover { background: var(--surface-1); box-shadow: var(--shadow-1); }
+.gs-google:disabled { opacity: .6; cursor: progress; }
+.gs-note { color: var(--fg-3); text-align: center; }
+.gs-foot { width: 100%; max-width: 1040px; display: flex; justify-content: space-between; padding: 16px 8px; color: var(--fg-3); font-size: 12px; }
+@media (max-width: 760px) { .gs-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; } .gs-left h1 { font-size: 34px; } }
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="config.js"></script>
+<script>
+// Seed data for the job desk. Every job carries its own documents and interview prep.
+// Edit this file to change the starting content. When Supabase is connected, these jobs
+// are copied into your account on first sign-in and edited from the app after that.
+window.SEED = {
+  profile: {
+    name: 'Shreya Jaiswal',
+    headline: 'International education and operations professional',
+    location: 'Varanasi, Uttar Pradesh (open to Bengaluru)',
+    email: 'shreyajaiswal043@gmail.com',
+    phone: '',
+    linkedin: 'linkedin.com/in/shreya-jaiswal-137617257'
+  },
+
+  // Stories she can reuse across interviews. Each job lists which ones to lead with.
+  stories: {
+    caseload: {
+      title: 'Managing 100+ open cases at once',
+      s: 'At FirstGrad I usually have more than 100 students in progress at the same time, each at a different stage: shortlisting, documents, application, offer, visa, enrolment.',
+      t: 'Nobody should be left waiting and no deadline should be missed.',
+      a: 'I keep every case in Close CRM with a clear status and a next-action date. Every morning I filter by what is due today and what is blocked on someone else. I send updates before people have to chase me, and I flag anything at risk to my manager early.',
+      r: 'I run a caseload of 100+ without missed deadlines, and students and parents know where they stand without having to call me.'
+    },
+    community: {
+      title: 'Growing a 2,000-member student community',
+      s: 'FirstGrad needed a steady source of new enquiries without depending only on paid ads.',
+      t: 'Help build a student community that brings in and warms up leads.',
+      a: 'I worked on WhatsApp-led outreach, shared useful updates on deadlines, scholarships and webinars, answered questions in the group, and moved interested students into one-on-one counselling.',
+      r: 'The community grew to 2,000 members and became a regular source of leads and webinar sign-ups.'
+    },
+    documents: {
+      title: 'Catching document problems before submission',
+      s: 'Applications often arrive with missing mark sheets, name mismatches between documents, or unclear grade formats.',
+      t: 'Make sure every file is complete and accurate before it goes to the university.',
+      a: 'I check every document against the university requirement list, compare names and dates across documents, and send the student one clear list of what is missing instead of many messages.',
+      r: 'Fewer applications come back with queries, and decisions arrive faster. Add one real example here with the actual issue you caught.'
+    },
+    escalation: {
+      title: 'Handling an upset parent or student',
+      s: 'A parent called upset because an offer was delayed and the deposit deadline for another university was close.',
+      t: 'Calm the situation and get a clear answer quickly.',
+      a: 'I listened first, confirmed exactly what they needed, then contacted the partner and the university team the same day, and gave the parent a time by which I would call back with an update. I called back on time even before I had the final answer.',
+      r: 'The family trusted the process, the offer came through, and they enrolled. Replace with your own real case and names of the steps.'
+    },
+    mock: {
+      title: 'Preparing students for visa interviews',
+      s: 'Many students were nervous about US visa interviews and some had weak answers about funding and study plans.',
+      t: 'Improve their readiness before the real interview.',
+      a: 'I ran 70+ one-on-one mock interviews, asked the usual consular questions, and gave each student direct feedback on clarity, consistency with documents, and confidence.',
+      r: 'Students went into interviews better prepared and more consistent with their paperwork.'
+    },
+    process: {
+      title: 'Improving onboarding and website QA',
+      s: 'At FirstGrad, new students were dropping off between sign-up and their first counselling call, and parts of the website had errors.',
+      t: 'Help improve the first steps of the student journey.',
+      a: 'I mapped the onboarding steps, suggested simpler first messages and a booking link through Calendly, and tested website pages for broken links and wrong information.',
+      r: 'Onboarding became smoother and the website content was corrected. Add a number if you have one (for example, more first calls booked).'
+    }
+  },
+
+  jobs: [
+    {
+      id: 'acumen-uk',
+      company: 'Acumen, part of Sannam S4 Group',
+      short: 'Acumen',
+      title: 'Assistant Recruitment Adviser supporting UK University',
+      location: 'Bengaluru, Karnataka',
+      mode: 'On-site, frequent travel within India',
+      type: 'Full-time',
+      experience: '1-3 years',
+      source: 'https://www.linkedin.com/jobs/view/4493427072/',
+      howToApply: 'Easy Apply on LinkedIn',
+      deadline: '',
+      status: 'To apply',
+      color: '#1a73e8',
+      fit: 82,
+      fitNote: 'Strong match. Her day-to-day work is exactly this role. The gap is UK-specific knowledge and on-site Bengaluru.',
+      resume: 'Shreya_Jaiswal_Resume_Acumen',
+      coverLetter: 'Shreya_Jaiswal_Cover_Letter_Acumen',
+      summary: 'Represent a UK university in India through Acumen. Work with students, parents and agents, follow up enquiries and applications, keep the CRM clean, run and attend events, and report on recruitment numbers.',
+      jd: [
+        { h: 'About Acumen', p: ['Acumen was set up in 2008 under the Sannam S4 Group. It is an internationalisation partner for universities: in-country representation, high school engagement, agent management, enrolment services and strategic consulting. About 300 people. It works for the university and does not take commission from students.'] },
+        { h: 'The opportunity', p: ['Support international student recruitment and partnership development for a client UK university in India. The role covers student engagement, stakeholder relationships, admissions support and market strategy to grow enrolments. Frequent travel within India.'] },
+        { h: 'Student engagement and recruitment', l: ['Build relationships with prospective students, parents and education agents', 'Work with Admissions, Marketing, Student Services, Faculties and Recruitment teams for a smooth student journey', 'Deliver customer service by phone, email and in person', 'Support initiatives to improve attraction, conversion and retention', 'Plan and deliver recruitment events, offer-holder activities, school visits and agent engagement', 'Drive student engagement and the overall student experience'] },
+        { h: 'Admissions and application coordination', l: ['Liaise with internal university stakeholders and faculty teams', 'Keep accurate records of student interactions and application status in CRM', 'Manage CRM data, reporting and pipeline'] },
+        { h: 'Market development and partnerships', l: ['Grow institutional engagement in the region', 'Represent the university at events, exhibitions and meetings', 'Manage transport and logistics for promotional materials'] },
+        { h: 'Strategy and reporting', l: ['Contribute to market research and strategy', 'Prepare reports and review recruitment statistics', 'Keep up to date on UK and India education regulations', 'Interpret recruitment data and spot trends', 'Excel and PowerPoint for reporting'] },
+        { h: 'Social media and brand', l: ['Support social media engagement', 'Contribute to marketing content and promotions'] },
+        { h: 'Requirements', l: ['Bachelor’s degree, Master’s an advantage', '1-3 years in international higher education', 'UK higher education experience preferred', 'Student counselling and stakeholder engagement', 'CRM, Excel, PowerPoint; social media and basic design tools preferred', 'Willing to travel extensively within India'] }
+      ],
+      company_brief: [
+        'Acumen is the education arm of Sannam S4 Group, founded in 2008 in New Delhi by Adrian Mutton and Kapil Dua. Adrian Mutton is Founder and Executive Chairman.',
+        'The group has 300+ people and operates across India, South and Southeast Asia and North America, with partners in about 50 markets.',
+        'Its model: a university hires Acumen to be its team in India. You will work under the university’s name (for example, past roles supported Royal Holloway and the University of Lancashire).',
+        'Acumen does not charge students or take commission. Your job is to grow good-quality enrolments for the university, not to push any one student.',
+        'In 2025 Acumen partnered with Times Higher Education to help foreign universities set up branch campuses and joint programmes in India under NEP 2020.'
+      ],
+      day: [
+        'Morning: check new enquiries and applications in the CRM, call or message students and parents, chase missing documents.',
+        'Midday: answer agent questions, update the university admissions team on cases, prepare offer-holder follow-ups.',
+        'Event weeks: travel to schools, fairs and agent offices in different cities, carry brochures and banners, collect leads.',
+        'Weekly: build a short report in Excel or PowerPoint on enquiries, applications, offers, deposits and conversion by city or agent.',
+        'Ongoing: post on social media, keep up with UK visa and India regulation changes.'
+      ],
+      know: [
+        { h: 'UK admissions basics', l: ['Undergraduate applications go through UCAS. Postgraduate applications usually go direct to the university.', 'Main intake is September; many universities also run a January intake.', 'Offers are conditional (still waiting on results or English score) or unconditional.', 'After the student accepts and pays any deposit, the university issues a CAS (Confirmation of Acceptance for Studies). The student needs the CAS number to apply for the Student visa.', 'English: IELTS (UKVI or academic, depending on the university), PTE, TOEFL or the university’s own test; some accept Class 12 English marks.'] },
+        { h: 'UK Student visa basics (check gov.uk before the interview, rules change)', l: ['Funds must be held for 28 consecutive days, ending within 31 days of applying.', 'Living costs (since January 2025): £1,483 a month in London and £1,136 a month outside London, for up to 9 months, plus any unpaid tuition.', 'Most taught master’s students can no longer bring dependants (since January 2024).', 'Graduate Route lets graduates stay and work after study, currently 2 years for most degrees; the government has proposed cutting it to 18 months.', 'Immigration Health Surcharge is paid with the visa application.'] },
+        { h: 'India market points', l: ['India is one of the largest sources of international students for the UK, mostly at postgraduate level.', 'Popular subjects: business and management, computer science, data science, engineering, public health.', 'Students and parents care most about total cost, scholarships, job outcomes, Graduate Route and safety.', 'UGC rules from 2023 allow top foreign universities to open campuses in India. Several UK universities are doing this (for example Southampton in Gurugram).', 'Agents are a big channel. Good agent relationships and training matter as much as direct student work.'] },
+        { h: 'Recruitment funnel words to use', l: ['Enquiry, lead, application, offer, acceptance, deposit, CAS, visa, enrolment', 'Conversion rate at each step (for example, offer to deposit)', 'Melt: students who accept but do not turn up', 'Offer-holder engagement: events and calls to reduce melt'] }
+      ],
+      rounds: [
+        { n: 'HR screening call', d: 'About 20-30 minutes. Background, why this role, current CTC and expected CTC, notice period, relocation to Bengaluru, travel.' },
+        { n: 'Hiring manager interview', d: 'Your counselling and recruitment experience, how you handle targets, CRM, agents and parents. Expect a role play: counsel a student or parent on the spot.' },
+        { n: 'Task or presentation (often used for this kind of role)', d: 'For example a short plan to grow applications from one city, or a PowerPoint on recruitment data. Keep it simple and number-led.' },
+        { n: 'Final round, sometimes with the university', d: 'Culture fit, values (collaboration, agility, impact, empowerment, integrity) and your commitment to travel.' }
+      ],
+      questions: [
+        { c: 'Opening', q: 'Tell me about yourself.', a: 'I have 3+ years in international education. I started at Collegedunia handling student enquiries, then worked as a Senior Counselor at Gradicle helping 100+ students get into US universities, and now I am a Growth Manager at FirstGrad where I guide students and parents across six countries including the UK, keep the CRM, and help with outreach and webinars. In total I have worked with 350+ students from first enquiry to enrolment. I want to move from the agency side to representing one university, and Acumen’s model fits that.' },
+        { c: 'Motivation', q: 'Why Acumen and why this role?', a: 'Acumen works for the university and does not take money from students. That means the advice I give is honest and the goal is the right students for the university, which is how I like to work. I also want to build deep knowledge of one university and the UK system instead of covering many countries lightly.' },
+        { c: 'Motivation', q: 'Why the UK?', a: 'Many Indian students choose the UK for one-year master’s programmes, the Graduate Route and strong subject rankings. I already guide students to the UK, and I want to go deeper on UK admissions, CAS and visa steps so I can give better advice.' },
+        { c: 'Role', q: 'Walk me through how you handle an enquiry from first contact to enrolment.', a: 'I respond the same day, understand the student’s profile, budget and goals, check eligibility, and suggest suitable courses. Then I help with the application and documents, track the offer, follow up on conditions and deposit, guide them on CAS and the visa, and stay in touch until they arrive. Everything is logged in the CRM with a next step and a date.' },
+        { c: 'Role', q: 'How do you work with education agents?', a: 'I treat agents as partners. I keep them updated on their students, share course and deadline changes early, and help them when an application is stuck. If an agent sends weak applications, I explain the entry requirements clearly so the next ones are better. At FirstGrad I work with partner platforms like ApplyBoard and KC Overseas, so I know how the agent side works.' },
+        { c: 'Role', q: 'How do you keep CRM data clean?', a: 'I update every call or message the same day, use the same status names, set a next action date for every open record, and do a weekly check for records with no next step. Clean data makes the weekly report accurate.' },
+        { c: 'Targets', q: 'How do you handle targets?', a: 'I break the target into stages. If I need a certain number of deposits, I work back to how many offers and applications I need, then track each stage weekly. If one stage is weak, like offer to deposit, I focus my calls and offer-holder events there.' },
+        { c: 'Data', q: 'Which recruitment numbers would you report every week?', a: 'New enquiries, applications, offers, acceptances, deposits and CAS issued, plus conversion between each step, split by source (agent, event, direct) and by city. That shows where to spend time.' },
+        { c: 'Role play', q: 'A parent says the UK is too expensive compared with Germany. What do you say?', a: 'I agree cost matters and show the full picture: a one-year UK master’s means one year of fees and living costs instead of two, the student starts earning sooner, and the Graduate Route allows work after study. I share scholarships the university offers and give a clear cost breakdown, then let the family decide.' },
+        { c: 'Role play', q: 'A student with an offer has gone quiet before the deposit deadline. What do you do?', a: 'I call first, then follow with a WhatsApp and email. I ask what is holding them back: money, a competing offer, family concerns or visa worries. Then I address that specific point, share scholarship or payment options if relevant, and invite them to an offer-holder session. I log the reason in the CRM so we can see patterns.' },
+        { c: 'Behavioural', q: 'Tell me about a time you handled a difficult stakeholder.', a: 'Use the story "Handling an upset parent or student". Keep it to two minutes: what happened, what you did the same day, and the result.', story: 'escalation' },
+        { c: 'Behavioural', q: 'Tell me about something you improved.', a: 'Use the story "Improving onboarding and website QA" or "Growing a 2,000-member student community".', story: 'community' },
+        { c: 'Logistics', q: 'This role needs frequent travel and is on-site in Bengaluru. Are you comfortable with that?', a: 'Yes. I am ready to relocate to Bengaluru and travel within India for events, school visits and agent meetings. (Only say this if it is true. If you need time to relocate, give a clear date.)' },
+        { c: 'Logistics', q: 'What are your salary expectations?', a: 'Give a range based on your current CTC plus a fair increase, and say you are flexible for the right role. Research similar roles on Glassdoor or AmbitionBox the day before.' },
+        { c: 'Knowledge', q: 'What is a CAS and why does it matter?', a: 'A CAS is the Confirmation of Acceptance for Studies that the university issues once the student has met conditions and paid any deposit. The student needs the CAS number for the Student visa, so delays in CAS directly delay arrivals.' }
+      ],
+      storyIds: ['caseload', 'community', 'escalation', 'documents'],
+      gaps: [
+        { g: 'No direct UK university or in-country representation experience', h: 'Say that she already guides students to the UK and completed British Council UK Agent and Counsellor Training. Show UK knowledge in answers (CAS, funds rule, Graduate Route).' },
+        { g: 'On-site in Bengaluru, she is in Varanasi', h: 'Decide the relocation answer before the HR call and give a clear joining date.' },
+        { g: 'Social media and design tools', h: 'Mention the WhatsApp community and webinar promotion. Learn Canva basics before the interview and say so.' }
+      ],
+      ask: [
+        'Which university will I support, and what are its main targets for India this year?',
+        'How is success measured in the first six months?',
+        'How much of the month is travel, and which cities?',
+        'How do Acumen and the university admissions team split the work on applications and CAS?',
+        'What does the training look like for a new adviser?'
+      ],
+      plan: [
+        { p: 'First 30 days', l: ['Learn the university’s courses, entry rules, fees and scholarships', 'Learn the CRM setup and reporting format', 'Meet the key agents and university contacts'] },
+        { p: 'Days 31-60', l: ['Own the enquiry and offer-holder follow-up pipeline', 'Support at least one event or school visit', 'Send the first weekly report with conversion by stage'] },
+        { p: 'Days 61-90', l: ['Suggest one improvement backed by data (for example, offer-to-deposit calls)', 'Build a regular update routine for top agents', 'Hit the first agreed targets'] }
+      ],
+      checklist: [
+        'Read the job description twice and highlight 5 keywords',
+        'Look up Acumen and Sannam S4 on LinkedIn and their website',
+        'Revise UK admissions: UCAS, intakes, conditional offers, CAS',
+        'Revise UK Student visa rules on gov.uk (funds, 28-day rule, Graduate Route)',
+        'Practise "Tell me about yourself" out loud in under 2 minutes',
+        'Practise the parent cost role play',
+        'Prepare 3 STAR stories with real numbers',
+        'Decide the relocation and travel answer',
+        'Prepare salary range',
+        'Keep resume PDF and cover letter ready to share'
+      ]
+    },
+
+    {
+      id: 'unext-ops',
+      company: 'UNext Learning (Manipal Group)',
+      short: 'UNext',
+      title: 'Operations / Program Coordinator',
+      location: 'Bangalore',
+      mode: 'Office (Bangalore)',
+      type: 'Full-time',
+      experience: '3-5 years',
+      source: 'https://www.linkedin.com/posts/anandhu-k-anil-739707178_hiring-operations-programcoordinator-share-7531614571602780160-ABRc/',
+      howToApply: 'Email resume to anandhu.anil@u-next.com or DM Anandhu K Anil on LinkedIn',
+      deadline: '',
+      status: 'To apply',
+      color: '#188038',
+      fit: 70,
+      fitNote: 'Good match on coordination, stakeholders and EdTech. She is at the low end of 3-5 years and has less vendor and LMS exposure.',
+      resume: 'Shreya_Jaiswal_Resume_UNext',
+      coverLetter: 'Shreya_Jaiswal_Cover_Letter_UNext',
+      summary: 'Run day-to-day operations for UNext programmes: track processes, coordinate vendors, partners and internal teams, keep clients updated, solve escalations, and use MS Office, the LMS and project tools.',
+      jd: [
+        { h: 'Role', p: ['Operations / Program Coordinator, UNext Learning, Bangalore. 3-5 years of experience. Looking for a proactive, detail-oriented person with experience in operations or programme coordination.'] },
+        { h: 'Key responsibilities and skills', l: ['Operations management: process tracking, operational coordination and process improvement', 'Vendor and partner management: coordinating with vendors, partners and internal teams', 'Stakeholder management: managing multiple stakeholders and keeping communication smooth', 'Client management: client interactions, managing expectations, regular updates and resolving escalations', 'Communication and problem-solving: strong verbal and written communication, adaptability, problem-solving', 'Tools: MS Office (Excel, PowerPoint, Word), with exposure to LMS, EdTech platforms and project management tools'] },
+        { h: 'How to apply', p: ['Share your resume at anandhu.anil@u-next.com, or DM Anandhu K Anil on LinkedIn. Posted by Anandhu K Anil (UNext Talent Acquisition).'] }
+      ],
+      company_brief: [
+        'UNext Learning is a wholly owned subsidiary of the Manipal Education and Medical Group (MEMG), based in Bangalore. It started operations in January 2021.',
+        'It runs a full-stack online learning platform for universities and companies: online degrees, professional courses, enterprise learning and digital assessments.',
+        'Group brands linked to UNext have included Online Manipal (online degrees from Manipal universities), Jigsaw Academy (data science and tech courses) and MeritTrac (testing and assessments).',
+        'It has a strong focus on BFSI (banking, financial services and insurance) training and reports training 3,50,000+ BFSI professionals and working with 50+ banks.',
+        'Awards it lists include GSV 150 (2025 and 2026) and HR World Future Skills Awards 2024, Learning Provider of the Year.',
+        'Leadership changes over time. Check the current CEO on LinkedIn before the interview.'
+      ],
+      day: [
+        'Track programme schedules: batches, live classes, assessments and results in the LMS and trackers.',
+        'Coordinate with faculty, vendors (content, proctoring, logistics) and partner universities or client companies.',
+        'Send clients and learners regular status updates, and handle escalations such as missed sessions or result delays.',
+        'Maintain Excel trackers and make PowerPoint updates for managers and clients.',
+        'Find repeated problems and suggest process fixes.'
+      ],
+      know: [
+        { h: 'Programme operations words', l: ['Batch, cohort, live session, recorded session, LMS, assessment, proctoring, grading, certification', 'SLA (agreed turnaround time), TAT, escalation matrix, tracker, MIS report', 'Vendor onboarding, purchase order, invoice follow-up', 'Learner NPS or CSAT, completion rate, drop-off rate'] },
+        { h: 'Excel to brush up', l: ['VLOOKUP or XLOOKUP, IF, COUNTIF and SUMIF', 'Pivot tables for counts by batch or status', 'Conditional formatting to show overdue items', 'Simple charts for weekly updates'] },
+        { h: 'Project tools to name', l: ['Trackers in Excel or Google Sheets', 'Tools like Trello, Asana, Jira or Monday.com (learn one basic board before the interview)', 'CRM experience: Close CRM and Zoho CRM'] }
+      ],
+      rounds: [
+        { n: 'HR or talent acquisition call', d: 'Background, why you are leaving, CTC, notice period, Bangalore relocation, comfort with operations work.' },
+        { n: 'Hiring manager round', d: 'Real situations: managing many stakeholders, a vendor delay, an angry client, tracking many tasks. Expect "how would you handle" questions.' },
+        { n: 'Excel or case task (common for operations roles)', d: 'For example, clean a small tracker, build a pivot, or plan how to run a new batch launch.' },
+        { n: 'Final or HR round', d: 'Culture fit, offer discussion.' }
+      ],
+      questions: [
+        { c: 'Opening', q: 'Tell me about yourself.', a: 'I have 3+ years in EdTech and international education. Across Collegedunia, Gradicle and now FirstGrad, my work has been coordinating many learners and partners at once: tracking every case, working with partner platforms and banks, giving regular updates, and solving issues when they come up. I have handled 350+ learners end to end. I want to move into a dedicated operations and programme coordination role, and UNext’s online learning work is close to what I know.' },
+        { c: 'Motivation', q: 'Why UNext?', a: 'UNext is part of the Manipal group and works on online degrees, professional learning and assessments at scale. I like operations work where small details decide the learner experience, and I already understand learners and education partners. I want to grow in a bigger, structured organisation.' },
+        { c: 'Role', q: 'How do you track many tasks and stakeholders at the same time?', a: 'One tracker with every item, owner, status and due date. I review it every morning, sort by due and blocked items, and send updates before people ask. At FirstGrad I manage 100+ open cases this way in Close CRM and Excel.', story: 'caseload' },
+        { c: 'Role', q: 'A vendor misses a deadline that affects a live batch. What do you do?', a: 'First I tell the affected team and the client quickly with a plan, so nobody is surprised. Then I call the vendor to get a firm new time and find a backup if possible. Afterwards I note what went wrong and add a check, like a reminder two days before each vendor deadline.' },
+        { c: 'Role', q: 'How do you handle an unhappy client?', a: 'Listen fully, repeat back the problem, give a clear time for the next update, fix what I can the same day and escalate what I cannot. Then I follow up even if there is no new information yet.', story: 'escalation' },
+        { c: 'Role', q: 'Tell me about a process you improved.', a: 'Use the story "Improving onboarding and website QA". Explain the problem, what you changed and what got better.', story: 'process' },
+        { c: 'Tools', q: 'How good are you with Excel?', a: 'I use Excel daily for trackers. Be specific and honest: lookups, filters, conditional formatting, and pivot tables if you have used them. If not, practise pivot tables before the interview.' },
+        { c: 'Tools', q: 'Have you used an LMS?', a: 'Be honest: say which platforms you have used (partner portals, CRM, webinar tools like Zoom) and that you pick up new tools quickly. Spend 30 minutes on a free Moodle or Google Classroom demo before the interview so you can talk about it.' },
+        { c: 'Situational', q: 'Two senior stakeholders want different things by the same deadline. What do you do?', a: 'I write down both requests, check the impact and effort, and take it to my manager or both people together with a suggested order. I do not quietly pick one. Once agreed, I confirm in writing.' },
+        { c: 'Situational', q: 'You notice a data error in a report that has already gone to a client. What do you do?', a: 'Tell my manager straight away, send the client a corrected version with a short note, and add a check so it does not happen again.' },
+        { c: 'Experience', q: 'The role asks for 3-5 years. Is your experience enough?', a: 'I have 3+ years, and all of it is coordination with learners, partners and internal teams at volume. I can show how I handled 100+ cases at once. I am ready for the operations side and learn fast.' },
+        { c: 'Logistics', q: 'Are you okay working from Bangalore?', a: 'Give a clear yes with a joining date, only if that is true.' },
+        { c: 'Logistics', q: 'Notice period and salary expectations?', a: 'State the notice period honestly and give a researched range. Say you are flexible for the right role.' }
+      ],
+      storyIds: ['caseload', 'process', 'escalation', 'documents'],
+      gaps: [
+        { g: 'Experience at the low end of 3-5 years', h: 'Lead with volume: 350+ learners, 100+ open cases at once, three companies.' },
+        { g: 'Little direct vendor management or LMS use', h: 'Frame partners (ApplyBoard, KC Overseas, banks) as vendor and partner coordination. Try a free LMS demo before the interview.' },
+        { g: 'Based in Varanasi', h: 'Prepare a clear relocation answer and date.' }
+      ],
+      ask: [
+        'Which programmes or clients would I support first?',
+        'What does a normal week look like for this role?',
+        'Which LMS and project tools does the team use?',
+        'How is performance measured for coordinators?',
+        'What are the biggest operational challenges right now?'
+      ],
+      plan: [
+        { p: 'First 30 days', l: ['Learn the programmes, LMS and trackers', 'Meet vendors, partners and internal owners', 'Shadow escalations to learn the usual issues'] },
+        { p: 'Days 31-60', l: ['Own trackers and client updates for assigned programmes', 'Keep all items on time and log every escalation', 'Suggest one quick fix for a repeated issue'] },
+        { p: 'Days 61-90', l: ['Run assigned programmes end to end', 'Build a simple weekly dashboard', 'Put one process improvement in place'] }
+      ],
+      checklist: [
+        'Read about UNext, Online Manipal, Jigsaw Academy and MeritTrac',
+        'Check current UNext leadership on LinkedIn',
+        'Practise Excel pivot tables and XLOOKUP',
+        'Try a free LMS demo (Moodle or Google Classroom)',
+        'Prepare the vendor delay and angry client answers',
+        'Prepare 3 STAR stories with numbers',
+        'Practise "Tell me about yourself" in under 2 minutes',
+        'Decide relocation answer and salary range',
+        'Email resume and cover letter to anandhu.anil@u-next.com'
+      ]
+    },
+
+    {
+      id: 'heriot-watt',
+      company: 'Heriot-Watt University, India Team',
+      short: 'Heriot-Watt',
+      title: 'Admissions Officer - India',
+      location: 'Remote, anywhere in India',
+      mode: 'Remote',
+      type: 'Full-time',
+      experience: 'International admissions experience essential',
+      source: 'https://www.linkedin.com/posts/sabarinath-vijayakumar-44955549_admissions-officer-india-ugcPost-7525832503648133120-vF4t/',
+      howToApply: 'Email CV and covering letter to india@hw.ac.uk',
+      deadline: '2026-11-15',
+      status: 'Applied',
+      color: '#a142f4',
+      fit: 60,
+      fitNote: 'Processing skills match well. They want experience inside a university, and hers is agency-side.',
+      resume: 'Shreya_Jaiswal_Resume_Heriot_Watt',
+      coverLetter: 'Shreya_Jaiswal_Cover_Letter_Heriot_Watt',
+      summary: 'A dedicated admissions role, not recruitment. Assess applications against entry criteria, evaluate Indian and international qualifications, verify documents, issue offers and keep CRM records.',
+      jd: [
+        { h: 'Role', p: ['Heriot-Watt University is looking for a dedicated Admissions Officer for its India team. The role focuses only on managing and supporting admissions: efficient application processing and a good applicant experience. Remote, anywhere in India. Deadline 15 November 2026.'] },
+        { h: 'Key responsibilities', l: ['Manage and coordinate end-to-end international admissions', 'Assess applications against entry and eligibility criteria', 'Evaluate Indian and international academic qualifications', 'Review transcripts, certificates and supporting documents', 'Manage processing, offer issuance and admissions communications', 'Keep accurate applicant records in the university CRM', 'Liaise with academic departments and central admissions', 'Follow university admissions policies', 'Monitor application progress'] },
+        { h: 'Essential requirements', l: ['Experience working exclusively in international admissions within a university or higher education institution', 'Experience in application assessment and processing', 'CRM and admissions platforms', 'Strong understanding of Indian education systems', 'Knowledge of international qualifications', 'Communication, organisation and analytical skills', 'Attention to detail with many applications and deadlines'] },
+        { h: 'Important', p: ['This is an admissions position, not student recruitment. Candidates whose experience is only recruitment, marketing, business development or agent management will not meet the requirements.'] }
+      ],
+      company_brief: [
+        'Heriot-Watt University was founded in 1821 and has campuses in Edinburgh, the Scottish Borders and Orkney in the UK, plus Dubai and Malaysia.',
+        'It is known for engineering, business, actuarial science, energy and textiles and design.',
+        'The India team handles admissions for Indian applicants, so knowledge of Indian boards and degrees is central.'
+      ],
+      day: [
+        'Assess new applications against entry rules for each programme.',
+        'Check transcripts, mark sheets, degree certificates and English scores.',
+        'Issue conditional or unconditional offers and send admissions emails.',
+        'Update applicant records in the CRM and pass complex cases to academic departments.'
+      ],
+      know: [
+        { h: 'Indian qualifications', l: ['Class 10 and 12 boards: CBSE, CISCE (ICSE/ISC), state boards, NIOS', 'Degrees: 3-year BCom, BA, BSc; 4-year BTech and BE; percentages, CGPA on 10-point scales', 'Converting CGPA to percentage depends on the university’s rules; follow the published equivalency', 'UK usually treats a 3-year Indian degree as broadly comparable for many master’s programmes, with grade thresholds set by each university'] },
+        { h: 'Admissions words', l: ['Entry requirements, equivalency, conditional and unconditional offer, conditions, deferral, CAS, ATAS (for some STEM programmes)'] }
+      ],
+      rounds: [
+        { n: 'Shortlisting from CV and cover letter', d: 'Applications closed on 15 November 2026.' },
+        { n: 'Panel interview', d: 'Likely competency-based questions plus a practical exercise on assessing sample applications.' }
+      ],
+      questions: [
+        { c: 'Role', q: 'How would you assess an applicant with a 3-year BCom and 62% for an MSc in Finance?', a: 'Check the programme’s published entry requirement for Indian degrees, convert the grade using the university’s rules, check any subject requirement like maths or finance modules, and check the English requirement. Then decide offer, conditional offer, or refer to the academic department if borderline.' },
+        { c: 'Role', q: 'What do you check on a transcript?', a: 'Name and date of birth match the passport, the institution is recognised, all years and semesters are present, the final grade or CGPA, backlogs, and whether the degree is complete or still in progress.' },
+        { c: 'Role', q: 'How do you stay accurate with many applications?', a: 'Use the story "Managing 100+ open cases at once" and "Catching document problems before submission".', story: 'documents' },
+        { c: 'Motivation', q: 'Why admissions and not recruitment?', a: 'The part of my work I enjoy most is checking files carefully and getting decisions right. I want to focus on that full time.' }
+      ],
+      storyIds: ['documents', 'caseload'],
+      gaps: [
+        { g: 'No experience inside a university', h: 'Stress the processing work she does every day and her knowledge of Indian qualifications.' }
+      ],
+      ask: [
+        'What volume of applications does the India team handle per intake?',
+        'Which CRM and admissions system does the team use?',
+        'How are borderline cases referred to academic departments?'
+      ],
+      plan: [
+        { p: 'First 30 days', l: ['Learn entry requirements and equivalency rules', 'Learn the CRM and offer templates'] },
+        { p: 'Days 31-90', l: ['Process an agreed caseload on time', 'Suggest improvements to applicant communication'] }
+      ],
+      checklist: [
+        'Application sent to india@hw.ac.uk',
+        'Revise Indian board and degree grading',
+        'Prepare transcript-checking answer',
+        'Prepare 2 STAR stories'
+      ]
+    }
+  ],
+
+  general: {
+    star: [
+      'Situation: one or two lines on the context.',
+      'Task: what you needed to achieve.',
+      'Action: what you did. Use "I", not "we". This should be the longest part.',
+      'Result: what changed, with a number if you have one.'
+    ],
+    hr: [
+      { q: 'Why are you leaving your current job?', a: 'Keep it positive: you want a role with more focus on what you enjoy and a bigger organisation to grow in. Never criticise your current employer.' },
+      { q: 'What are your strengths?', a: 'Organisation with large caseloads, clear communication with students, parents and partners, and staying calm with escalations. Give one example for each.' },
+      { q: 'What is your weakness?', a: 'Pick a real one you are working on, for example taking on too much yourself, and say what you now do about it, like flagging capacity early to your manager.' },
+      { q: 'Where do you see yourself in 3 years?', a: 'Doing this work at a senior level, owning a bigger portfolio, and helping train new team members.' },
+      { q: 'Do you have any questions for us?', a: 'Always ask two or three. Use the list on the job page.' }
+    ],
+    dayBefore: [
+      'Test the video link, camera and mic if the interview is online',
+      'Keep a copy of the resume you sent open',
+      'Have a notepad with your 3 STAR stories in short points',
+      'Look up the interviewer on LinkedIn',
+      'Plan the route and leave 30 minutes early for in-person interviews',
+      'Sleep on time'
+    ],
+    after: [
+      'Send a short thank-you email within 24 hours',
+      'Write down the questions you were asked and how you answered',
+      'Update the job status in this app'
+    ]
+  },
+
+  resources: [
+    { t: 'UK Student visa (gov.uk)', u: 'https://www.gov.uk/student-visa', d: 'Official rules on funds, CAS and how to apply.' },
+    { t: 'UK Graduate visa (gov.uk)', u: 'https://www.gov.uk/graduate-visa', d: 'Post-study work rules.' },
+    { t: 'UCAS international students', u: 'https://www.ucas.com/international', d: 'How UK undergraduate applications work.' },
+    { t: 'British Council Study UK', u: 'https://study-uk.britishcouncil.org/', d: 'Student-facing UK study information.' },
+    { t: 'Sannam S4 Group: At a glance', u: 'https://sannams4.com/at-a-glance/', d: 'Group facts for the Acumen interview.' },
+    { t: 'Acumen', u: 'https://acumen.education/', d: 'Services and news.' },
+    { t: 'UNext Learning', u: 'https://u-next.com/about-us', d: 'About UNext.' },
+    { t: 'Manipal Group: UNext', u: 'https://manipalgroup.com/unext-learning/', d: 'Group page for UNext and MeritTrac.' },
+    { t: 'Heriot-Watt University', u: 'https://www.hw.ac.uk/', d: 'Programmes and entry requirements.' },
+    { t: 'AmbitionBox salaries', u: 'https://www.ambitionbox.com/', d: 'Check salary ranges before HR calls.' }
+  ]
+};
+
+// Candidates on this desk. Seed content is copied into Supabase the first time each candidate is opened.
+window.SEED.candidates = {
+  pavan: {
+    id: 'pavan', short: 'Pavan', color: '#0b57d0',
+    profile: {
+      name: 'Pavan Kumar S G',
+      headline: 'Product Manager / Product Owner',
+      location: 'Bengaluru, Karnataka',
+      email: 'reachpavan02@gmail.com',
+      phone: '+91 9739939912',
+      linkedin: 'linkedin.com/in/pavan-kumar-88b701b7',
+      targets: 'Product Manager, Product Owner, APM, functional Business Analyst, Scrum Master. Bengaluru or Remote India.'
+    },
+    stories: {},
+    jobs: []
+  },
+  shreya: {
+    id: 'shreya', short: 'Shreya', color: '#a142f4',
+    profile: Object.assign({}, window.SEED.profile, { targets: 'Operations, Customer Success, Partnerships, Talent Acquisition, junior Finance at Big 4 and MNCs. Bengaluru or Remote India. No sales targets.' }),
+    stories: window.SEED.stories,
+    jobs: window.SEED.jobs
+  }
+};
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const SEED = window.SEED;
+  const CFG = window.APP_CONFIG || {};
+  const STATUSES = ['Ready to submit', 'Submit now', 'Needs you', 'Applied', 'Shortlisted', 'Interview', 'Offer', 'Rejected'];
+  const WAITING = ['Ready to submit', 'Needs you'];
+  const PREP_STATUSES = ['To apply', 'Applied', 'Interviewing', 'Offer', 'Rejected', 'Closed'];
+  const DEFAULT_CHECKS = ['Read the job description and highlight 5 keywords', 'Research the company on LinkedIn and its website', 'Re-read the exact resume that was sent', 'Prepare 3 STAR stories with numbers', 'Practise "Tell me about yourself" in under 2 minutes', 'Prepare questions to ask', 'Decide salary range and notice period answer'];
+
+  /* ---------- helpers ---------- */
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'item';
+  const icon = (n, cls = '') => `<span class="ms ${cls}" aria-hidden="true">${n}</span>`;
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : (typeof u === 'string' && /^docs\/[\w-]+\.(pdf|png)$/.test(u) ? u : '');
+  const istNow = () => new Date(Date.now() + 5.5 * 3600000);
+  const istDate = (offsetDays = 0) => new Date(istNow().getTime() - offsetDays * 86400000).toISOString().slice(0, 10);
+  const istStamp = () => istNow().toISOString().slice(0, 16).replace('T', ' ');
+  const day = (d) => String(d || '').slice(0, 10);
+  const fmtDay = (d) => { const s = day(d); if (!s) return ''; const x = new Date(s + 'T00:00:00'); return isNaN(x) ? s : x.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
+  const fmtWhen = (d) => { if (!d) return ''; const s = String(d); const t = s.length > 10 ? s.slice(11, 16) : ''; return fmtDay(s) + (t ? ', ' + t : ''); };
+  const stCls = (s) => 'st-' + slug(s || 'applied');
+  const normStatus = (s) => { const v = String(s || '').trim(); if (/^needs/i.test(v)) return 'Needs you'; const hit = STATUSES.find(x => x.toLowerCase() === v.toLowerCase()); return hit || (v ? v : 'Applied'); };
+
+  /* ---------- state ---------- */
+  const state = {
+    mode: 'demo', user: null, member: true, authReady: false,
+    cand: readLS('jhd:cand') || 'pavan',
+    candidates: {},
+    d: {}, // per candidate: { apps, skipped, runs, companies, jobs, progress, loaded }
+    ui: { q: '', range: '7', from: '', to: '', status: 'All', platform: 'All', sort: 'new', sel: new Set(), coFam: 'All', runRange: '7', practice: {} }
+  };
+  function readLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function writeLS(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  const D = () => state.d[state.cand] || (state.d[state.cand] = { apps: [], skipped: [], runs: [], companies: [], jobs: [], progress: {}, loaded: false });
+  const C = () => state.candidates[state.cand] || SEED.candidates[state.cand];
+  const who = () => (C() && C().short) || 'you';
+  const prog = (id) => { const d = D(); if (!d.progress[id]) d.progress[id] = { checks: {}, notes: '', known: {} }; return d.progress[id]; };
+
+  /* ---------- backend ---------- */
+  let sb = null;
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+
+  async function init() {
+    if (CFG.supabaseUrl && CFG.supabaseAnonKey) {
+      try {
+        await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+        sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+        state.mode = 'live';
+        const { data } = await sb.auth.getSession();
+        state.user = data && data.session ? data.session.user : null;
+        sb.auth.onAuthStateChange((_e, session) => { const was = state.user && state.user.id; state.user = session ? session.user : null; if ((state.user && state.user.id) !== was) { state.d = {}; boot(); } });
+      } catch (e) { sb = null; state.mode = 'demo'; toast('Could not reach Supabase. Showing example data.'); }
+    }
+    await boot();
+  }
+
+  async function boot() {
+    state.authReady = true;
+    if (state.mode === 'live' && !state.user) { render(); return; }
+    if (state.mode === 'live') {
+      const { error } = await sb.from('candidates').select('id').limit(1);
+      state.member = !error;
+      if (!state.member) { render(); return; }
+      await loadCandidates();
+      subscribe();
+    } else {
+      Object.values(SEED.candidates).forEach(c => { state.candidates[c.id] = { id: c.id, short: c.short, color: c.color, profile: c.profile, stories: c.stories }; });
+    }
+    await loadCand(state.cand);
+    render();
+  }
+
+  async function loadCandidates() {
+    const { data } = await sb.from('candidates').select('*');
+    const have = new Set((data || []).map(r => r.id));
+    const missing = Object.values(SEED.candidates).filter(c => !have.has(c.id));
+    if (missing.length) {
+      await sb.from('candidates').upsert(missing.map(c => ({ id: c.id, short: c.short, color: c.color, profile: c.profile, stories: c.stories })));
+      for (const c of missing) if (c.jobs.length) await sb.from('jobs').upsert(c.jobs.map(j => ({ candidate: c.id, id: j.id, data: j })));
+    }
+    const { data: all } = await sb.from('candidates').select('*');
+    (all || []).forEach(r => { state.candidates[r.id] = r; });
+    if (!state.candidates[state.cand]) state.cand = Object.keys(state.candidates)[0] || 'pavan';
+  }
+
+  async function loadCand(cand) {
+    const d = state.d[cand] || (state.d[cand] = { apps: [], skipped: [], runs: [], companies: [], jobs: [], progress: {}, loaded: false });
+    if (state.mode !== 'live') {
+      if (!d.loaded) { const s = SEED.candidates[cand]; d.jobs = clone(s.jobs); d.apps = demoApps(cand); d.runs = demoRuns(cand); d.companies = []; d.skipped = []; d.loaded = true; }
+      return;
+    }
+    const q = (t, cols = '*') => sb.from(t).select(cols).eq('candidate', cand);
+    const [a, s, r, co, j, p] = await Promise.all([
+      fetchAll(() => q('apps').order('date', { ascending: false })),
+      fetchAll(() => q('skipped')),
+      q('runs').order('started', { ascending: false }).limit(300),
+      fetchAll(() => q('companies').order('fit_score', { ascending: false })),
+      q('jobs').order('created_at', { ascending: false }),
+      q('progress')
+    ]);
+    d.apps = a; d.skipped = s; d.runs = (r.data || []);
+    d.companies = co.map(x => Object.assign({ id: x.id, fit_score: x.fit_score }, x.data));
+    d.jobs = (j.data || []).map(x => x.data);
+    d.progress = {}; (p.data || []).forEach(x => { d.progress[x.job_id] = x.data; });
+    d.loaded = true;
+  }
+  async function fetchAll(mk) { const out = []; for (let from = 0; ; from += 1000) { const { data, error } = await mk().range(from, from + 999); if (error) { toast('Could not load: ' + error.message); break; } out.push(...data); if (data.length < 1000) break; } return out; }
+
+  let reloadTimer;
+  function subscribe() {
+    try {
+      sb.channel('desk').on('postgres_changes', { event: '*', schema: 'public' }, (p) => {
+        const c = (p.new && p.new.candidate) || (p.old && p.old.candidate);
+        if (c && c !== state.cand) { if (state.d[c]) state.d[c].loaded = false; return; }
+        clearTimeout(reloadTimer); reloadTimer = setTimeout(async () => { await loadCand(state.cand); if (!busyTyping()) render(); }, 800);
+      }).subscribe();
+    } catch (e) { /* realtime optional */ }
+    setInterval(async () => { if (document.hidden || busyTyping()) return; await loadCand(state.cand); render(); }, 120000);
+  }
+  const busyTyping = () => { const a = document.activeElement; return a && ['notes', 'import-json', 'q'].includes(a.id); };
+
+  async function write(table, rows, conflict) {
+    if (state.mode !== 'live') return { error: null };
+    const out = { error: null, n: 0 };
+    for (let i = 0; i < rows.length; i += 500) {
+      const { error } = await sb.from(table).upsert(rows.slice(i, i + 500), { onConflict: conflict });
+      if (error) { out.error = error; break; } out.n += Math.min(500, rows.length - i);
+    }
+    return out;
+  }
+  async function saveApp(a) {
+    const d = D(); const i = d.apps.findIndex(x => x.id === a.id); if (i >= 0) d.apps[i] = a; else d.apps.unshift(a);
+    const row = Object.assign({}, a, { candidate: state.cand, updated_at: new Date().toISOString() });
+    const r = await write('apps', [row], 'candidate,id'); if (r.error) toast('Not saved: ' + r.error.message);
+  }
+  async function saveJob(job) {
+    if (!job.created) job.created = new Date().toISOString();
+    const d = D(); const i = d.jobs.findIndex(j => j.id === job.id); if (i >= 0) d.jobs[i] = job; else d.jobs.unshift(job);
+    const r = await write('jobs', [{ candidate: state.cand, id: job.id, data: job, updated_at: new Date().toISOString() }], 'candidate,id'); if (r.error) toast('Not saved: ' + r.error.message);
+  }
+  async function deleteJob(id) {
+    const d = D(); d.jobs = d.jobs.filter(j => j.id !== id); delete d.progress[id];
+    if (state.mode === 'live') { await sb.from('jobs').delete().eq('candidate', state.cand).eq('id', id); await sb.from('progress').delete().eq('candidate', state.cand).eq('job_id', id); }
+  }
+  const progTimers = {};
+  function saveProgress(id) {
+    clearTimeout(progTimers[id]);
+    progTimers[id] = setTimeout(async () => { const r = await write('progress', [{ candidate: state.cand, job_id: id, data: D().progress[id], updated_at: new Date().toISOString() }], 'candidate,job_id'); if (r.error) toast('Progress not saved: ' + r.error.message); }, 500);
+  }
+  async function uploadDoc(file, jobId) {
+    if (state.mode !== 'live') throw new Error('Connect Supabase to upload files.');
+    const path = `${state.cand}/${jobId}/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g, '_')}`;
+    const { error } = await sb.storage.from(CFG.bucket || 'documents').upload(path, file, { upsert: true });
+    if (error) throw error; return 'storage:' + path;
+  }
+  async function openDoc(ref) {
+    if (ref.startsWith('storage:')) { const { data, error } = await sb.storage.from(CFG.bucket || 'documents').createSignedUrl(ref.slice(8), 600); if (error) return toast('Could not open file: ' + error.message); window.open(data.signedUrl, '_blank', 'noopener'); }
+  }
+
+  /* ---------- example data for the preview ---------- */
+  function demoApps(cand) {
+    const t = (o, h) => istDate(o) + ' ' + h;
+    const rows = cand === 'shreya' ? [
+      ['Example Corp GCC', 'Accounts Payable Analyst', 'Company site (Workday)', 'Ready to submit', 0, '10:20'], ['Sample Big 4 LLP', 'Associate, HR Operations', 'LinkedIn Easy Apply', 'Applied', 0, '09:05'],
+      ['Demo Retail India', 'Customer Success Associate', 'Naukri', 'Applied', 1, '18:40'], ['Example Bank GBS', 'Operations Analyst', 'Company site (SuccessFactors)', 'Needs you', 2, '12:15'],
+      ['Sample SaaS', 'Partner Success Associate', 'Greenhouse', 'Shortlisted', 5, '11:30'], ['Demo Fintech', 'Talent Acquisition Coordinator', 'Lever', 'Interview', 9, '16:00']
+    ] : [
+      ['Example SaaS', 'Product Owner', 'LinkedIn Easy Apply', 'Applied', 0, '11:10'], ['Sample Fintech', 'Product Manager', 'Greenhouse', 'Ready to submit', 0, '10:02'],
+      ['Demo Edtech', 'Associate Product Manager', 'Naukri', 'Applied', 1, '20:45'], ['Example Retail GCC', 'Business Analyst', 'Company site (Workday)', 'Needs you', 1, '14:20'],
+      ['Sample Health', 'Product Manager II', 'Lever', 'Interview', 4, '09:30'], ['Demo Logistics', 'Scrum Master', 'Indeed', 'Rejected', 12, '15:00']
+    ];
+    return rows.map((r, i) => ({ id: 'example-' + i, date: t(r[4], r[5]), company: r[0], role: r[1], location: 'Bengaluru', platform: r[2], url: '', resume: (cand === 'shreya' ? 'Shreya_Jaiswal' : 'Pavan_Kumar_SG') + '_Resume_' + r[0].split(' ')[0] + '.pdf', status: r[3], note: 'Example row for the preview' }));
+  }
+  function demoRuns() { return [0, 2, 4].map((h, i) => ({ id: 'example-run-' + i, started: istDate(0) + ' 0' + (8 - h) + ':50', chrome_ok: true, searches_done: 12, new_jobs_seen: 20 - h, applied: [5, 0, 3][i], needs_you: 1, skipped: 6, reason_if_zero: i === 1 ? 'Example: every new job was a senior title' : '' })); }
+
+  /* ---------- shell ---------- */
+  const NAV = [
+    { id: 'home', label: 'Dashboard', ic: 'space_dashboard' },
+    { id: 'applications', label: 'Applications', ic: 'send' },
+    { id: 'interviews', label: 'Interviews', ic: 'forum' },
+    { id: 'companies', label: 'Companies', ic: 'apartment' },
+    { id: 'runs', label: 'Runs', ic: 'autorenew' },
+    { id: 'skipped', label: 'Skipped', ic: 'block' },
+    { id: 'prep', label: 'Prep library', ic: 'school' },
+    { id: 'documents', label: 'Documents', ic: 'description' },
+    { id: 'import', label: 'Import', ic: 'upload' },
+    { id: 'settings', label: 'Settings', ic: 'settings' }
+  ];
+  function shell() {
+    document.getElementById('root').innerHTML = `
+      <header class="appbar" id="appbar"><div class="row bar-inner">
+        <button class="icon-btn menu-btn" id="menuBtn" title="Open menu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
+        <a class="brand" href="#home" aria-label="Job Hunt Desk home"><span class="logo"><span>J</span></span><b>Job Hunt Desk</b></a>
+        <label class="search" for="q">${icon('search')}<input id="q" type="search" placeholder="Search applications, companies, interviews" autocomplete="off"></label>
+        <div class="spacer"></div>
+        <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">${icon('refresh')}</button>
+        <button class="icon-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme">${icon('dark_mode')}</button>
+        <a class="avatar" id="avatarBtn" href="#settings" title="Account" aria-label="Account">?</a>
+      </div></header>
+      <div class="layout">
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+          <div class="cand-switch" id="candSwitch" role="tablist" aria-label="Whose job hunt"></div>
+          <nav class="sidenav" id="nav" aria-label="Main"></nav>
+          <div class="side-label"><span>Interviews</span><a href="#interviews" class="side-more">All</a></div>
+          <div class="side-jobs" id="sideJobs"></div>
+          <div class="side-card" id="sideCard"></div>
+        </aside>
+        <div class="side-scrim" id="sideScrim" hidden></div>
+        <div class="content">
+          <main id="main" class="wrap" tabindex="-1"></main>
+          <footer class="site"><div class="wrap">
+            <div class="cols">
+              <div><a class="brand" href="#home"><span class="logo"><span>J</span></span><b>Job Hunt Desk</b></a><p style="margin-top:12px;max-width:44ch">Every application, run and interview for Pavan and Shreya in one place. Claude adds new rows through the Import page.</p></div>
+              <div><h4>Track</h4><ul><li><a href="#applications">Applications</a></li><li><a href="#runs">Runs</a></li><li><a href="#skipped">Skipped</a></li></ul></div>
+              <div><h4>Prepare</h4><ul><li><a href="#interviews">Interviews</a></li><li><a href="#prep">Prep library</a></li><li><a href="#documents">Documents</a></li></ul></div>
+              <div><h4>Manage</h4><ul><li><a href="#import">Import</a></li><li><a href="#settings">Settings</a></li></ul></div>
+            </div>
+            <div class="base"><span>Job Hunt Desk</span><span id="modeLabel"></span></div>
+          </div></footer>
+        </div>
+      </div>`;
+    $('#nav').innerHTML = NAV.map(n => `<a href="#${n.id}" data-nav="${n.id}">${icon(n.ic)}<span class="lbl">${n.label}</span><span class="badge" data-badge="${n.id}"></span></a>`).join('');
+    const setDrawer = (open) => { $('#sidebar').classList.toggle('open', open); $('#sideScrim').hidden = !open; $('#menuBtn').setAttribute('aria-expanded', String(open)); };
+    $('#menuBtn').addEventListener('click', () => setDrawer(!$('#sidebar').classList.contains('open')));
+    $('#sideScrim').addEventListener('click', () => setDrawer(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+    window.addEventListener('hashchange', () => { setDrawer(false); render(); window.scrollTo(0, 0); });
+    $('#q').addEventListener('input', (e) => { state.ui.q = e.target.value.trim().toLowerCase(); const v = route().view; if (!['applications', 'companies', 'interviews', 'skipped'].includes(v)) location.hash = 'applications'; else render(); });
+    $('#themeBtn').addEventListener('click', toggleTheme);
+    $('#refreshBtn').addEventListener('click', async () => { toast('Refreshing...'); await loadCand(state.cand); render(); toast('Up to date'); });
+    window.addEventListener('scroll', () => $('#appbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
+    applyTheme(readLS('jhd:theme') || '');
+  }
+  function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; $('#themeBtn').innerHTML = icon(dark ? 'light_mode' : 'dark_mode'); }
+  function toggleTheme() { const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const next = cur === 'dark' ? 'light' : 'dark'; writeLS('jhd:theme', next); applyTheme(next); }
+  let toastTimer;
+  function toast(msg) { let el = $('#snack'); if (!el) { el = document.createElement('div'); el.id = 'snack'; el.className = 'snack'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3200); }
+  async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Copied'); } catch (e) { toast('Copy is blocked here. Select the text and copy it.'); } }
+
+  function route() {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (h.startsWith('job-')) { const [id, tab] = h.slice(4).split('--'); return { view: 'job', id, tab: tab || 'overview' }; }
+    return { view: NAV.some(n => n.id === h) ? h : 'home' };
+  }
+
+  function render() {
+    if (!state.authReady) return;
+    const main = $('#main');
+    if (state.mode === 'live' && !state.user) { main.innerHTML = viewSignIn(); bindSignIn(); renderChrome({ view: 'none' }); return; }
+    if (state.mode === 'live' && !state.member) { main.innerHTML = `<div class="empty card">${icon('lock')}<p style="margin-top:8px;font-weight:500;color:var(--fg)">${esc(state.user.email)} is not on the member list</p><p>Ask the owner to add this email in Settings, or in the members table in Supabase.</p><button class="btn text" data-act="signout" style="margin-top:12px">Sign out</button></div>`; $$('[data-act="signout"]').forEach(b => b.addEventListener('click', () => sb.auth.signOut())); renderChrome({ view: 'none' }); return; }
+    const r = route();
+    const views = { home: viewHome, applications: viewApps, interviews: viewInterviews, job: viewJob, companies: viewCompanies, runs: viewRuns, skipped: viewSkipped, prep: viewPrep, documents: viewDocuments, import: viewImport, settings: viewSettings };
+    main.innerHTML = (state.mode === 'demo' ? `<div class="banner demo">${icon('science')}Preview with example data. Add your Supabase keys in config.js to use real data.</div>` : '') + (views[r.view] || viewHome)(r);
+    document.body.classList.remove('signed-out'); renderChrome(r); bind(r);
+  }
+  function renderChrome(r) {
+    $$('[data-nav]').forEach(a => { const on = a.dataset.nav === (r.view === 'job' ? 'interviews' : r.view); a.classList.toggle('active', on); a.setAttribute('aria-current', on ? 'page' : 'false'); const ic = a.querySelector('.ms'); if (ic) ic.classList.toggle('fill', on); });
+    $('#candSwitch').innerHTML = Object.values(state.candidates).map(c => `<button role="tab" aria-selected="${c.id === state.cand}" class="cand ${c.id === state.cand ? 'on' : ''}" data-cand="${esc(c.id)}"><span class="cdot" style="background:${esc(c.color || '#0b57d0')}"></span>${esc(c.short)}</button>`).join('');
+    $$('[data-cand]').forEach(b => b.addEventListener('click', async () => { if (b.dataset.cand === state.cand) return; state.cand = b.dataset.cand; writeLS('jhd:cand', state.cand); state.ui.sel = new Set(); if (!D().loaded) { $('#main').innerHTML = '<div class="empty">Loading...</div>'; await loadCand(state.cand); } render(); }));
+    const d = D(); const st = stats();
+    const badge = (id, v) => { const el = document.querySelector(`[data-badge="${id}"]`); if (el) el.textContent = v || ''; };
+    badge('applications', st.waiting ? `${st.applied} · ${st.waiting}!` : st.applied); badge('interviews', d.jobs.length); badge('companies', d.companies.length); badge('skipped', d.skipped.length);
+    $('#sideJobs').innerHTML = d.jobs.slice(0, 8).map(j => `<a class="side-job ${r.view === 'job' && r.id === j.id ? 'active' : ''}" href="#job-${esc(j.id)}"><span class="grow"><span class="nm">${esc(j.short || j.company)}</span><span class="tt">${esc(j.title)}</span></span><span class="sdot ${stCls(j.status)}" title="${esc(j.status)}"></span></a>`).join('') || '<p class="side-empty">No interviews yet</p>';
+    const last = d.runs[0];
+    $('#sideCard').innerHTML = `<div class="sp-top"><span class="ring sm" style="--p:${Math.min(100, st.today * 20)}"><b>${st.today}</b></span><div><div class="sp-t">Applied today</div><div class="sp-s">${st.week} in the last 7 days</div></div></div>
+      <div class="sp-mode">${icon(last ? (last.chrome_ok === false ? 'wifi_off' : 'schedule') : 'schedule')}${last ? 'Last run ' + esc(fmtWhen(last.started)) + ' · ' + (Number(last.applied) || 0) + ' applied' : 'No runs yet'}</div>
+      <div class="sp-mode">${icon(state.mode === 'live' ? 'cloud_done' : 'science')}${state.mode === 'live' ? 'Synced with Supabase' : 'Preview data'}</div>`;
+    $('#modeLabel').textContent = state.mode === 'live' ? (state.user ? 'Signed in as ' + state.user.email : 'Not signed in') : 'Preview with example data';
+    $('#avatarBtn').textContent = state.user && state.user.email ? state.user.email[0].toUpperCase() : (who()[0] || '?');
+  }
+
+  /* ---------- shared bits ---------- */
+  function stats() {
+    const a = D().apps; const t = istDate(0), w = istDate(6);
+    const applied = a.filter(x => x.status !== 'Ready to submit' && x.status !== 'Needs you' && x.status !== 'Submit now');
+    return { applied: applied.length, today: applied.filter(x => day(x.date) === t).length, week: applied.filter(x => day(x.date) >= w).length, waiting: a.filter(x => WAITING.includes(x.status)).length, approved: a.filter(x => x.status === 'Submit now').length, interviews: a.filter(x => ['Shortlisted', 'Interview'].includes(x.status)).length, offers: a.filter(x => x.status === 'Offer').length, rejected: a.filter(x => x.status === 'Rejected').length };
+  }
+  function statusChip(s) { const ic = { 'Ready to submit': 'pending_actions', 'Submit now': 'task_alt', 'Needs you': 'front_hand', Applied: 'send', Shortlisted: 'star', Interview: 'forum', Offer: 'celebration', Rejected: 'block', 'To apply': 'schedule', Interviewing: 'forum', Closed: 'archive' }[s] || 'send'; const label = s === 'Needs you' ? 'Needs ' + who() : s; return `<span class="chip ${stCls(s)}">${icon(ic)}${esc(label)}</span>`; }
+  function emptyBox(title, how, boxed) { return `<div class="empty ${boxed ? 'card' : ''}" style="grid-column:1/-1">${icon('inbox')}<p style="margin-top:8px;font-weight:500;color:var(--fg)">${esc(title)}</p><p style="margin-top:4px">${esc(how)}</p></div>`; }
+  function inRange(dateStr, range, from, to) {
+    const d0 = day(dateStr); if (!d0) return range === 'all';
+    if (range === 'today') return d0 === istDate(0);
+    if (range === 'yesterday') return d0 === istDate(1);
+    if (range === '7') return d0 >= istDate(6);
+    if (range === '30') return d0 >= istDate(29);
+    if (range === 'custom') return (!from || d0 >= from) && (!to || d0 <= to);
+    return true;
+  }
+  const RANGES = [['today', 'Today'], ['yesterday', 'Yesterday'], ['7', '7 days'], ['30', '30 days'], ['all', 'All time'], ['custom', 'Custom']];
+
+  function barChart(apps) {
+    const days = []; for (let i = 13; i >= 0; i--) days.push(istDate(i));
+    const counts = days.map(dd => apps.filter(a => day(a.date) === dd && !WAITING.includes(a.status) && a.status !== 'Submit now').length);
+    const max = Math.max(1, ...counts); const W = 560, H = 150, pad = 22, bw = (W - pad * 2) / days.length;
+    const bars = counts.map((c, i) => { const h = (c / max) * (H - 46); const x = pad + i * bw + 4; const y = H - 24 - h; return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 8).toFixed(1)}" height="${Math.max(h, c ? 2 : 0).toFixed(1)}" rx="4" class="${i === days.length - 1 ? 'cbar-today' : 'cbar'}"><title>${fmtDay(days[i])}: ${c}</title></rect>${c ? `<text x="${(x + (bw - 8) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" class="bar-v">${c}</text>` : ''}`; }).join('');
+    const labels = days.map((dd, i) => (i % 2 === 1 || i === days.length - 1) ? `<text x="${(pad + i * bw + bw / 2).toFixed(1)}" y="${H - 6}" class="bar-l">${esc(fmtDay(dd))}</text>` : '').join('');
+    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Applications per day, last 14 days"><line x1="${pad}" x2="${W - pad}" y1="${H - 24}" y2="${H - 24}" class="axis"></line>${bars}${labels}</svg>`;
+  }
+
+  /* ---------- views ---------- */
+  function viewHome() {
+    const d = D(); const st = stats(); const c = C();
+    const hr = istNow().getUTCHours(); const hello = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    const waiting = d.apps.filter(a => WAITING.includes(a.status)).slice(0, 6);
+    const last = d.runs[0];
+    const upcoming = d.jobs.filter(j => ['Interviewing', 'Applied', 'To apply'].includes(j.status)).slice(0, 4);
+    return `<div class="page-head"><div><div class="eyebrow">${esc(istNow().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }))}</div><h1>${hello}, ${esc(who())}</h1>
+        <p>${st.today} applied today and ${st.week} in the last 7 days. ${st.waiting ? st.waiting + (st.waiting === 1 ? ' application is' : ' applications are') + ' waiting on you.' : 'Nothing is waiting on you.'}</p></div>
+        <a class="btn tonal" href="#applications">${icon('list')}All applications</a></div>
+      <div class="grid g-4" style="margin-bottom:24px">
+        <a class="tonal-card stat linkcard" href="#applications"><span class="k">${icon('send')}Applied</span><span class="v">${st.applied}</span><span class="s">${st.week} in the last 7 days</span></a>
+        <a class="tonal-card stat linkcard ${st.waiting ? 'attn' : ''}" href="#applications"><span class="k">${icon('front_hand')}Waiting on ${esc(who())}</span><span class="v">${st.waiting}</span><span class="s">${st.approved ? st.approved + ' approved, submitting next run' : 'Ready to submit or needs a step'}</span></a>
+        <a class="tonal-card stat linkcard" href="#interviews"><span class="k">${icon('forum')}Interviews</span><span class="v">${st.interviews}</span><span class="s">${st.offers} offers · ${st.rejected} rejected</span></a>
+        <a class="tonal-card stat linkcard" href="#runs"><span class="k">${icon('autorenew')}Last run</span><span class="v">${last ? (Number(last.applied) || 0) : '-'}</span><span class="s">${last ? (last.chrome_ok === false ? 'Chrome not reachable' : 'applied · ' + esc(fmtWhen(last.started))) : 'No runs yet'}</span></a>
+      </div>
+      <div class="split"><div>
+        <section class="section"><div class="row"><h2>Applications per day</h2><span class="eyebrow">Last 14 days</span></div><div class="card">${barChart(d.apps)}</div></section>
+        <section class="section"><div class="row"><h2>Recent applications</h2><a class="btn text" href="#applications">See all</a></div>
+          <div class="card" style="padding:4px 8px">${d.apps.slice(0, 6).map(a => `<div class="app-row mini"><div class="app-main"><div class="t">${esc(a.role)}</div><div class="s">${esc(a.company)} · ${esc(a.platform || 'Direct')} · ${esc(fmtWhen(a.date))}</div></div><div class="app-st">${statusChip(a.status)}</div></div>`).join('') || emptyBox('No applications yet', 'Rows appear here as soon as Claude imports them.')}</div></section>
+      </div><aside class="section">
+        <h2>Waiting on ${esc(who())}</h2>
+        <div class="card" style="padding:8px 14px">${waiting.map(a => `<div class="list-row"><span class="step-ic">${icon(a.status === 'Needs you' ? 'front_hand' : 'pending_actions')}</span><div class="grow"><div class="t">${esc(a.company)}</div><div class="s">${esc(a.role)}${a.note ? ' · ' + esc(a.note) : ''}</div>
+          <div class="row-acts">${a.status === 'Ready to submit' ? `<button class="btn tonal small" data-approve="${esc(a.id)}">${icon('task_alt')}Approve</button>` : ''}${safeUrl(a.url) ? `<a class="btn text small" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Open${icon('open_in_new')}</a>` : ''}</div></div></div>`).join('') || '<div class="empty" style="padding:24px 8px">All clear.</div>'}</div>
+        <h2>Interviews</h2>
+        <div class="card" style="padding:8px 14px">${upcoming.map(j => `<a class="list-row" href="#job-${esc(j.id)}" style="color:inherit"><span class="step-ic">${icon('forum')}</span><div class="grow"><div class="t">${esc(j.short || j.company)}</div><div class="s">${esc(j.title)}</div></div>${statusChip(j.status)}</a>`).join('') || '<div class="empty" style="padding:24px 8px">No interviews yet. Move an application to Shortlisted to start prep.</div>'}</div>
+        ${c && c.profile && c.profile.targets ? `<div class="tonal-card" style="font-size:14px;color:var(--fg-2)"><div class="eyebrow" style="margin-bottom:6px">Targets</div>${esc(c.profile.targets)}</div>` : ''}
+      </aside></div>`;
+  }
+
+  function filteredApps() {
+    const u = state.ui; const q = u.q;
+    let list = D().apps.filter(a => inRange(a.date, u.range, u.from, u.to) && (u.status === 'All' || (u.status === 'Waiting' ? WAITING.includes(a.status) : a.status === u.status)) && (u.platform === 'All' || (a.platform || 'Direct') === u.platform) && (!q || [a.company, a.role, a.location, a.platform, a.note].join(' ').toLowerCase().includes(q)));
+    const s = u.sort;
+    list = list.slice().sort((a, b) => s === 'old' ? String(a.date).localeCompare(String(b.date)) : s === 'company' ? String(a.company).localeCompare(String(b.company)) : String(b.date).localeCompare(String(a.date)));
+    return list;
+  }
+  function viewApps() {
+    const u = state.ui; const all = D().apps; const list = filteredApps();
+    const plats = [...new Set(all.map(a => a.platform || 'Direct'))].sort();
+    const cnt = (f) => list.filter(f).length;
+    const sel = u.sel;
+    return `<div class="page-head"><div><h1>Applications</h1><p>Every application in ${esc(who())}’s name. Change a status on the row, or tick rows to approve several at once.</p></div>
+        <button class="btn outlined" data-act="csv">${icon('content_copy')}Copy as CSV</button></div>
+      <div class="filters card">
+        <div class="frow"><span class="flabel">${icon('date_range')}Date</span><div class="chips">${RANGES.map(([k, l]) => `<button class="filter-chip ${u.range === k ? 'on' : ''}" data-range="${k}">${u.range === k ? icon('check') : ''}${l}</button>`).join('')}</div>
+          ${u.range === 'custom' ? `<div class="dates"><label for="dFrom">From</label><input type="date" id="dFrom" value="${esc(u.from)}"><label for="dTo">To</label><input type="date" id="dTo" value="${esc(u.to)}"></div>` : ''}</div>
+        <div class="frow"><span class="flabel">${icon('filter_list')}Filter</span>
+          <select class="select" id="fStatus" aria-label="Status"><option value="All">All statuses</option><option value="Waiting" ${u.status === 'Waiting' ? 'selected' : ''}>Waiting on ${esc(who())}</option>${STATUSES.map(s => `<option ${u.status === s ? 'selected' : ''} value="${esc(s)}">${esc(s === 'Needs you' ? 'Needs ' + who() : s)}</option>`).join('')}</select>
+          <select class="select" id="fPlat" aria-label="Platform"><option value="All">All platforms</option>${plats.map(p => `<option ${u.platform === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+          <select class="select" id="fSort" aria-label="Sort"><option value="new" ${u.sort === 'new' ? 'selected' : ''}>Newest first</option><option value="old" ${u.sort === 'old' ? 'selected' : ''}>Oldest first</option><option value="company" ${u.sort === 'company' ? 'selected' : ''}>Company A-Z</option></select>
+          ${u.q ? `<span class="chip neutral">${icon('search')}"${esc(u.q)}"<button class="x" data-act="clearq" aria-label="Clear search">${icon('close')}</button></span>` : ''}</div>
+      </div>
+      <div class="sumrow">
+        <span><b>${list.length}</b> shown</span><span><b>${cnt(a => !WAITING.includes(a.status) && a.status !== 'Submit now')}</b> applied</span><span><b>${cnt(a => WAITING.includes(a.status))}</b> waiting</span><span><b>${cnt(a => ['Shortlisted', 'Interview'].includes(a.status))}</b> interviews</span><span><b>${cnt(a => a.status === 'Offer')}</b> offers</span><span><b>${cnt(a => a.status === 'Rejected')}</b> rejected</span>
+      </div>
+      ${sel.size ? `<div class="bulk">${icon('check_box')}<b>${sel.size}</b> selected<div class="spacer"></div><select class="select" id="bulkStatus" aria-label="Set status for selected">${STATUSES.map(s => `<option ${s === 'Submit now' ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select><button class="btn filled small" data-act="bulk">Set status</button><button class="btn text small" data-act="unsel">Clear</button></div>` : ''}
+      <div class="tablewrap card"><table class="apps">
+        <thead><tr><th class="ck"><input type="checkbox" id="ckAll" aria-label="Select all shown" ${list.length && list.every(a => sel.has(a.id)) ? 'checked' : ''}></th><th>Date</th><th>Role</th><th>Platform</th><th>Resume</th><th>Status</th><th>Note</th><th></th></tr></thead>
+        <tbody>${list.map(a => { const url = safeUrl(a.url); const linked = D().jobs.find(j => j.appId === a.id); return `<tr class="${WAITING.includes(a.status) ? 'wait' : ''}">
+          <td class="ck"><input type="checkbox" data-sel="${esc(a.id)}" aria-label="Select ${esc(a.company)}" ${sel.has(a.id) ? 'checked' : ''}></td>
+          <td class="date">${esc(fmtWhen(a.date))}</td>
+          <td><div class="t">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</div><div class="s">${esc(a.company)}${a.location ? ' · ' + esc(a.location) : ''}</div></td>
+          <td><span class="chip neutral">${esc(a.platform || 'Direct')}</span></td>
+          <td class="res">${esc(a.resume || '')}</td>
+          <td><select class="stsel ${stCls(a.status)}" data-status="${esc(a.id)}" aria-label="Status for ${esc(a.company)}">${STATUSES.map(s => `<option ${s === a.status ? 'selected' : ''} value="${esc(s)}">${esc(s === 'Needs you' ? 'Needs ' + who() : s)}</option>`).join('')}${STATUSES.includes(a.status) ? '' : `<option selected>${esc(a.status)}</option>`}</select></td>
+          <td class="note">${esc(a.note || '')}</td>
+          <td class="acts">${linked ? `<a class="btn text small" href="#job-${esc(linked.id)}--prep">Prep</a>` : `<button class="btn text small" data-prep="${esc(a.id)}" title="Create an interview prep page">${icon('school')}Prep</button>`}</td></tr>`; }).join('') || `<tr><td colspan="8">${emptyBox(all.length ? 'No applications match these filters' : 'No applications yet', all.length ? 'Try a wider date range or clear the filters.' : 'Claude adds rows through the Import page after each run.')}</td></tr>`}</tbody></table></div>`;
+  }
+
+  function viewInterviews() {
+    const q = state.ui.q; const jobs = D().jobs.filter(j => !q || [j.title, j.company].join(' ').toLowerCase().includes(q));
+    const prepPct = (j) => { const l = j.checklist && j.checklist.length ? j.checklist : DEFAULT_CHECKS; const c = prog(j.id).checks || {}; return Math.round(l.filter((_, i) => c[i]).length / l.length * 100); };
+    return `<div class="page-head"><div><h1>Interviews</h1><p>One page per interview with the posting, the exact resume sent, questions, practice and a checklist.</p></div><button class="btn filled" data-act="add">${icon('add')}Add interview</button></div>
+      <div class="grid g-3">${jobs.map(j => { const p = prepPct(j); return `<a class="job-card" href="#job-${esc(j.id)}"><div class="job-top"><div style="min-width:0"><h3>${esc(j.title)}</h3><div class="co">${esc(j.company)}</div></div></div>
+        <div class="meta"><span>${icon('location_on')}${esc(j.location || '')}</span>${j.experience ? `<span>${icon('badge')}${esc(j.experience)}</span>` : ''}</div>
+        <div class="progress-row"><span>Prep</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>
+        <div class="job-foot">${statusChip(j.status)}${j.fit ? `<span class="chip neutral">${icon('target')}${Number(j.fit)}% fit</span>` : ''}</div></a>`; }).join('') || emptyBox('No interviews yet', 'Set an application to Shortlisted or Interview and press Prep, or add one here.', true)}</div>`;
+  }
+
+  /* ---- interview detail ---- */
+  const TABS = [['overview', 'Overview', 'info'], ['description', 'Job description', 'article'], ['documents', 'Resume and cover letter', 'description'], ['prep', 'Interview prep', 'school'], ['questions', 'Questions', 'quiz'], ['practice', 'Practice', 'style'], ['checklist', 'Checklist', 'checklist'], ['notes', 'Notes', 'edit_note']];
+  const checklist = (j) => j.checklist && j.checklist.length ? j.checklist : DEFAULT_CHECKS;
+  const prepPct = (j) => { const l = checklist(j); const c = prog(j.id).checks || {}; return Math.round(l.filter((_, i) => c[i]).length / l.length * 100); };
+  const allQs = (j) => [...(j.questions || []), ...SEED.general.hr.map(x => ({ c: 'HR', q: x.q, a: x.a }))];
+  const story = (id) => { const c = C(); return (c && c.stories && c.stories[id]) || null; };
+  function docInfo(j, kind) {
+    const name = kind === 'resume' ? j.resume : j.coverLetter; const ref = kind === 'resume' ? j.resumeUrl : j.coverUrl; const label = kind === 'resume' ? 'Resume' : 'Cover letter';
+    if (ref && ref.startsWith('storage:')) return { ref, label, file: 'Uploaded file' };
+    if (ref && safeUrl(ref)) return { pdf: safeUrl(ref), label, file: 'Linked file' };
+    if (name && /^[\w-]+$/.test(name)) return { pdf: `docs/${name}.pdf`, img: `docs/${name}.png`, label, file: name + '.pdf' };
+    if (name) return { label, file: name, nofile: true };
+    return null;
+  }
+  function viewJob(r) {
+    const j = D().jobs.find(x => x.id === r.id);
+    if (!j) return emptyBox('This interview is not in the list', 'It may belong to the other person. Switch in the left panel or go back to Interviews.', true);
+    const tab = TABS.some(t => t[0] === r.tab) ? r.tab : 'overview';
+    const body = { overview: tOverview, description: tDesc, documents: tDocs, prep: tPrep, questions: tQs, practice: tPractice, checklist: tCheck, notes: tNotes }[tab](j);
+    return `<a class="btn text" href="#interviews" style="margin-left:-12px;margin-bottom:12px">${icon('arrow_back')}All interviews</a>
+      <div class="job-hero"><div class="t"><h1>${esc(j.title)}</h1><div class="co">${esc(j.company)}</div>
+        <div class="meta" style="margin-top:10px">${j.location ? `<span>${icon('location_on')}${esc(j.location)}</span>` : ''}${j.mode ? `<span>${icon('apartment')}${esc(j.mode)}</span>` : ''}${j.experience ? `<span>${icon('badge')}${esc(j.experience)}</span>` : ''}${j.deadline ? `<span>${icon('event')}Deadline ${esc(fmtDay(j.deadline))}</span>` : ''}</div></div>
+        <div class="job-actions"><select class="select" id="jobStatus" aria-label="Interview status">${PREP_STATUSES.map(s => `<option ${s === j.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+          ${safeUrl(j.source) ? `<a class="btn outlined" href="${esc(safeUrl(j.source))}" target="_blank" rel="noopener">${icon('open_in_new')}Posting</a>` : ''}
+          <button class="icon-btn" data-act="edit" title="Edit" aria-label="Edit">${icon('edit')}</button><button class="icon-btn" data-act="delete" title="Remove" aria-label="Remove">${icon('delete')}</button></div></div>
+      <nav class="tabs" aria-label="Interview sections">${TABS.map(([id, l, ic]) => `<a href="#job-${esc(j.id)}--${id}" class="${id === tab ? 'active' : ''}">${icon(ic)}${l}</a>`).join('')}</nav>
+      <div id="confirmSlot"></div>${body}`;
+  }
+  function tOverview(j) {
+    const pct = prepPct(j);
+    return `<div class="split"><div>
+      <section class="section"><h2>The role in plain words</h2><p class="prose">${esc(j.summary || 'Add a short summary with Edit.')}</p></section>
+      ${(j.day || []).length ? `<section class="section"><h2>What a normal week looks like</h2><ul class="clean">${j.day.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+      ${(j.company_brief || []).length ? `<section class="section"><h2>About the company</h2><ul class="clean">${j.company_brief.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+      ${(j.gaps || []).length ? `<section class="section"><h2>Gaps and how to handle them</h2><div class="card" style="padding:4px 20px">${j.gaps.map(g => `<div class="gap-item"><div><div class="eyebrow">Gap</div><div style="margin-top:4px">${esc(g.g)}</div></div><div><div class="eyebrow">How to handle it</div><div style="margin-top:4px;color:var(--fg-2)">${esc(g.h)}</div></div></div>`).join('')}</div></section>` : ''}
+    </div><aside class="section">
+      ${j.fit ? `<div class="card fit"><div class="ring" style="--p:${Number(j.fit) || 0}"><b>${Number(j.fit) || 0}%</b></div><div><div class="eyebrow">Fit</div><p style="font-size:14px;color:var(--fg-2);margin-top:4px">${esc(j.fitNote || '')}</p></div></div>` : ''}
+      <div class="card"><dl class="kv"><dt>Status</dt><dd>${statusChip(j.status)}</dd><dt>How to apply</dt><dd>${esc(j.howToApply || '-')}</dd><dt>Prep</dt><dd><div class="progress-row"><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}%</span></div></dd></dl></div>
+      <a class="btn filled" href="#job-${esc(j.id)}--practice">${icon('play_arrow')}Start practice</a>
+    </aside></div>`;
+  }
+  function tDesc(j) {
+    if (!(j.jd || []).length) return `<div class="card prose">${j.jdText ? esc(j.jdText).replace(/\n/g, '<br>') : 'No description saved. Use Edit to paste it in.'}</div>`;
+    return `<div class="card" style="padding:28px"><div class="prose" style="display:flex;flex-direction:column;gap:22px">${j.jd.map(s => `<div class="section" style="gap:8px"><h3>${esc(s.h)}</h3>${(s.p || []).map(p => `<p>${esc(p)}</p>`).join('')}${s.l ? `<ul class="clean">${s.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>
+      ${safeUrl(j.source) ? `<div class="banner" style="margin-top:24px">${icon('link')}Source: <a href="${esc(safeUrl(j.source))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(j.source)}</a></div>` : ''}</div>`;
+  }
+  function docBlock(j, kind) {
+    const d = docInfo(j, kind); const label = kind === 'resume' ? 'Resume' : 'Cover letter';
+    const up = state.mode === 'live' ? `<label class="btn outlined small" for="up-${kind}">${icon('upload')}${d ? 'Replace' : 'Upload PDF'}</label><input type="file" id="up-${kind}" accept="application/pdf" data-upload="${kind}" hidden>` : '';
+    if (!d) return `<div class="doc"><div class="paper blank">${icon('note_add')}</div><div class="row"><h3>${label}</h3>${up}</div></div>`;
+    const open = d.ref ? `<button class="btn tonal small" data-open="${esc(d.ref)}">${icon('open_in_new')}Open PDF</button>` : d.pdf ? `<a class="btn tonal small" href="${esc(d.pdf)}" target="_blank" rel="noopener">${icon('open_in_new')}Open PDF</a>` : '';
+    return `<div class="doc"><div class="paper">${d.img ? `<img src="${esc(d.img)}" alt="${label}, page 1">` : `<div class="blank">${icon('picture_as_pdf')}<span>${esc(d.file)}</span></div>`}</div>
+      <div class="row"><div><h3>${label}</h3><div class="sub">${esc(d.file)}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${open}${up}</div></div></div>`;
+  }
+  function tDocs(j) { return `<div class="banner" style="margin-bottom:20px">${icon('info')}Keep the exact files that were sent, so prep matches what the recruiter has.</div><div class="grid g-2" style="max-width:900px">${docBlock(j, 'resume')}${docBlock(j, 'cover')}</div>`; }
+  function storyCard(id) { const s = story(id); if (!s) return ''; return `<details class="qa"><summary>${icon('auto_stories')}<span class="q">${esc(s.title)}</span>${icon('expand_more', 'exp')}</summary><div class="body"><div class="star">${[['S', s.s], ['T', s.t], ['A', s.a], ['R', s.r]].map(([l, t]) => `<span class="l">${l}</span><p>${esc(t)}</p>`).join('')}</div></div></details>`; }
+  function tPrep(j) {
+    return `<div class="split"><div>
+      ${(j.rounds || []).length ? `<section class="section"><h2>Likely interview rounds</h2><div class="timeline">${j.rounds.map((x, i) => `<div class="tl"><span class="n">${i + 1}</span><div><h4>${esc(x.n)}</h4><p>${esc(x.d)}</p></div></div>`).join('')}</div></section>` : ''}
+      ${(j.know || []).length ? `<section class="section"><h2>What to know</h2>${j.know.map(k => `<div class="card section" style="gap:8px"><h3>${esc(k.h)}</h3><ul class="clean">${k.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>` : ''}
+      ${(j.storyIds || []).length ? `<section class="section"><h2>Stories to lead with</h2><div>${j.storyIds.map(storyCard).join('')}</div></section>` : ''}
+      ${!(j.rounds || []).length && !(j.know || []).length ? emptyBox('No prep written yet', 'Claude adds rounds, key facts and stories through the Import page.', true) : ''}
+    </div><aside class="section">
+      ${(j.ask || []).length ? `<div class="card section" style="gap:10px"><h3>Questions to ask them</h3><ul class="clean">${j.ask.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${(j.plan || []).length ? `<div class="card section" style="gap:12px"><h3>30-60-90 day plan</h3>${j.plan.map(p => `<div><div class="eyebrow">${esc(p.p)}</div><ul class="clean" style="margin-top:6px">${p.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+    </aside></div>`;
+  }
+  function tQs(j) {
+    const qs = allQs(j); const cats = [...new Set(qs.map(x => x.c))];
+    return `<div class="page-head" style="margin-bottom:16px"><p style="margin:0">${qs.length} questions with suggested answers. Read one, then say it out loud.</p><a class="btn tonal" href="#job-${esc(j.id)}--practice">${icon('style')}Practise as flashcards</a></div>
+      ${cats.map(c => `<section class="section"><h2>${esc(c)}</h2><div>${qs.filter(x => x.c === c).map(x => `<details class="qa"><summary><span class="q">${esc(x.q)}</span>${icon('expand_more', 'exp')}</summary><div class="body"><p>${esc(x.a)}</p>${x.story ? storyCard(x.story) : ''}<div><button class="btn text small" data-copy="${esc(x.a)}" style="margin-left:-12px">${icon('content_copy')}Copy answer</button></div></div></details>`).join('')}</div></section>`).join('')}`;
+  }
+  function tPractice(j) {
+    const qs = allQs(j); const p = state.ui.practice[j.id] || (state.ui.practice[j.id] = { i: 0, show: false });
+    const i = Math.min(p.i, qs.length - 1); const x = qs[i]; const known = prog(j.id).known || {}; const nk = qs.filter(q => known[q.q]).length;
+    return `<div class="split"><div class="flash">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="chip neutral">${esc(x.c)}</span><span style="color:var(--fg-3);font-size:13px;font-variant-numeric:tabular-nums">Card ${i + 1} of ${qs.length}</span></div>
+        <div class="q">${esc(x.q)}</div>
+        ${p.show ? `<div class="a">${esc(x.a)}</div>` : `<p style="color:var(--fg-3)">Answer out loud first, then reveal the suggested answer.</p>`}
+        <div class="nav"><button class="btn outlined" data-pr="prev" ${i === 0 ? 'disabled' : ''}>${icon('chevron_left')}Back</button>
+          ${p.show ? `<button class="btn tonal" data-pr="again">${icon('replay')}Practise again</button><button class="btn filled" data-pr="got">${icon('check')}Got it</button>` : `<button class="btn filled" data-pr="show">${icon('visibility')}Show answer</button>`}
+          <button class="btn text" data-pr="next" ${i === qs.length - 1 ? 'disabled' : ''}>Skip${icon('chevron_right')}</button></div></div>
+      <aside class="section"><div class="card"><div class="eyebrow">Confidence</div><div class="stat" style="margin-top:6px"><span class="v">${nk}/${qs.length}</span><span class="s">marked as got it</span></div><div class="bar" style="margin-top:10px"><i style="width:${Math.round(nk / qs.length * 100)}%"></i></div><button class="btn text small" data-pr="reset" style="margin-top:12px;margin-left:-12px">${icon('restart_alt')}Reset</button></div></aside></div>`;
+  }
+  function tCheck(j) {
+    const l = checklist(j); const c = prog(j.id).checks || {}; const pct = prepPct(j);
+    return `<div class="split"><div class="card" style="padding:8px">${l.map((t, i) => `<label class="check ${c[i] ? 'done' : ''}" for="ck-${i}"><input type="checkbox" id="ck-${i}" data-check="${i}" ${c[i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>
+      <aside class="section"><div class="card fit"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div><div class="eyebrow">Ready</div><p style="font-size:14px;color:var(--fg-2);margin-top:4px">${l.filter((_, i) => c[i]).length} of ${l.length} done</p></div></div>
+      <div class="card section" style="gap:8px"><h3>Day before</h3><ul class="clean">${SEED.general.dayBefore.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></aside></div>`;
+  }
+  function tNotes(j) { return `<div class="field" style="max-width:820px"><label for="notes">Notes: recruiter names, dates, what was asked, follow-ups</label><textarea class="notes" id="notes" placeholder="For example: HR call with Priya on 2 Dec. Asked about notice period. Next round on 5 Dec.">${esc(prog(j.id).notes || '')}</textarea><span id="notesState" style="font-size:12px;color:var(--fg-3)">Saves automatically</span></div>`; }
+
+  const FAM = { 1: 'Customer Success', 2: 'Operations', 3: 'Partnerships', 4: 'Inside Sales', 5: 'Talent Acquisition', 6: 'Finance', 7: 'Growth Ops' };
+  const famName = (f) => FAM[f] || String(f);
+  function viewCompanies() {
+    const q = state.ui.q; const all = D().companies; const fams = [...new Set(all.flatMap(c => c.families || []))].map(String);
+    const f = state.ui.coFam;
+    const list = all.filter(c => (f === 'All' || (c.families || []).map(String).includes(f)) && (!q || [c.name, c.sector, (c.hubs || []).join(' ')].join(' ').toLowerCase().includes(q)));
+    return `<div class="page-head"><div><h1>Companies</h1><p>Employers worth targeting, ranked by fit. Each run starts from the top.</p></div><span class="chip neutral">${icon('apartment')}${all.length} companies</span></div>
+      ${fams.length ? `<div class="chips" style="margin-bottom:16px">${['All', ...fams].map(n => `<button class="filter-chip ${f === n ? 'on' : ''}" data-fam="${esc(n)}">${f === n ? icon('check') : ''}${esc(n === 'All' ? 'All' : famName(n))}</button>`).join('')}</div>` : ''}
+      <div class="grid g-2">${list.map(c => `<div class="card co-card">
+        <div class="co-head"><span class="rank">${all.indexOf(c) + 1}</span><div class="grow"><h3>${esc(c.name)}</h3><div class="s">${esc(c.sector || '')}${(c.hubs || []).length ? ' · ' + esc(c.hubs.join(', ')) : ''}</div></div><span class="score" title="Fit score">${Number(c.fit_score) || 0}</span></div>
+        ${c.fit_reason ? `<p class="why">${esc(c.fit_reason)}</p>` : ''}
+        <div class="chips">${(c.families || []).map(n => `<span class="chip neutral">${esc(famName(n))}</span>`).join('')}</div>
+        ${(c.example_roles || []).length ? `<ul class="roles">${c.example_roles.slice(0, 3).map(r => `<li>${safeUrl(r.url) ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.city ? ` <span class="s">${esc(r.city)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+        ${c.signals ? `<p class="sig">${icon('trending_up')}${esc(c.signals)}</p>` : ''}
+        <div class="co-foot"><span class="s">${esc(c.ats || 'ATS unknown')}${c.account_needed ? ' · account needed' : ''}</span>${safeUrl(c.careers_url) ? `<a class="btn text small" href="${esc(safeUrl(c.careers_url))}" target="_blank" rel="noopener">Careers${icon('open_in_new')}</a>` : ''}</div></div>`).join('') || emptyBox('No companies yet', 'The research list appears here once it is imported.', true)}</div>`;
+  }
+
+  function viewRuns() {
+    const u = state.ui; const runs = D().runs.filter(r => inRange(r.started, u.runRange));
+    const applied = runs.reduce((s, r) => s + (Number(r.applied) || 0), 0); const zero = runs.filter(r => !Number(r.applied) && r.chrome_ok !== false).length; const down = runs.filter(r => r.chrome_ok === false).length;
+    const chip = (r) => r.chrome_ok === false ? `<span class="chip st-rejected">${icon('wifi_off')}Chrome not reachable</span>` : (Number(r.applied) > 0 ? `<span class="chip st-offer">${icon('check_circle')}${Number(r.applied)} applied</span>` : `<span class="chip st-needs-you">${icon('error')}0 applied</span>`);
+    return `<div class="page-head"><div><h1>Runs</h1><p>Each scheduled search-and-apply run, with what it found and why it applied to nothing when that happens.</p></div></div>
+      <div class="chips" style="margin-bottom:16px">${RANGES.filter(r => r[0] !== 'custom').map(([k, l]) => `<button class="filter-chip ${u.runRange === k ? 'on' : ''}" data-runrange="${k}">${u.runRange === k ? icon('check') : ''}${l}</button>`).join('')}</div>
+      <div class="grid g-4" style="margin-bottom:20px">
+        <div class="tonal-card stat"><span class="k">${icon('autorenew')}Runs</span><span class="v">${runs.length}</span><span class="s">In this range</span></div>
+        <div class="tonal-card stat"><span class="k">${icon('send')}Applied</span><span class="v">${applied}</span><span class="s">${runs.length ? (applied / runs.length).toFixed(1) + ' per run' : '-'}</span></div>
+        <div class="tonal-card stat ${zero ? 'attn' : ''}"><span class="k">${icon('error')}Zero runs</span><span class="v">${zero}</span><span class="s">Chrome fine, nothing applied</span></div>
+        <div class="tonal-card stat"><span class="k">${icon('wifi_off')}Chrome down</span><span class="v">${down}</span><span class="s">Laptop asleep or Chrome closed</span></div>
+      </div>
+      <div class="card" style="padding:4px 8px">${runs.map(r => `<div class="app-row"><div class="app-main"><div class="t">${esc(fmtWhen(r.started))}</div><div class="s">${Number(r.searches_done) || 0} searches · ${Number(r.new_jobs_seen) || 0} new jobs seen · ${Number(r.skipped) || 0} skipped · ${Number(r.needs_you) || 0} need ${esc(who())}</div>${r.reason_if_zero ? `<div class="note">${esc(r.reason_if_zero)}</div>` : ''}</div><div class="app-st">${chip(r)}</div></div>`).join('') || emptyBox('No runs in this range', 'Each scheduled run logs itself here.')}</div>`;
+  }
+
+  function viewSkipped() {
+    const q = state.ui.q; const list = D().skipped.filter(x => !q || [x.company, x.role, x.why].join(' ').toLowerCase().includes(q)).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    return `<div class="page-head"><div><h1>Skipped</h1><p>Jobs reviewed once and ruled out, with the reason. Runs never look at these again.</p></div><span class="chip neutral">${icon('block')}${D().skipped.length}</span></div>
+      <div class="card" style="padding:4px 8px">${list.slice(0, 300).map(x => `<div class="app-row"><div class="app-main"><div class="t">${esc(x.role)}</div><div class="s">${esc(x.company)}${x.date ? ' · ' + esc(fmtDay(x.date)) : ''}</div><div class="note">${esc(x.why)}</div></div><div class="app-act">${safeUrl(x.url) ? `<a class="icon-btn" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener" aria-label="Open posting">${icon('open_in_new')}</a>` : ''}</div></div>`).join('') || emptyBox('Nothing skipped yet', 'Rejected jobs and their reasons appear here.')}</div>`;
+  }
+
+  function viewPrep() {
+    const st = (C() && C().stories) || {};
+    return `<div class="page-head"><div><h1>Prep library</h1><p>${esc(who())}’s reusable stories and the questions that come up in every interview.</p></div></div>
+      <div class="split"><div>
+        <section class="section"><h2>Stories</h2><div>${Object.keys(st).map(storyCard).join('') || emptyBox('No stories yet', 'Claude adds STAR stories through the Import page.', true)}</div></section>
+        <section class="section"><h2>Common HR questions</h2><div>${SEED.general.hr.map(x => `<details class="qa"><summary><span class="q">${esc(x.q)}</span>${icon('expand_more', 'exp')}</summary><div class="body"><p>${esc(x.a)}</p></div></details>`).join('')}</div></section>
+        <section class="section"><h2>Useful links</h2><div class="card" style="padding:4px 12px">${SEED.resources.map(x => `<a class="list-row" href="${esc(x.u)}" target="_blank" rel="noopener" style="color:inherit">${icon('public')}<div class="grow"><div class="t">${esc(x.t)}</div><div class="s">${esc(x.d)}</div></div>${icon('open_in_new')}</a>`).join('')}</div></section>
+      </div><aside class="section">
+        <div class="card section" style="gap:10px"><h3>The STAR method</h3><ul class="clean">${SEED.general.star.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="card section" style="gap:10px"><h3>Day before</h3><ul class="clean">${SEED.general.dayBefore.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="card section" style="gap:10px"><h3>After the interview</h3><ul class="clean">${SEED.general.after.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </aside></div>`;
+  }
+
+  function viewDocuments() {
+    const items = []; D().jobs.forEach(j => ['resume', 'cover'].forEach(k => { const d = docInfo(j, k); if (d) items.push({ j, d }); }));
+    const resumes = [...new Set(D().apps.map(a => a.resume).filter(Boolean))];
+    return `<div class="page-head"><div><h1>Documents</h1><p>Interview files, plus every tailored resume sent with an application.</p></div></div>
+      <section class="section"><h2>Interview files</h2><div class="grid g-4">${items.map(({ j, d }) => `<div class="doc"><a class="paper" href="#job-${esc(j.id)}--documents">${d.img ? `<img src="${esc(d.img)}" alt="${d.label} for ${esc(j.short || j.company)}" loading="lazy">` : `<div class="blank">${icon('picture_as_pdf')}</div>`}</a><div><h3>${d.label}</h3><div class="sub">${esc(j.short || j.company)}</div></div></div>`).join('') || emptyBox('No interview files yet', 'Files appear here once an interview page has them.', true)}</div></section>
+      <section class="section"><h2>Resumes sent</h2><p style="color:var(--fg-3);font-size:14px">Saved on the Mac in Downloads, in the Dedicated folder, under these names.</p><div class="card" style="padding:4px 12px">${resumes.slice(0, 200).map(r => `<div class="list-row">${icon('picture_as_pdf')}<div class="grow"><div class="t">${esc(r)}</div><div class="s">${D().apps.filter(a => a.resume === r).map(a => esc(a.company)).slice(0, 3).join(', ')}</div></div></div>`).join('') || '<div class="empty">None yet</div>'}</div></section>`;
+  }
+
+  function viewImport() {
+    const sample = { candidate: state.cand, apps: [{ id: 'company-jobid', date: istStamp(), company: 'Company', role: 'Role', location: 'Bengaluru', platform: 'LinkedIn Easy Apply', url: 'https://...', resume: 'File.pdf', status: 'Applied', note: '' }], runs: [{ id: 'run-2026-12-05T10-50', started: istStamp(), finished: istStamp(), chrome_ok: true, searches_done: 10, new_jobs_seen: 14, applied: 5, needs_you: 1, skipped: 8, reason_if_zero: '' }], skipped: [{ id: 'company-jobid', company: 'Company', role: 'Role', url: 'https://...', why: 'Reason' }] };
+    return `<div class="page-head"><div><h1>Import</h1><p>Claude pastes each batch here from Chrome and presses Import. Existing rows with the same id are updated, so running a batch twice is safe.</p></div></div>
+      <div class="split"><div class="section">
+        <div class="card section" style="gap:12px">
+          <div class="field"><label for="import-json">Batch (JSON)</label><textarea id="import-json" class="notes mono" spellcheck="false" placeholder='{"candidate":"${esc(state.cand)}","apps":[...]}'></textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn filled" id="import-run" ${state.mode === 'live' ? '' : 'disabled title="Connect Supabase first"'}>${icon('upload')}Import</button><button class="btn outlined" id="import-check">${icon('fact_check')}Check only</button><button class="btn text" id="import-sample">Insert sample</button></div>
+          <div id="import-result" class="import-result" data-status="idle" role="status">Nothing imported yet.</div>
+        </div>
+      </div><aside class="section">
+        <div class="card section" style="gap:10px"><h3>What a batch can hold</h3><ul class="clean">
+          <li><b>candidate</b>: pavan or shreya (required)</li><li><b>apps</b>: id, date (IST), company, role, location, platform, url, resume, status, note</li>
+          <li><b>runs</b>: id, started, finished, chrome_ok, searches_done, new_jobs_seen, applied, needs_you, skipped, reason_if_zero</li>
+          <li><b>skipped</b>: id, company, role, url, why</li><li><b>companies</b>: id, name, fit_score and the research fields</li>
+          <li><b>jobs</b>: full interview prep pages</li><li><b>profile</b>, <b>stories</b>: replace the candidate’s profile or stories</li>
+          <li><b>delete</b>: {"apps":[ids], "jobs":[ids]}</li></ul></div>
+        <div class="card section" style="gap:10px"><h3>Statuses</h3><div class="chips">${STATUSES.map(statusChip).join('')}</div></div>
+        <div class="card"><h3 style="margin-bottom:8px">Example</h3><pre class="code">${esc(JSON.stringify(sample, null, 2))}</pre></div>
+      </aside></div>`;
+  }
+
+  function viewSettings() {
+    const c = C(); const p = (c && c.profile) || {};
+    return `<div class="page-head"><div><h1>Settings</h1><p>Account, members, profiles and backup.</p></div></div>
+      <div class="split"><div class="section">
+        <div class="card section" style="gap:12px"><h2>Account</h2>${state.mode === 'live' ? `<div class="list-row" style="border:0">${icon('account_circle')}<div class="grow"><div class="t">${esc(state.user.email)}</div><div class="s">Signed in. The session stays on this browser until you sign out.</div></div><button class="btn outlined" data-act="signout">Sign out</button></div>` : `<p style="color:var(--fg-2)">Preview mode. Put your Supabase project URL and anon key in config.js and redeploy to sign in.</p>`}</div>
+        <form class="card section" id="profileForm" style="gap:12px"><h2>${esc(who())}’s profile</h2>
+          <div class="form-grid">
+            <div class="field"><label for="p-name">Name</label><input id="p-name" value="${esc(p.name || '')}"></div>
+            <div class="field"><label for="p-headline">Headline</label><input id="p-headline" value="${esc(p.headline || '')}"></div>
+            <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" value="${esc(p.email || '')}"></div>
+            <div class="field"><label for="p-phone">Phone</label><input id="p-phone" value="${esc(p.phone || '')}"></div>
+            <div class="field"><label for="p-location">Location</label><input id="p-location" value="${esc(p.location || '')}"></div>
+            <div class="field"><label for="p-linkedin">LinkedIn</label><input id="p-linkedin" value="${esc(p.linkedin || '')}"></div>
+            <div class="field full"><label for="p-targets">Targets</label><textarea id="p-targets" rows="3">${esc(p.targets || '')}</textarea></div>
+          </div><div><button class="btn filled" type="submit" ${state.mode === 'live' ? '' : 'disabled'}>Save profile</button></div></form>
+        <div class="card section" style="gap:12px"><h2>Members</h2><p style="color:var(--fg-2)">Only these emails can sign in and see the desk.</p><div id="members">${state.mode === 'live' ? '<div class="empty" style="padding:12px">Loading...</div>' : '<p class="s">Available once Supabase is connected.</p>'}</div>
+          ${state.mode === 'live' ? `<form id="memberForm" style="display:flex;gap:8px;flex-wrap:wrap"><input class="select" style="flex:1;min-width:200px;border-radius:20px" id="m-email" type="email" required placeholder="name@example.com" aria-label="Email to add"><button class="btn tonal" type="submit">${icon('person_add')}Add</button></form>` : ''}</div>
+      </div><aside class="section">
+        <div class="card section" style="gap:10px"><h3>Backup</h3><p style="color:var(--fg-2);font-size:14px">Copy all of ${esc(who())}’s data as one JSON batch. Paste it on the Import page to restore.</p><button class="btn tonal" data-act="backup">${icon('content_copy')}Copy backup</button></div>
+        <div class="card"><dl class="kv"><dt>Storage</dt><dd>${state.mode === 'live' ? 'Supabase' : 'Preview data'}</dd><dt>Applications</dt><dd>${D().apps.length}</dd><dt>Interviews</dt><dd>${D().jobs.length}</dd><dt>Companies</dt><dd>${D().companies.length}</dd><dt>Runs</dt><dd>${D().runs.length}</dd></dl></div>
+      </aside></div>`;
+  }
+
+  function viewSignIn() {
+    const g = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+    const art = `<svg class="gs-art" viewBox="0 0 360 280" role="img" aria-label="Job pipeline illustration">
+      <defs><linearGradient id="gsg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d3e3fd"/><stop offset="1" stop-color="#c4eed0"/></linearGradient></defs>
+      <rect x="10" y="20" width="340" height="240" rx="28" fill="url(#gsg)" opacity=".55"/>
+      <g font-family="inherit" font-size="11" fill="#1f1f1f">
+        <rect x="34" y="52" width="92" height="180" rx="14" fill="#fff"/><text x="48" y="76" font-weight="600">Applied</text>
+        <rect x="134" y="52" width="92" height="180" rx="14" fill="#fff"/><text x="148" y="76" font-weight="600">Interview</text>
+        <rect x="234" y="52" width="92" height="180" rx="14" fill="#fff"/><text x="248" y="76" font-weight="600">Offer</text>
+        <rect x="44" y="88" width="72" height="30" rx="8" fill="#d3e3fd"/><rect x="44" y="126" width="72" height="30" rx="8" fill="#d3e3fd"/><rect x="44" y="164" width="72" height="30" rx="8" fill="#d3e3fd"/>
+        <rect x="144" y="88" width="72" height="30" rx="8" fill="#ffdfa0"/><rect x="144" y="126" width="72" height="30" rx="8" fill="#ffdfa0"/>
+        <rect x="244" y="88" width="72" height="30" rx="8" fill="#c4eed0"/>
+        <circle cx="300" cy="186" r="22" fill="#146c2e"/><path d="M289 186l8 8 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g></svg>`;
+    return `<div class="gs-wrap"><div class="gs-card">
+      <section class="gs-left"><span class="logo big"><span>J</span></span><h1>Sign in</h1><p class="gs-sub">to continue to Job Hunt Desk</p>
+        <ul class="gs-points"><li>${icon('check')}Every application, interview and run in one place</li><li>${icon('check')}Shared live between Pavan and Shreya</li><li>${icon('check')}Interview prep for every role you land</li></ul></section>
+      <section class="gs-right">${art}
+        <button class="gs-google" id="gsGoogle" type="button">${g}<span>Continue with Google</span></button>
+        <p class="s gs-note" id="si-msg" role="status">Only invited accounts can open the desk.</p></section>
+    </div><footer class="gs-foot"><span>English (India)</span><span>Private workspace</span></footer></div>`;
+  }
+  function bindSignIn() {
+    const b = $('#gsGoogle'); if (!b) return;
+    document.body.classList.add('signed-out');
+    b.addEventListener('click', async () => { b.disabled = true; $('#si-msg').textContent = 'Opening Google…'; const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } }); if (error) { b.disabled = false; $('#si-msg').textContent = 'Could not open Google: ' + error.message; } });
+  }
+
+  /* ---------- add / edit interview ---------- */
+  function openJobDialog(job, fromApp) {
+    const j = job || (fromApp ? { title: fromApp.role, company: fromApp.company, location: fromApp.location, source: safeUrl(fromApp.url), howToApply: fromApp.platform, status: 'Interviewing', resume: '' } : { status: 'Interviewing' });
+    const wrap = document.createElement('div'); wrap.className = 'scrim';
+    wrap.innerHTML = `<form class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 id="dlgTitle">${job ? 'Edit interview' : 'Add interview'}</h2>
+      <div class="form-grid">
+        <div class="field full"><label for="f-title">Job title</label><input id="f-title" required value="${esc(j.title || '')}"></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" required value="${esc(j.company || '')}"></div>
+        <div class="field"><label for="f-location">Location</label><input id="f-location" value="${esc(j.location || '')}"></div>
+        <div class="field"><label for="f-status">Status</label><select id="f-status">${PREP_STATUSES.map(s => `<option ${s === j.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+        <div class="field"><label for="f-deadline">Interview or deadline date</label><input id="f-deadline" type="date" value="${esc(j.deadline || '')}"></div>
+        <div class="field full"><label for="f-source">Posting link</label><input id="f-source" type="url" value="${esc(j.source || '')}"></div>
+        <div class="field full"><label for="f-summary">Role in plain words</label><textarea id="f-summary" rows="2">${esc(j.summary || '')}</textarea></div>
+        ${(j.jd || []).length ? '' : `<div class="field full"><label for="f-jd">Job description</label><textarea id="f-jd" rows="6">${esc(j.jdText || '')}</textarea></div>`}
+      </div><div class="actions"><button type="button" class="btn text" data-close>Cancel</button><button class="btn filled" type="submit">${job ? 'Save' : 'Add interview'}</button></div></form>`;
+    document.body.appendChild(wrap); $('#f-title').focus();
+    const close = () => wrap.remove();
+    wrap.addEventListener('click', e => { if (e.target === wrap || e.target.closest('[data-close]')) close(); });
+    wrap.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    $('form', wrap).addEventListener('submit', async (e) => {
+      e.preventDefault(); const v = (id) => ($('#' + id) ? $('#' + id).value.trim() : '');
+      const base = job ? clone(job) : { id: slug(v('f-company') + '-' + v('f-title')) + '-' + Date.now().toString(36).slice(-4), questions: [], checklist: DEFAULT_CHECKS.slice(), appId: fromApp ? fromApp.id : undefined, resume: fromApp && fromApp.resume ? fromApp.resume : undefined };
+      Object.assign(base, { title: v('f-title'), company: v('f-company'), short: job ? base.short : v('f-company').split(/[ ,(]/)[0], location: v('f-location'), status: v('f-status'), deadline: v('f-deadline'), source: v('f-source'), summary: v('f-summary') });
+      if ($('#f-jd')) base.jdText = v('f-jd');
+      await saveJob(base); close(); toast(job ? 'Saved' : 'Interview added'); location.hash = 'job-' + base.id; render();
+    });
+  }
+
+  /* ---------- import ---------- */
+  function normalizeBatch(b) {
+    const errs = []; if (!b || typeof b !== 'object' || Array.isArray(b)) return { errs: ['The batch must be one JSON object.'] };
+    const cand = String(b.candidate || '').toLowerCase(); if (!state.candidates[cand] && !SEED.candidates[cand]) errs.push('candidate must be one of: ' + Object.keys(state.candidates).join(', '));
+    const str = (v) => v == null ? null : String(v);
+    const apps = (b.apps || []).map((a, i) => { if (!a.id || !a.company || !a.role) errs.push(`apps[${i}] needs id, company and role`); return { candidate: cand, id: str(a.id), date: str(a.date) || istStamp(), company: str(a.company), role: str(a.role), location: str(a.location), platform: str(a.platform), url: str(a.url), resume: str(a.resume), status: normStatus(a.status), note: str(a.note), updated_at: new Date().toISOString() }; });
+    const runs = (b.runs || []).map((r, i) => { if (!r.id) errs.push(`runs[${i}] needs id`); return { candidate: cand, id: str(r.id), started: str(r.started), finished: str(r.finished), chrome_ok: r.chrome_ok == null ? null : !!r.chrome_ok, searches_done: +r.searches_done || 0, new_jobs_seen: +r.new_jobs_seen || 0, applied: +r.applied || 0, needs_you: +r.needs_you || 0, skipped: +r.skipped || 0, reason_if_zero: str(r.reason_if_zero) }; });
+    const skipped = (b.skipped || []).map((x, i) => { if (!x.id) errs.push(`skipped[${i}] needs id`); return { candidate: cand, id: str(x.id), company: str(x.company), role: str(x.role), url: str(x.url), why: str(x.why), date: str(x.date) || istStamp() }; });
+    const companies = (b.companies || []).map((c, i) => { const id = str(c.id) || slug(c.name || ''); if (!id || !c.name) errs.push(`companies[${i}] needs name`); const data = Object.assign({}, c); delete data.id; return { candidate: cand, id, fit_score: +c.fit_score || 0, data, updated_at: new Date().toISOString() }; });
+    const jobs = (b.jobs || []).map((j, i) => { if (!j.id || !j.title) errs.push(`jobs[${i}] needs id and title`); return { candidate: cand, id: str(j.id), data: j, updated_at: new Date().toISOString() }; });
+    const progress = Object.entries(b.progress || {}).map(([k, v]) => ({ candidate: cand, job_id: k, data: v, updated_at: new Date().toISOString() }));
+    return { errs, cand, apps, runs, skipped, companies, jobs, progress, profile: b.profile, stories: b.stories, del: b.delete || {} };
+  }
+  async function runImport(dry) {
+    const out = $('#import-result'); const set = (status, html) => { out.dataset.status = status; out.innerHTML = html; };
+    let b; try { b = JSON.parse($('#import-json').value); } catch (e) { return set('error', `${icon('error')}Not valid JSON: ${esc(e.message)}`); }
+    const n = normalizeBatch(b); if (n.errs.length) return set('error', `${icon('error')}<b>Nothing imported.</b><ul class="clean">${n.errs.slice(0, 12).map(e => `<li>${esc(e)}</li>`).join('')}</ul>`);
+    const summary = `${n.apps.length} applications, ${n.runs.length} runs, ${n.skipped.length} skipped, ${n.companies.length} companies, ${n.jobs.length} interviews${n.profile ? ', profile' : ''}${n.stories ? ', stories' : ''} for ${esc(n.cand)}`;
+    if (dry) return set('ok', `${icon('fact_check')}Looks good: ${summary}. Press Import to save.`);
+    if (state.mode !== 'live') return set('error', `${icon('error')}Connect Supabase before importing.`);
+    set('working', `${icon('hourglass_top')}Importing ${summary}...`);
+    const steps = [['apps', n.apps, 'candidate,id'], ['runs', n.runs, 'candidate,id'], ['skipped', n.skipped, 'candidate,id'], ['companies', n.companies, 'candidate,id'], ['jobs', n.jobs, 'candidate,id'], ['progress', n.progress, 'candidate,job_id']];
+    for (const [t, rows, conflict] of steps) { if (!rows.length) continue; const r = await write(t, rows, conflict); if (r.error) return set('error', `${icon('error')}Stopped at ${t}: ${esc(r.error.message)}. Rows before this step were saved.`); }
+    if (n.profile || n.stories) { const patch = { id: n.cand, updated_at: new Date().toISOString() }; const cur = state.candidates[n.cand] || {}; patch.short = cur.short || n.cand; if (n.profile) patch.profile = Object.assign({}, cur.profile || {}, n.profile); if (n.stories) patch.stories = n.stories; const r = await write('candidates', [patch], 'id'); if (r.error) return set('error', `${icon('error')}Profile not saved: ${esc(r.error.message)}`); }
+    for (const [t, ids] of Object.entries(n.del)) { if (!['apps', 'jobs', 'skipped', 'runs', 'companies'].includes(t) || !Array.isArray(ids) || !ids.length) continue; const { error } = await sb.from(t).delete().eq('candidate', n.cand).in('id', ids.map(String)); if (error) return set('error', `${icon('error')}Delete failed on ${t}: ${esc(error.message)}`); }
+    await loadCandidates(); state.d[n.cand] && (state.d[n.cand].loaded = false); await loadCand(n.cand);
+    set('ok', `${icon('check_circle')}<b>Imported</b> ${summary} at ${esc(istStamp())} IST.`);
+    renderChrome(route());
+  }
+
+  /* ---------- events ---------- */
+  function bind(r) {
+    const main = $('#main');
+    main.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+    main.querySelectorAll('[data-act="signout"]').forEach(b => b.addEventListener('click', () => sb && sb.auth.signOut()));
+    main.querySelectorAll('[data-act="add"]').forEach(b => b.addEventListener('click', () => openJobDialog(null)));
+    main.querySelectorAll('[data-approve]').forEach(b => b.addEventListener('click', async () => { const a = D().apps.find(x => x.id === b.dataset.approve); if (!a) return; a.status = 'Submit now'; await saveApp(a); toast('Approved. The next run submits it.'); render(); }));
+    main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDoc(b.dataset.open)));
+    const cq = main.querySelector('[data-act="clearq"]'); if (cq) cq.addEventListener('click', () => { state.ui.q = ''; $('#q').value = ''; render(); });
+
+    if (r.view === 'applications') {
+      main.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => { state.ui.range = b.dataset.range; render(); }));
+      const df = $('#dFrom'), dt = $('#dTo'); if (df) df.addEventListener('change', () => { state.ui.from = df.value; render(); }); if (dt) dt.addEventListener('change', () => { state.ui.to = dt.value; render(); });
+      $('#fStatus').addEventListener('change', e => { state.ui.status = e.target.value; render(); });
+      $('#fPlat').addEventListener('change', e => { state.ui.platform = e.target.value; render(); });
+      $('#fSort').addEventListener('change', e => { state.ui.sort = e.target.value; render(); });
+      main.querySelectorAll('[data-status]').forEach(s => s.addEventListener('change', async () => { const a = D().apps.find(x => x.id === s.dataset.status); if (!a) return; a.status = s.value; await saveApp(a); toast('Status set to ' + s.value); if (['Shortlisted', 'Interview'].includes(s.value) && !D().jobs.find(j => j.appId === a.id)) toast('Press Prep on the row to start interview prep'); render(); }));
+      main.querySelectorAll('[data-sel]').forEach(c => c.addEventListener('change', () => { if (c.checked) state.ui.sel.add(c.dataset.sel); else state.ui.sel.delete(c.dataset.sel); render(); }));
+      const all = $('#ckAll'); if (all) all.addEventListener('change', () => { filteredApps().forEach(a => all.checked ? state.ui.sel.add(a.id) : state.ui.sel.delete(a.id)); render(); });
+      const bulk = main.querySelector('[data-act="bulk"]'); if (bulk) bulk.addEventListener('click', async () => { const s = $('#bulkStatus').value; const rows = D().apps.filter(a => state.ui.sel.has(a.id)); rows.forEach(a => { a.status = s; }); const res = await write('apps', rows.map(a => Object.assign({}, a, { candidate: state.cand, updated_at: new Date().toISOString() })), 'candidate,id'); toast(res.error ? 'Not saved: ' + res.error.message : rows.length + ' set to ' + s); state.ui.sel = new Set(); render(); });
+      const un = main.querySelector('[data-act="unsel"]'); if (un) un.addEventListener('click', () => { state.ui.sel = new Set(); render(); });
+      main.querySelector('[data-act="csv"]').addEventListener('click', () => { const cols = ['date', 'company', 'role', 'location', 'platform', 'status', 'resume', 'url', 'note']; const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; copy([cols.join(','), ...filteredApps().map(a => cols.map(c => q(a[c])).join(','))].join('\n')); });
+      main.querySelectorAll('[data-prep]').forEach(b => b.addEventListener('click', () => { const a = D().apps.find(x => x.id === b.dataset.prep); if (a) openJobDialog(null, a); }));
+    }
+    if (r.view === 'companies') main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { state.ui.coFam = b.dataset.fam; render(); }));
+    if (r.view === 'runs') main.querySelectorAll('[data-runrange]').forEach(b => b.addEventListener('click', () => { state.ui.runRange = b.dataset.runrange; render(); }));
+    if (r.view === 'import') {
+      $('#import-run').addEventListener('click', () => runImport(false));
+      $('#import-check').addEventListener('click', () => runImport(true));
+      $('#import-sample').addEventListener('click', () => { $('#import-json').value = JSON.stringify({ candidate: state.cand, apps: [{ id: 'sample-1', date: istStamp(), company: 'Sample Co', role: 'Sample role', platform: 'LinkedIn Easy Apply', status: 'Applied', resume: 'Sample.pdf', note: 'Delete me' }] }, null, 2); });
+    }
+    if (r.view === 'settings') {
+      const bk = main.querySelector('[data-act="backup"]'); if (bk) bk.addEventListener('click', () => { const d = D(); const c = C(); copy(JSON.stringify({ candidate: state.cand, profile: c.profile, stories: c.stories, apps: d.apps, runs: d.runs, skipped: d.skipped, companies: d.companies, jobs: d.jobs, progress: d.progress }, null, 2)); });
+      const pf = $('#profileForm'); if (pf) pf.addEventListener('submit', async (e) => { e.preventDefault(); const c = C(); const profile = Object.assign({}, c.profile, { name: $('#p-name').value.trim(), headline: $('#p-headline').value.trim(), email: $('#p-email').value.trim(), phone: $('#p-phone').value.trim(), location: $('#p-location').value.trim(), linkedin: $('#p-linkedin').value.trim(), targets: $('#p-targets').value.trim() }); const res = await write('candidates', [{ id: state.cand, short: c.short, color: c.color, profile, stories: c.stories || {}, updated_at: new Date().toISOString() }], 'id'); if (!res.error) { c.profile = profile; toast('Profile saved'); } else toast('Not saved: ' + res.error.message); });
+      if (state.mode === 'live') {
+        const loadMembers = async () => { const { data } = await sb.from('members').select('*').order('added_at'); $('#members').innerHTML = (data || []).map(m => `<div class="list-row">${icon('person')}<div class="grow"><div class="t">${esc(m.email)}</div><div class="s">${esc(m.name || '')}</div></div>${m.email.toLowerCase() === (state.user.email || '').toLowerCase() ? '<span class="chip neutral">You</span>' : `<button class="btn text small" data-rm="${esc(m.email)}">Remove</button>`}</div>`).join(''); $$('[data-rm]').forEach(b => b.addEventListener('click', async () => { await sb.from('members').delete().eq('email', b.dataset.rm); loadMembers(); })); };
+        loadMembers();
+        $('#memberForm').addEventListener('submit', async (e) => { e.preventDefault(); const email = $('#m-email').value.trim().toLowerCase(); const { error } = await sb.from('members').insert({ email }); toast(error ? 'Not added: ' + error.message : email + ' added'); loadMembers(); });
+      }
+    }
+    if (r.view === 'job') {
+      const j = D().jobs.find(x => x.id === r.id); if (!j) return;
+      const js = $('#jobStatus'); if (js) js.addEventListener('change', async () => { j.status = js.value; await saveJob(j); toast('Status set to ' + js.value); render(); });
+      const ed = main.querySelector('[data-act="edit"]'); if (ed) ed.addEventListener('click', () => openJobDialog(j));
+      const del = main.querySelector('[data-act="delete"]'); if (del) del.addEventListener('click', () => {
+        $('#confirmSlot').innerHTML = `<div class="banner danger">${icon('warning')}<span style="flex:1">Remove this interview page and its progress? The application row stays.</span><button class="btn text small" data-c="no">Keep</button><button class="btn danger small" data-c="yes">Remove</button></div>`;
+        $('#confirmSlot [data-c="no"]').addEventListener('click', () => { $('#confirmSlot').innerHTML = ''; });
+        $('#confirmSlot [data-c="yes"]').addEventListener('click', async () => { await deleteJob(j.id); toast('Removed'); location.hash = 'interviews'; });
+      });
+      main.querySelectorAll('[data-upload]').forEach(inp => inp.addEventListener('change', async () => { const f = inp.files[0]; if (!f) return; try { toast('Uploading...'); const ref = await uploadDoc(f, j.id); if (inp.dataset.upload === 'resume') j.resumeUrl = ref; else j.coverUrl = ref; await saveJob(j); toast('Uploaded'); render(); } catch (e) { toast(e.message || 'Upload failed'); } }));
+      main.querySelectorAll('[data-check]').forEach(cb => cb.addEventListener('change', () => { const p = prog(j.id); p.checks = p.checks || {}; p.checks[cb.dataset.check] = cb.checked; saveProgress(j.id); render(); }));
+      const notes = $('#notes'); if (notes) { let t; notes.addEventListener('input', () => { prog(j.id).notes = notes.value; $('#notesState').textContent = 'Saving...'; clearTimeout(t); t = setTimeout(() => { saveProgress(j.id); $('#notesState').textContent = 'Saved'; }, 400); }); }
+      main.querySelectorAll('[data-pr]').forEach(b => b.addEventListener('click', () => {
+        const qs = allQs(j); const p = state.ui.practice[j.id]; const pr = prog(j.id); pr.known = pr.known || {}; const a = b.dataset.pr; const cur = qs[p.i];
+        if (a === 'show') p.show = true; if (a === 'prev') { p.i = Math.max(0, p.i - 1); p.show = false; } if (a === 'next') { p.i = Math.min(qs.length - 1, p.i + 1); p.show = false; }
+        if (a === 'got') { pr.known[cur.q] = true; saveProgress(j.id); p.i = Math.min(qs.length - 1, p.i + 1); p.show = false; }
+        if (a === 'again') { delete pr.known[cur.q]; saveProgress(j.id); p.i = Math.min(qs.length - 1, p.i + 1); p.show = false; }
+        if (a === 'reset') { pr.known = {}; p.i = 0; p.show = false; saveProgress(j.id); }
+        render();
+      }));
+    }
+  }
+
+  shell();
+  $('#main').innerHTML = '<div class="empty">Loading...</div>';
+  init();
+})();
+
+</script>
+
+</body>
+</html>
