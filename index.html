@@ -503,6 +503,21 @@ body.signed-out .rail, body.signed-out .topbar, body.signed-out .drawer, body.si
 .gs-foot { width: 100%; max-width: 1040px; display: flex; justify-content: space-between; padding: 16px 8px; color: var(--fg-3); font-size: 12px; }
 @media (max-width: 760px) { .gs-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; } .gs-left h1 { font-size: 34px; } }
 
+/* ---------- Account menu ---------- */
+.acct { position: relative; }
+.avatar { padding: 0; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar.big { width: 44px; height: 44px; font-size: 18px; cursor: default; flex-shrink: 0; }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); width: min(300px, calc(100vw - 32px)); background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-2); padding: 8px; z-index: 55; display: flex; flex-direction: column; }
+.acct-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 14px; border-bottom: 1px solid var(--outline-soft); margin-bottom: 6px; }
+.acct-id { display: flex; flex-direction: column; min-width: 0; }
+.acct-id b { font-family: var(--font); font-weight: 500; font-size: 15px; color: var(--fg); }
+.acct-id span { font-size: 13px; color: var(--fg-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-item { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; border: 0; background: transparent; border-radius: 12px; color: var(--fg); font-family: var(--font); font-weight: 500; font-size: 14px; cursor: pointer; text-decoration: none !important; text-align: left; }
+.acct-item:hover { background: var(--surface-1); }
+.acct-item .ms { font-size: 20px; color: var(--fg-2); }
+[hidden] { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -885,21 +900,8 @@ window.SEED = {
 };
 
 // Candidates on this desk. Seed content is copied into Supabase the first time each candidate is opened.
+// The desk is Shreya's only. Her content is imported into Supabase, not seeded from here.
 window.SEED.candidates = {
-  pavan: {
-    id: 'pavan', short: 'Pavan', color: '#0b57d0',
-    profile: {
-      name: 'Pavan Kumar S G',
-      headline: 'Product Manager / Product Owner',
-      location: 'Bengaluru, Karnataka',
-      email: 'reachpavan02@gmail.com',
-      phone: '+91 9739939912',
-      linkedin: 'linkedin.com/in/pavan-kumar-88b701b7',
-      targets: 'Product Manager, Product Owner, APM, functional Business Analyst, Scrum Master. Bengaluru or Remote India.'
-    },
-    stories: {},
-    jobs: []
-  },
   shreya: {
     id: 'shreya', short: 'Shreya', color: '#a142f4',
     profile: Object.assign({}, window.SEED.profile, { targets: 'Operations, Customer Success, Partnerships, Talent Acquisition, junior Finance at Big 4 and MNCs. Bengaluru or Remote India. No sales targets.' }),
@@ -939,7 +941,7 @@ window.SEED.candidates = {
   /* ---------- state ---------- */
   const state = {
     mode: 'demo', user: null, member: true, authReady: false,
-    cand: readLS('jhd:cand') || 'pavan',
+    cand: 'shreya',
     candidates: {},
     d: {}, // per candidate: { apps, skipped, runs, companies, jobs, progress, loaded }
     ui: { q: '', range: '7', from: '', to: '', status: 'All', platform: 'All', sort: 'new', sel: new Set(), coFam: 'All', runRange: '7', practice: {} }
@@ -952,6 +954,7 @@ window.SEED.candidates = {
   const prog = (id) => { const d = D(); if (!d.progress[id]) d.progress[id] = { checks: {}, notes: '', known: {} }; return d.progress[id]; };
 
   /* ---------- backend ---------- */
+  async function signOut() { try { if (sb) await sb.auth.signOut(); } catch (e) { } state.user = null; state.me = null; state.d = {}; state.candidates = {}; try { localStorage.removeItem('jhd:cand'); } catch (e) { } location.hash = ''; render(); toast('Signed out'); }
   let sb = null;
   function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 
@@ -973,8 +976,9 @@ window.SEED.candidates = {
     state.authReady = true;
     if (state.mode === 'live' && !state.user) { render(); return; }
     if (state.mode === 'live') {
-      const { error } = await sb.from('candidates').select('id').limit(1);
-      state.member = !error;
+      const em = String(state.user.email || '').toLowerCase();
+      const { data: me } = await sb.from('members').select('email,name').eq('email', em).maybeSingle();
+      state.member = !!me; state.me = me;
       if (!state.member) { render(); return; }
       await loadCandidates();
       subscribe();
@@ -986,16 +990,10 @@ window.SEED.candidates = {
   }
 
   async function loadCandidates() {
-    const { data } = await sb.from('candidates').select('*');
-    const have = new Set((data || []).map(r => r.id));
-    const missing = Object.values(SEED.candidates).filter(c => !have.has(c.id));
-    if (missing.length) {
-      await sb.from('candidates').upsert(missing.map(c => ({ id: c.id, short: c.short, color: c.color, profile: c.profile, stories: c.stories })));
-      for (const c of missing) if (c.jobs.length) await sb.from('jobs').upsert(c.jobs.map(j => ({ candidate: c.id, id: j.id, data: j })));
-    }
-    const { data: all } = await sb.from('candidates').select('*');
-    (all || []).forEach(r => { state.candidates[r.id] = r; });
-    if (!state.candidates[state.cand]) state.cand = Object.keys(state.candidates)[0] || 'pavan';
+    const { data: all } = await sb.from('candidates').select('*').eq('id', 'shreya');
+    const base = SEED.candidates.shreya;
+    state.candidates = { shreya: (all && all[0]) || { id: 'shreya', short: base.short, color: base.color, profile: {}, stories: {} } };
+    state.cand = 'shreya';
   }
 
   async function loadCand(cand) {
@@ -1110,7 +1108,10 @@ window.SEED.candidates = {
         <div class="spacer"></div>
         <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">${icon('refresh')}</button>
         <button class="icon-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme">${icon('dark_mode')}</button>
-        <a class="avatar" id="avatarBtn" href="#settings" title="Account" aria-label="Account">?</a>
+        <div class="acct"><button class="avatar" id="avatarBtn" type="button" title="Account" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">?</button>
+          <div class="acct-menu" id="acctMenu" hidden role="menu"><div class="acct-head"><span class="avatar big" id="acctAv">?</span><div class="acct-id"><b id="acctName"></b><span id="acctEmail"></span></div></div>
+            <a class="acct-item" href="#settings" role="menuitem">${icon('settings')}Settings</a>
+            <button class="acct-item" type="button" data-act="signout" role="menuitem">${icon('logout')}Sign out</button></div></div>
       </div></header>
       <div class="layout">
         <aside class="sidebar" id="sidebar" aria-label="Sidebar">
@@ -1125,7 +1126,7 @@ window.SEED.candidates = {
           <main id="main" class="wrap" tabindex="-1"></main>
           <footer class="site"><div class="wrap">
             <div class="cols">
-              <div><a class="brand" href="#home"><span class="logo"><span>J</span></span><b>Job Hunt Desk</b></a><p style="margin-top:12px;max-width:44ch">Every application, run and interview for Pavan and Shreya in one place. Claude adds new rows through the Import page.</p></div>
+              <div><a class="brand" href="#home"><span class="logo"><span>J</span></span><b>Job Hunt Desk</b></a><p style="margin-top:12px;max-width:44ch">Every application, run and interview in Shreya’s job hunt, in one place. Claude adds new rows through the Import page after each run.</p></div>
               <div><h4>Track</h4><ul><li><a href="#applications">Applications</a></li><li><a href="#runs">Runs</a></li><li><a href="#skipped">Skipped</a></li></ul></div>
               <div><h4>Prepare</h4><ul><li><a href="#interviews">Interviews</a></li><li><a href="#prep">Prep library</a></li><li><a href="#documents">Documents</a></li></ul></div>
               <div><h4>Manage</h4><ul><li><a href="#import">Import</a></li><li><a href="#settings">Settings</a></li></ul></div>
@@ -1142,6 +1143,11 @@ window.SEED.candidates = {
     window.addEventListener('hashchange', () => { setDrawer(false); render(); window.scrollTo(0, 0); });
     $('#q').addEventListener('input', (e) => { state.ui.q = e.target.value.trim().toLowerCase(); const v = route().view; if (!['applications', 'companies', 'interviews', 'skipped'].includes(v)) location.hash = 'applications'; else render(); });
     $('#themeBtn').addEventListener('click', toggleTheme);
+    const setAcct = (open) => { $('#acctMenu').hidden = !open; $('#avatarBtn').setAttribute('aria-expanded', String(open)); };
+    $('#avatarBtn').addEventListener('click', (e) => { e.stopPropagation(); setAcct($('#acctMenu').hidden); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.acct')) setAcct(false); });
+    $('#acctMenu').addEventListener('click', (e) => { if (e.target.closest('a')) setAcct(false); });
+    $('#acctMenu [data-act="signout"]').addEventListener('click', signOut);
     $('#refreshBtn').addEventListener('click', async () => { toast('Refreshing...'); await loadCand(state.cand); render(); toast('Up to date'); });
     window.addEventListener('scroll', () => $('#appbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
     applyTheme(readLS('jhd:theme') || '');
@@ -1162,7 +1168,7 @@ window.SEED.candidates = {
     if (!state.authReady) return;
     const main = $('#main');
     if (state.mode === 'live' && !state.user) { main.innerHTML = viewSignIn(); bindSignIn(); renderChrome({ view: 'none' }); return; }
-    if (state.mode === 'live' && !state.member) { main.innerHTML = `<div class="empty card">${icon('lock')}<p style="margin-top:8px;font-weight:500;color:var(--fg)">${esc(state.user.email)} is not on the member list</p><p>Ask the owner to add this email in Settings, or in the members table in Supabase.</p><button class="btn text" data-act="signout" style="margin-top:12px">Sign out</button></div>`; $$('[data-act="signout"]').forEach(b => b.addEventListener('click', () => sb.auth.signOut())); renderChrome({ view: 'none' }); return; }
+    if (state.mode === 'live' && !state.member) { main.innerHTML = `<div class="empty card">${icon('lock')}<p style="margin-top:8px;font-weight:500;color:var(--fg)">${esc(state.user.email)} is not on the member list</p><p>Ask the owner to add this email in Settings, or in the members table in Supabase.</p><button class="btn text" data-act="signout" style="margin-top:12px">Sign out</button></div>`; $$('#main [data-act="signout"]').forEach(b => b.addEventListener('click', signOut)); renderChrome({ view: 'none' }); return; }
     const r = route();
     const views = { home: viewHome, applications: viewApps, interviews: viewInterviews, job: viewJob, companies: viewCompanies, runs: viewRuns, skipped: viewSkipped, prep: viewPrep, documents: viewDocuments, import: viewImport, settings: viewSettings };
     main.innerHTML = (state.mode === 'demo' ? `<div class="banner demo">${icon('science')}Preview with example data. Add your Supabase keys in config.js to use real data.</div>` : '') + (views[r.view] || viewHome)(r);
@@ -1170,7 +1176,7 @@ window.SEED.candidates = {
   }
   function renderChrome(r) {
     $$('[data-nav]').forEach(a => { const on = a.dataset.nav === (r.view === 'job' ? 'interviews' : r.view); a.classList.toggle('active', on); a.setAttribute('aria-current', on ? 'page' : 'false'); const ic = a.querySelector('.ms'); if (ic) ic.classList.toggle('fill', on); });
-    $('#candSwitch').innerHTML = Object.values(state.candidates).map(c => `<button role="tab" aria-selected="${c.id === state.cand}" class="cand ${c.id === state.cand ? 'on' : ''}" data-cand="${esc(c.id)}"><span class="cdot" style="background:${esc(c.color || '#0b57d0')}"></span>${esc(c.short)}</button>`).join('');
+    $('#candSwitch').hidden = true; if (false) $('#candSwitch').innerHTML = Object.values(state.candidates).map(c => `<button role="tab" aria-selected="${c.id === state.cand}" class="cand ${c.id === state.cand ? 'on' : ''}" data-cand="${esc(c.id)}"><span class="cdot" style="background:${esc(c.color || '#0b57d0')}"></span>${esc(c.short)}</button>`).join('');
     $$('[data-cand]').forEach(b => b.addEventListener('click', async () => { if (b.dataset.cand === state.cand) return; state.cand = b.dataset.cand; writeLS('jhd:cand', state.cand); state.ui.sel = new Set(); if (!D().loaded) { $('#main').innerHTML = '<div class="empty">Loading...</div>'; await loadCand(state.cand); } render(); }));
     const d = D(); const st = stats();
     const badge = (id, v) => { const el = document.querySelector(`[data-badge="${id}"]`); if (el) el.textContent = v || ''; };
@@ -1181,7 +1187,10 @@ window.SEED.candidates = {
       <div class="sp-mode">${icon(last ? (last.chrome_ok === false ? 'wifi_off' : 'schedule') : 'schedule')}${last ? 'Last run ' + esc(fmtWhen(last.started)) + ' · ' + (Number(last.applied) || 0) + ' applied' : 'No runs yet'}</div>
       <div class="sp-mode">${icon(state.mode === 'live' ? 'cloud_done' : 'science')}${state.mode === 'live' ? 'Synced with Supabase' : 'Preview data'}</div>`;
     $('#modeLabel').textContent = state.mode === 'live' ? (state.user ? 'Signed in as ' + state.user.email : 'Not signed in') : 'Preview with example data';
-    $('#avatarBtn').textContent = state.user && state.user.email ? state.user.email[0].toUpperCase() : (who()[0] || '?');
+    const md = (state.user && state.user.user_metadata) || {}; const nm = md.full_name || md.name || (state.me && state.me.name) || ''; const em = (state.user && state.user.email) || '';
+    const ini = (nm || em || '?')[0].toUpperCase(); const pic = md.avatar_url || md.picture || '';
+    const face = (el) => { el.textContent = ''; if (pic && /^https:\/\//.test(pic)) { const im = document.createElement('img'); im.src = pic; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = () => { el.textContent = ini; }; el.appendChild(im); } else el.textContent = ini; };
+    face($('#avatarBtn')); face($('#acctAv')); $('#acctName').textContent = nm || 'Signed in'; $('#acctEmail').textContent = em;
   }
 
   /* ---------- shared bits ---------- */
@@ -1455,7 +1464,7 @@ window.SEED.candidates = {
         </div>
       </div><aside class="section">
         <div class="card section" style="gap:10px"><h3>What a batch can hold</h3><ul class="clean">
-          <li><b>candidate</b>: pavan or shreya (required)</li><li><b>apps</b>: id, date (IST), company, role, location, platform, url, resume, status, note</li>
+          <li><b>candidate</b>: shreya (required)</li><li><b>apps</b>: id, date (IST), company, role, location, platform, url, resume, status, note</li>
           <li><b>runs</b>: id, started, finished, chrome_ok, searches_done, new_jobs_seen, applied, needs_you, skipped, reason_if_zero</li>
           <li><b>skipped</b>: id, company, role, url, why</li><li><b>companies</b>: id, name, fit_score and the research fields</li>
           <li><b>jobs</b>: full interview prep pages</li><li><b>profile</b>, <b>stories</b>: replace the candidate’s profile or stories</li>
@@ -1480,8 +1489,8 @@ window.SEED.candidates = {
             <div class="field"><label for="p-linkedin">LinkedIn</label><input id="p-linkedin" value="${esc(p.linkedin || '')}"></div>
             <div class="field full"><label for="p-targets">Targets</label><textarea id="p-targets" rows="3">${esc(p.targets || '')}</textarea></div>
           </div><div><button class="btn filled" type="submit" ${state.mode === 'live' ? '' : 'disabled'}>Save profile</button></div></form>
-        <div class="card section" style="gap:12px"><h2>Members</h2><p style="color:var(--fg-2)">Only these emails can sign in and see the desk.</p><div id="members">${state.mode === 'live' ? '<div class="empty" style="padding:12px">Loading...</div>' : '<p class="s">Available once Supabase is connected.</p>'}</div>
-          ${state.mode === 'live' ? `<form id="memberForm" style="display:flex;gap:8px;flex-wrap:wrap"><input class="select" style="flex:1;min-width:200px;border-radius:20px" id="m-email" type="email" required placeholder="name@example.com" aria-label="Email to add"><button class="btn tonal" type="submit">${icon('person_add')}Add</button></form>` : ''}</div>
+        <div class="card section" style="gap:12px"><h2>Members</h2><p style="color:var(--fg-2)">Only these Google accounts can sign in and see the desk. Changes are made in Supabase.</p><div id="members">${state.mode === 'live' ? '<div class="empty" style="padding:12px">Loading...</div>' : '<p class="s">Available once Supabase is connected.</p>'}</div>
+</div>
       </div><aside class="section">
         <div class="card section" style="gap:10px"><h3>Backup</h3><p style="color:var(--fg-2);font-size:14px">Copy all of ${esc(who())}’s data as one JSON batch. Paste it on the Import page to restore.</p><button class="btn tonal" data-act="backup">${icon('content_copy')}Copy backup</button></div>
         <div class="card"><dl class="kv"><dt>Storage</dt><dd>${state.mode === 'live' ? 'Supabase' : 'Preview data'}</dd><dt>Applications</dt><dd>${D().apps.length}</dd><dt>Interviews</dt><dd>${D().jobs.length}</dd><dt>Companies</dt><dd>${D().companies.length}</dd><dt>Runs</dt><dd>${D().runs.length}</dd></dl></div>
@@ -1504,7 +1513,7 @@ window.SEED.candidates = {
       </g></svg>`;
     return `<div class="gs-wrap"><div class="gs-card">
       <section class="gs-left"><span class="logo big"><span>J</span></span><h1>Sign in</h1><p class="gs-sub">to continue to Job Hunt Desk</p>
-        <ul class="gs-points"><li>${icon('check')}Every application, interview and run in one place</li><li>${icon('check')}Shared live between Pavan and Shreya</li><li>${icon('check')}Interview prep for every role you land</li></ul></section>
+        <ul class="gs-points"><li>${icon('check')}Every application, interview and run in one place</li><li>${icon('check')}Open it from any phone or laptop</li><li>${icon('check')}Interview prep for every role you land</li></ul></section>
       <section class="gs-right">${art}
         <button class="gs-google" id="gsGoogle" type="button">${g}<span>Continue with Google</span></button>
         <p class="s gs-note" id="si-msg" role="status">Only invited accounts can open the desk.</p></section>
@@ -1565,9 +1574,9 @@ window.SEED.candidates = {
     if (dry) return set('ok', `${icon('fact_check')}Looks good: ${summary}. Press Import to save.`);
     if (state.mode !== 'live') return set('error', `${icon('error')}Connect Supabase before importing.`);
     set('working', `${icon('hourglass_top')}Importing ${summary}...`);
+    { const patch = { id: n.cand, updated_at: new Date().toISOString() }; const cur = state.candidates[n.cand] || {}; const base = (SEED.candidates[n.cand] || {}); patch.short = cur.short || base.short || n.cand; patch.color = cur.color || base.color || null; patch.profile = cur.profile || {}; patch.stories = cur.stories || {}; if (n.profile) patch.profile = Object.assign({}, cur.profile || {}, n.profile); if (n.stories) patch.stories = n.stories; const r = await write('candidates', [patch], 'id'); if (r.error) return set('error', `${icon('error')}Profile not saved: ${esc(r.error.message)}`); }
     const steps = [['apps', n.apps, 'candidate,id'], ['runs', n.runs, 'candidate,id'], ['skipped', n.skipped, 'candidate,id'], ['companies', n.companies, 'candidate,id'], ['jobs', n.jobs, 'candidate,id'], ['progress', n.progress, 'candidate,job_id']];
     for (const [t, rows, conflict] of steps) { if (!rows.length) continue; const r = await write(t, rows, conflict); if (r.error) return set('error', `${icon('error')}Stopped at ${t}: ${esc(r.error.message)}. Rows before this step were saved.`); }
-    if (n.profile || n.stories) { const patch = { id: n.cand, updated_at: new Date().toISOString() }; const cur = state.candidates[n.cand] || {}; patch.short = cur.short || n.cand; if (n.profile) patch.profile = Object.assign({}, cur.profile || {}, n.profile); if (n.stories) patch.stories = n.stories; const r = await write('candidates', [patch], 'id'); if (r.error) return set('error', `${icon('error')}Profile not saved: ${esc(r.error.message)}`); }
     for (const [t, ids] of Object.entries(n.del)) { if (!['apps', 'jobs', 'skipped', 'runs', 'companies'].includes(t) || !Array.isArray(ids) || !ids.length) continue; const { error } = await sb.from(t).delete().eq('candidate', n.cand).in('id', ids.map(String)); if (error) return set('error', `${icon('error')}Delete failed on ${t}: ${esc(error.message)}`); }
     await loadCandidates(); state.d[n.cand] && (state.d[n.cand].loaded = false); await loadCand(n.cand);
     set('ok', `${icon('check_circle')}<b>Imported</b> ${summary} at ${esc(istStamp())} IST.`);
@@ -1578,7 +1587,7 @@ window.SEED.candidates = {
   function bind(r) {
     const main = $('#main');
     main.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
-    main.querySelectorAll('[data-act="signout"]').forEach(b => b.addEventListener('click', () => sb && sb.auth.signOut()));
+    main.querySelectorAll('[data-act="signout"]').forEach(b => b.addEventListener('click', signOut));
     main.querySelectorAll('[data-act="add"]').forEach(b => b.addEventListener('click', () => openJobDialog(null)));
     main.querySelectorAll('[data-approve]').forEach(b => b.addEventListener('click', async () => { const a = D().apps.find(x => x.id === b.dataset.approve); if (!a) return; a.status = 'Submit now'; await saveApp(a); toast('Approved. The next run submits it.'); render(); }));
     main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDoc(b.dataset.open)));
@@ -1609,9 +1618,8 @@ window.SEED.candidates = {
       const bk = main.querySelector('[data-act="backup"]'); if (bk) bk.addEventListener('click', () => { const d = D(); const c = C(); copy(JSON.stringify({ candidate: state.cand, profile: c.profile, stories: c.stories, apps: d.apps, runs: d.runs, skipped: d.skipped, companies: d.companies, jobs: d.jobs, progress: d.progress }, null, 2)); });
       const pf = $('#profileForm'); if (pf) pf.addEventListener('submit', async (e) => { e.preventDefault(); const c = C(); const profile = Object.assign({}, c.profile, { name: $('#p-name').value.trim(), headline: $('#p-headline').value.trim(), email: $('#p-email').value.trim(), phone: $('#p-phone').value.trim(), location: $('#p-location').value.trim(), linkedin: $('#p-linkedin').value.trim(), targets: $('#p-targets').value.trim() }); const res = await write('candidates', [{ id: state.cand, short: c.short, color: c.color, profile, stories: c.stories || {}, updated_at: new Date().toISOString() }], 'id'); if (!res.error) { c.profile = profile; toast('Profile saved'); } else toast('Not saved: ' + res.error.message); });
       if (state.mode === 'live') {
-        const loadMembers = async () => { const { data } = await sb.from('members').select('*').order('added_at'); $('#members').innerHTML = (data || []).map(m => `<div class="list-row">${icon('person')}<div class="grow"><div class="t">${esc(m.email)}</div><div class="s">${esc(m.name || '')}</div></div>${m.email.toLowerCase() === (state.user.email || '').toLowerCase() ? '<span class="chip neutral">You</span>' : `<button class="btn text small" data-rm="${esc(m.email)}">Remove</button>`}</div>`).join(''); $$('[data-rm]').forEach(b => b.addEventListener('click', async () => { await sb.from('members').delete().eq('email', b.dataset.rm); loadMembers(); })); };
+        const loadMembers = async () => { const { data } = await sb.from('members').select('*').order('added_at'); $('#members').innerHTML = (data || []).map(m => `<div class="list-row">${icon('person')}<div class="grow"><div class="t">${esc(m.email)}</div><div class="s">${esc(m.name || '')}</div></div>${m.email.toLowerCase() === (state.user.email || '').toLowerCase() ? '<span class="chip neutral">You</span>' : ''}</div>`).join(''); $$('[data-rm]').forEach(b => b.addEventListener('click', async () => { await sb.from('members').delete().eq('email', b.dataset.rm); loadMembers(); })); };
         loadMembers();
-        $('#memberForm').addEventListener('submit', async (e) => { e.preventDefault(); const email = $('#m-email').value.trim().toLowerCase(); const { error } = await sb.from('members').insert({ email }); toast(error ? 'Not added: ' + error.message : email + ' added'); loadMembers(); });
       }
     }
     if (r.view === 'job') {
