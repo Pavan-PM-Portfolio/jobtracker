@@ -537,6 +537,12 @@ table.apps tr.queued td { background: color-mix(in srgb, var(--info-bg) 40%, tra
 .addtodo input { height: 40px; border: 1px solid var(--outline); border-radius: 20px; padding: 0 16px; background: var(--surface); outline: none; }
 .addtodo input:focus { border-color: var(--primary); }
 .addtodo #todoText { flex: 1; min-width: 200px; }
+.seg { display: inline-flex; border: 1px solid var(--outline); border-radius: 20px; overflow: hidden; height: 40px; }
+.seg button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 0 14px; font-family: var(--font); font-weight: 500; font-size: 13px; color: var(--fg-2); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--outline); }
+.seg button.on { background: var(--secondary-container); color: var(--on-secondary-container); }
+.seg button .ms { font-size: 18px; }
+.job-card .meta span { overflow-wrap: anywhere; }
 
 </style>
 </head>
@@ -966,7 +972,7 @@ window.SEED.candidates = {
     cand: 'shreya',
     candidates: {},
     d: {}, // per candidate: { apps, skipped, runs, companies, jobs, progress, loaded }
-    ui: { q: '', range: '7', from: '', to: '', status: 'All', platform: 'All', sort: 'new', sel: new Set(), coFam: 'All', runRange: '7', practice: {} }
+    ui: { layout: (() => { try { return localStorage.getItem('jhd:layout') || 'cards'; } catch (e) { return 'cards'; } })(), q: '', range: 'all', from: '', to: '', status: 'All', platform: 'All', sort: 'new', sel: new Set(), coFam: 'All', runRange: '7', practice: {} }
   };
   function readLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function writeLS(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
@@ -1116,7 +1122,6 @@ window.SEED.candidates = {
     { id: 'applications', label: 'Applications', ic: 'send' },
     { id: 'todo', label: 'To do', ic: 'checklist' },
     { id: 'progress', label: 'Progress', ic: 'insights' },
-    { id: 'interviews', label: 'Interviews', ic: 'forum' },
     { id: 'skipped', label: 'Skipped', ic: 'block' },
     { id: 'prep', label: 'Prep library', ic: 'school' },
     { id: 'documents', label: 'Documents', ic: 'description' },
@@ -1141,7 +1146,7 @@ window.SEED.candidates = {
         <aside class="sidebar" id="sidebar" aria-label="Sidebar">
           <div class="cand-switch" id="candSwitch" role="tablist" aria-label="Whose job hunt"></div>
           <nav class="sidenav" id="nav" aria-label="Main"></nav>
-          <div class="side-label"><span>Interviews</span><a href="#interviews" class="side-more">All</a></div>
+          <div class="side-label"><span>Interview prep</span><a href="#applications" class="side-more">All</a></div>
           <div class="side-jobs" id="sideJobs"></div>
           <div class="side-card" id="sideCard"></div>
         </aside>
@@ -1152,7 +1157,7 @@ window.SEED.candidates = {
             <div class="cols">
               <div><a class="brand" href="#home"><span class="logo"><span>J</span></span><b>Job Hunt Desk</b></a><p style="margin-top:12px;max-width:44ch">Every application, run and interview in Shreya’s job hunt, in one place. Claude adds new rows through the Import page after each run.</p></div>
               <div><h4>Track</h4><ul><li><a href="#applications">Applications</a></li><li><a href="#progress">Progress</a></li><li><a href="#todo">To do</a></li><li><a href="#skipped">Skipped</a></li></ul></div>
-              <div><h4>Prepare</h4><ul><li><a href="#interviews">Interviews</a></li><li><a href="#prep">Prep library</a></li><li><a href="#documents">Documents</a></li></ul></div>
+              <div><h4>Prepare</h4><ul><li><a href="#prep">Prep library</a></li><li><a href="#documents">Documents</a></li></ul></div>
               <div><h4>Manage</h4><ul><li><a href="#import">Import</a></li><li><a href="#settings">Settings</a></li></ul></div>
             </div>
             <div class="base"><span>Job Hunt Desk</span><span id="modeLabel"></span></div>
@@ -1184,6 +1189,8 @@ window.SEED.candidates = {
 
   function route() {
     const h = (location.hash || '').replace(/^#/, '');
+    if (h.startsWith('app-')) { const [id, tab] = h.slice(4).split('--'); return { view: 'app', id, tab: tab || 'overview' }; }
+    if (h === 'interviews') return { view: 'applications' };
     if (h.startsWith('job-')) { const [id, tab] = h.slice(4).split('--'); return { view: 'job', id, tab: tab || 'overview' }; }
     if (h === 'runs') return { view: 'progress' };
     return { view: NAV.some(n => n.id === h) ? h : 'home' };
@@ -1195,12 +1202,12 @@ window.SEED.candidates = {
     if (state.mode === 'live' && !state.user) { main.innerHTML = viewSignIn(); bindSignIn(); renderChrome({ view: 'none' }); return; }
     if (state.mode === 'live' && !state.member) { main.innerHTML = `<div class="empty card">${icon('lock')}<p style="margin-top:8px;font-weight:500;color:var(--fg)">${esc(state.user.email)} is not on the member list</p><p>Ask the owner to add this email in Settings, or in the members table in Supabase.</p><button class="btn text" data-act="signout" style="margin-top:12px">Sign out</button></div>`; $$('#main [data-act="signout"]').forEach(b => b.addEventListener('click', signOut)); renderChrome({ view: 'none' }); return; }
     const r = route();
-    const views = { home: viewHome, applications: viewApps, interviews: viewInterviews, job: viewJob, progress: viewProgress, todo: viewTodo, skipped: viewSkipped, prep: viewPrep, documents: viewDocuments, import: viewImport, settings: viewSettings };
+    const views = { home: viewHome, applications: viewApps, interviews: viewApps, job: viewJob, app: viewAppDetail, progress: viewProgress, todo: viewTodo, skipped: viewSkipped, prep: viewPrep, documents: viewDocuments, import: viewImport, settings: viewSettings };
     main.innerHTML = (state.mode === 'demo' ? `<div class="banner demo">${icon('science')}Preview with example data. Add your Supabase keys in config.js to use real data.</div>` : '') + (views[r.view] || viewHome)(r);
     document.body.classList.remove('signed-out'); renderChrome(r); bind(r);
   }
   function renderChrome(r) {
-    $$('[data-nav]').forEach(a => { const on = a.dataset.nav === (r.view === 'job' ? 'interviews' : r.view); a.classList.toggle('active', on); a.setAttribute('aria-current', on ? 'page' : 'false'); const ic = a.querySelector('.ms'); if (ic) ic.classList.toggle('fill', on); });
+    $$('[data-nav]').forEach(a => { const on = a.dataset.nav === (['job', 'app'].includes(r.view) ? 'applications' : r.view); a.classList.toggle('active', on); a.setAttribute('aria-current', on ? 'page' : 'false'); const ic = a.querySelector('.ms'); if (ic) ic.classList.toggle('fill', on); });
     $('#candSwitch').hidden = true; if (false) $('#candSwitch').innerHTML = Object.values(state.candidates).map(c => `<button role="tab" aria-selected="${c.id === state.cand}" class="cand ${c.id === state.cand ? 'on' : ''}" data-cand="${esc(c.id)}"><span class="cdot" style="background:${esc(c.color || '#0b57d0')}"></span>${esc(c.short)}</button>`).join('');
     $$('[data-cand]').forEach(b => b.addEventListener('click', async () => { if (b.dataset.cand === state.cand) return; state.cand = b.dataset.cand; writeLS('jhd:cand', state.cand); state.ui.sel = new Set(); if (!D().loaded) { $('#main').innerHTML = '<div class="empty">Loading...</div>'; await loadCand(state.cand); } render(); }));
     const d = D(); const st = stats();
@@ -1261,7 +1268,7 @@ window.SEED.candidates = {
       <div class="grid g-4" style="margin-bottom:24px">
         <a class="tonal-card stat linkcard" href="#applications"><span class="k">${icon('send')}Applied</span><span class="v">${st.applied}</span><span class="s">${st.week} in the last 7 days</span></a>
         <a class="tonal-card stat linkcard ${st.waiting ? 'attn' : ''}" href="${st.todo ? '#todo' : '#applications'}"><span class="k">${icon('front_hand')}Waiting on ${esc(who())}</span><span class="v">${st.waiting}</span><span class="s">${st.todo ? st.todo + ' from email: tests, forms, replies' : 'Steps only she can do'}</span></a>
-        <a class="tonal-card stat linkcard" href="#interviews"><span class="k">${icon('forum')}Interviews</span><span class="v">${st.interviews}</span><span class="s">${st.offers} offers · ${st.rejected} rejected</span></a>
+        <a class="tonal-card stat linkcard" href="#applications"><span class="k">${icon('forum')}Interviews</span><span class="v">${st.interviews}</span><span class="s">${st.offers} offers · ${st.rejected} rejected</span></a>
         <a class="tonal-card stat linkcard" href="#progress"><span class="k">${icon('today')}Today</span><span class="v">${st.today}<small class="of">/${DAILY_LIMIT}</small></span><span class="s">${st.queued ? st.queued + ' saved for the next run' : (last ? 'Last run ' + esc(fmtWhen(last.started)) : 'No runs yet')}</span></a>
       </div>
       <div class="split"><div>
@@ -1290,8 +1297,10 @@ window.SEED.candidates = {
     const plats = [...new Set(all.map(a => a.platform || 'Direct'))].sort();
     const cnt = (f) => list.filter(f).length;
     const sel = u.sel;
-    return `<div class="page-head"><div><h1>Applications</h1><p>Every application in ${esc(who())}’s name. Change a status on the row, or tick rows to approve several at once.</p></div>
-        <button class="btn outlined" data-act="csv">${icon('content_copy')}Copy as CSV</button></div>
+    const asCards = u.layout !== 'table';
+    return `<div class="page-head"><div><h1>Applications</h1><p>Every application in ${esc(who())}’s name. Open one to see the posting, the exact resume sent and interview prep.</p></div>
+        <div class="job-actions"><div class="seg" role="group" aria-label="Layout"><button class="${asCards ? 'on' : ''}" data-layout="cards" aria-pressed="${asCards}">${icon('grid_view')}Cards</button><button class="${asCards ? '' : 'on'}" data-layout="table" aria-pressed="${!asCards}">${icon('table_rows')}Table</button></div>
+        <button class="btn text" data-act="add">${icon('add')}Add</button><button class="btn text" data-act="csv">${icon('content_copy')}CSV</button></div></div>
       <div class="filters card">
         <div class="frow"><span class="flabel">${icon('date_range')}Date</span><div class="chips">${RANGES.map(([k, l]) => `<button class="filter-chip ${u.range === k ? 'on' : ''}" data-range="${k}">${u.range === k ? icon('check') : ''}${l}</button>`).join('')}</div>
           ${u.range === 'custom' ? `<div class="dates"><label for="dFrom">From</label><input type="date" id="dFrom" value="${esc(u.from)}"><label for="dTo">To</label><input type="date" id="dTo" value="${esc(u.to)}"></div>` : ''}</div>
@@ -1304,8 +1313,8 @@ window.SEED.candidates = {
       <div class="sumrow">
         <span><b>${list.length}</b> shown</span><span><b>${cnt(a => !NOT_APPLIED.includes(a.status))}</b> applied</span><span><b>${cnt(a => a.status === 'Queued')}</b> saved for next run</span><span><b>${cnt(a => WAITING.includes(a.status))}</b> waiting</span><span><b>${cnt(a => ['Shortlisted', 'Interview'].includes(a.status))}</b> interviews</span><span><b>${cnt(a => a.status === 'Offer')}</b> offers</span><span><b>${cnt(a => a.status === 'Rejected')}</b> rejected</span>
       </div>
-      ${sel.size ? `<div class="bulk">${icon('check_box')}<b>${sel.size}</b> selected<div class="spacer"></div><select class="select" id="bulkStatus" aria-label="Set status for selected">${STATUSES.map(s => `<option ${s === 'Submit now' ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select><button class="btn filled small" data-act="bulk">Set status</button><button class="btn text small" data-act="unsel">Clear</button></div>` : ''}
-      <div class="tablewrap card"><table class="apps">
+      ${asCards ? appCards(list) : ''}${!asCards && sel.size ? `<div class="bulk">${icon('check_box')}<b>${sel.size}</b> selected<div class="spacer"></div><select class="select" id="bulkStatus" aria-label="Set status for selected">${STATUSES.map(s => `<option ${s === 'Submit now' ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select><button class="btn filled small" data-act="bulk">Set status</button><button class="btn text small" data-act="unsel">Clear</button></div>` : ''}
+      ${asCards ? '' : `<div class="tablewrap card"><table class="apps">
         <thead><tr><th class="ck"><input type="checkbox" id="ckAll" aria-label="Select all shown" ${list.length && list.every(a => sel.has(a.id)) ? 'checked' : ''}></th><th>Date</th><th>Role</th><th>Platform</th><th>Documents</th><th>Status</th><th>Note</th><th></th></tr></thead>
         <tbody>${list.map(a => { const url = safeUrl(a.url); const linked = D().jobs.find(j => j.appId === a.id); return `<tr class="${WAITING.includes(a.status) ? 'wait' : a.status === 'Queued' ? 'queued' : ''}">
           <td class="ck"><input type="checkbox" data-sel="${esc(a.id)}" aria-label="Select ${esc(a.company)}" ${sel.has(a.id) ? 'checked' : ''}></td>
@@ -1315,7 +1324,49 @@ window.SEED.candidates = {
           <td class="res">${docLinks(a)}</td>
           <td><select class="stsel ${stCls(a.status)}" data-status="${esc(a.id)}" aria-label="Status for ${esc(a.company)}">${STATUSES.map(s => `<option ${s === a.status ? 'selected' : ''} value="${esc(s)}">${esc(s === 'Needs you' ? 'Needs ' + who() : s)}</option>`).join('')}${STATUSES.includes(a.status) ? '' : `<option selected>${esc(a.status)}</option>`}</select></td>
           <td class="note">${esc(a.note || '')}</td>
-          <td class="acts">${linked ? `<a class="btn text small" href="#job-${esc(linked.id)}--prep">Prep</a>` : `<button class="btn text small" data-prep="${esc(a.id)}" title="Create an interview prep page">${icon('school')}Prep</button>`}</td></tr>`; }).join('') || `<tr><td colspan="8">${emptyBox(all.length ? 'No applications match these filters' : 'No applications yet', all.length ? 'Try a wider date range or clear the filters.' : 'Claude adds rows through the Import page after each run.')}</td></tr>`}</tbody></table></div>`;
+          <td class="acts">${linked ? `<a class="btn text small" href="#job-${esc(linked.id)}--prep">Prep</a>` : `<button class="btn text small" data-prep="${esc(a.id)}" title="Create an interview prep page">${icon('school')}Prep</button>`}</td></tr>`; }).join('') || `<tr><td colspan="8">${emptyBox(all.length ? 'No applications match these filters' : 'No applications yet', all.length ? 'Try a wider date range or clear the filters.' : 'Claude adds rows through the Import page after each run.')}</td></tr>`}</tbody></table></div>`}`;
+  }
+  const jobFor = (a) => D().jobs.find(j => j.appId === a.id || j.id === a.id);
+  const scoreOf = (a) => { const m = String(a.note || '').match(/score\s*(\d{2,3})/i); return m ? Math.min(100, Number(m[1])) : 0; };
+  const jobPct = (j) => { const l = j.checklist && j.checklist.length ? j.checklist : DEFAULT_CHECKS; const c = prog(j.id).checks || {}; return Math.round(l.filter((_, i) => c[i]).length / l.length * 100); };
+  function appCards(list) {
+    const linkedJobs = new Set(); const q = state.ui.q;
+    const items = list.map(a => { const j = jobFor(a); if (j) linkedJobs.add(j.id); return { a, j }; });
+    const lone = state.ui.status === 'All' ? D().jobs.filter(j => !linkedJobs.has(j.id) && !D().apps.some(a => jobFor(a) === j) && (!q || [j.title, j.company].join(' ').toLowerCase().includes(q))).map(j => ({ j })) : [];
+    const all = [...lone, ...items];
+    if (!all.length) return emptyBox(D().apps.length ? 'No applications match these filters' : 'No applications yet', D().apps.length ? 'Try a wider date range or clear the filters.' : 'Claude adds them after each run.', true);
+    return `<div class="grid g-3">${all.map(({ a, j }) => {
+      const title = a ? a.role : j.title, co = a ? a.company : j.company, loc = (a && a.location) || (j && j.location) || '';
+      const href = j ? `#job-${esc(j.id)}` : `#app-${esc(a.id)}`; const st = a ? a.status : j.status;
+      const fit = (j && j.fit) || (a && scoreOf(a)); const p = j ? jobPct(j) : null;
+      return `<a class="job-card" href="${href}"><div class="job-top"><div style="min-width:0"><h3>${esc(title)}</h3><div class="co">${esc(co)}</div></div></div>
+        <div class="meta">${loc ? `<span>${icon('location_on')}${esc(loc)}</span>` : ''}${j && j.experience ? `<span>${icon('badge')}${esc(j.experience)}</span>` : ''}${a && a.platform ? `<span>${icon('public')}${esc(a.platform)}</span>` : ''}${a && a.date ? `<span>${icon('schedule')}${esc(fmtWhen(a.date))}</span>` : ''}</div>
+        ${p !== null ? `<div class="progress-row"><span>Prep</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>` : ''}
+        <div class="job-foot">${statusChip(st)}${fit ? `<span class="chip neutral">${icon('target')}${Number(fit)}% fit</span>` : ''}</div></a>`; }).join('')}</div>`;
+  }
+
+  /* ---- application detail (no prep page yet) ---- */
+  const APP_TABS = [['overview', 'Overview', 'info'], ['description', 'Job description', 'article'], ['documents', 'Resume and cover letter', 'description'], ['prep', 'Interview prep', 'school']];
+  function viewAppDetail(r) {
+    const a = D().apps.find(x => x.id === r.id);
+    if (!a) return emptyBox('This application is not in the list', 'Go back to Applications.', true);
+    const j = jobFor(a); if (j) { location.replace('#job-' + j.id); return ''; }
+    const tab = APP_TABS.some(t => t[0] === r.tab) ? r.tab : 'overview'; const url = safeUrl(a.url); const fit = scoreOf(a);
+    const L = (u, ic, t) => safeUrl(u) ? `<a class="btn tonal" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${icon(ic)}${t}</a>` : '';
+    const body = {
+      overview: `<div class="split"><div><section class="section"><h2>Notes from the application</h2><p class="prose">${esc(a.note || 'No notes for this one.')}</p></section></div><aside class="section">
+        ${fit ? `<div class="card fit"><div class="ring" style="--p:${fit}"><b>${fit}%</b></div><div><div class="eyebrow">Fit score</div><p style="font-size:14px;color:var(--fg-2);margin-top:4px">From the assessment done before applying.</p></div></div>` : ''}
+        <div class="card"><dl class="kv"><dt>Status</dt><dd>${statusChip(a.status)}</dd><dt>Applied</dt><dd>${esc(fmtWhen(a.date))}</dd><dt>Platform</dt><dd>${esc(a.platform || '-')}</dd><dt>Location</dt><dd>${esc(a.location || '-')}</dd><dt>Resume</dt><dd>${esc(a.resume || '-')}</dd></dl></div></aside></div>`,
+      description: `<div class="card section" style="gap:12px"><h2>Job description</h2><p style="color:var(--fg-2)">The full posting is on ${esc(a.platform || 'the job site')}. It opens in a new tab.</p><div>${url ? `<a class="btn filled" href="${esc(url)}" target="_blank" rel="noopener">${icon('open_in_new')}Open the job posting</a>` : '<span class="s">No link saved for this posting.</span>'}</div></div>`,
+      documents: `<div class="card section" style="gap:14px"><h2>Exactly what was sent</h2><p style="color:var(--fg-2)">${esc(a.resume || 'No file name recorded.')}</p><div class="chips">${L(a.resume_url, 'description', 'Open resume') + L(a.cover_url, 'mail', 'Open cover letter') + L(a.folder_url, 'folder_open', 'Open company folder') || '<span class="s">Not in Drive yet.</span>'}</div></div>`,
+      prep: `<div class="card section" style="gap:12px"><h2>Interview prep</h2><p style="color:var(--fg-2)">Create a prep page with likely questions, stories to tell, practice cards and a checklist. Do it as soon as the company replies.</p><div><button class="btn filled" data-prep="${esc(a.id)}">${icon('school')}Create prep page</button></div></div>`
+    }[tab];
+    return `<a class="btn text" href="#applications" style="margin-left:-12px;margin-bottom:12px">${icon('arrow_back')}All applications</a>
+      <div class="job-hero"><div class="t"><h1>${esc(a.role)}</h1><div class="co">${esc(a.company)}</div>
+        <div class="meta" style="margin-top:10px">${a.location ? `<span>${icon('location_on')}${esc(a.location)}</span>` : ''}${a.platform ? `<span>${icon('public')}${esc(a.platform)}</span>` : ''}${a.date ? `<span>${icon('schedule')}${esc(fmtWhen(a.date))}</span>` : ''}</div></div>
+        <div class="job-actions"><select class="stsel ${stCls(a.status)}" data-status="${esc(a.id)}" aria-label="Status" style="height:40px;border-radius:20px;padding:0 14px">${STATUSES.map(s => `<option ${s === a.status ? 'selected' : ''} value="${esc(s)}">${esc(s === 'Needs you' ? 'Needs ' + who() : s)}</option>`).join('')}${STATUSES.includes(a.status) ? '' : `<option selected>${esc(a.status)}</option>`}</select>
+          ${url ? `<a class="btn outlined" href="${esc(url)}" target="_blank" rel="noopener">${icon('open_in_new')}Posting</a>` : ''}</div></div>
+      <nav class="tabs" aria-label="Application sections">${APP_TABS.map(([id, l, ic]) => `<a href="#app-${esc(a.id)}--${id}" class="${id === tab ? 'active' : ''}">${icon(ic)}${l}</a>`).join('')}</nav>${body}`;
   }
 
   function viewInterviews() {
@@ -1347,7 +1398,7 @@ window.SEED.candidates = {
     if (!j) return emptyBox('This interview is not in the list', 'It may belong to the other person. Switch in the left panel or go back to Interviews.', true);
     const tab = TABS.some(t => t[0] === r.tab) ? r.tab : 'overview';
     const body = { overview: tOverview, description: tDesc, documents: tDocs, prep: tPrep, questions: tQs, practice: tPractice, checklist: tCheck, notes: tNotes }[tab](j);
-    return `<a class="btn text" href="#interviews" style="margin-left:-12px;margin-bottom:12px">${icon('arrow_back')}All interviews</a>
+    return `<a class="btn text" href="#applications" style="margin-left:-12px;margin-bottom:12px">${icon('arrow_back')}All applications</a>
       <div class="job-hero"><div class="t"><h1>${esc(j.title)}</h1><div class="co">${esc(j.company)}</div>
         <div class="meta" style="margin-top:10px">${j.location ? `<span>${icon('location_on')}${esc(j.location)}</span>` : ''}${j.mode ? `<span>${icon('apartment')}${esc(j.mode)}</span>` : ''}${j.experience ? `<span>${icon('badge')}${esc(j.experience)}</span>` : ''}${j.deadline ? `<span>${icon('event')}Deadline ${esc(fmtDay(j.deadline))}</span>` : ''}</div></div>
         <div class="job-actions"><select class="select" id="jobStatus" aria-label="Interview status">${PREP_STATUSES.map(s => `<option ${s === j.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
@@ -1636,6 +1687,7 @@ window.SEED.candidates = {
     if (r.view === 'applications') {
       main.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => { state.ui.range = b.dataset.range; render(); }));
       const df = $('#dFrom'), dt = $('#dTo'); if (df) df.addEventListener('change', () => { state.ui.from = df.value; render(); }); if (dt) dt.addEventListener('change', () => { state.ui.to = dt.value; render(); });
+      main.querySelectorAll('[data-layout]').forEach(b => b.addEventListener('click', () => { state.ui.layout = b.dataset.layout; try { localStorage.setItem('jhd:layout', b.dataset.layout); } catch (e) { } render(); }));
       $('#fStatus').addEventListener('change', e => { state.ui.status = e.target.value; render(); });
       $('#fPlat').addEventListener('change', e => { state.ui.platform = e.target.value; render(); });
       $('#fSort').addEventListener('change', e => { state.ui.sort = e.target.value; render(); });
@@ -1644,7 +1696,11 @@ window.SEED.candidates = {
       const all = $('#ckAll'); if (all) all.addEventListener('change', () => { filteredApps().forEach(a => all.checked ? state.ui.sel.add(a.id) : state.ui.sel.delete(a.id)); render(); });
       const bulk = main.querySelector('[data-act="bulk"]'); if (bulk) bulk.addEventListener('click', async () => { const s = $('#bulkStatus').value; const rows = D().apps.filter(a => state.ui.sel.has(a.id)); rows.forEach(a => { a.status = s; }); const res = await write('apps', rows.map(a => Object.assign({}, a, { candidate: state.cand, updated_at: new Date().toISOString() })), 'candidate,id'); toast(res.error ? 'Not saved: ' + res.error.message : rows.length + ' set to ' + s); state.ui.sel = new Set(); render(); });
       const un = main.querySelector('[data-act="unsel"]'); if (un) un.addEventListener('click', () => { state.ui.sel = new Set(); render(); });
-      main.querySelector('[data-act="csv"]').addEventListener('click', () => { const cols = ['date', 'company', 'role', 'location', 'platform', 'status', 'resume', 'url', 'note']; const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; copy([cols.join(','), ...filteredApps().map(a => cols.map(c => q(a[c])).join(','))].join('\n')); });
+      main.querySelector('[data-act="csv"]') && main.querySelector('[data-act="csv"]').addEventListener('click', () => { const cols = ['date', 'company', 'role', 'location', 'platform', 'status', 'resume', 'url', 'note']; const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; copy([cols.join(','), ...filteredApps().map(a => cols.map(c => q(a[c])).join(','))].join('\n')); });
+      main.querySelectorAll('[data-prep]').forEach(b => b.addEventListener('click', () => { const a = D().apps.find(x => x.id === b.dataset.prep); if (a) openJobDialog(null, a); }));
+    }
+    if (r.view === 'app') {
+      main.querySelectorAll('[data-status]').forEach(s => s.addEventListener('change', async () => { const a = D().apps.find(x => x.id === s.dataset.status); if (!a) return; a.status = s.value; await saveApp(a); toast('Status set to ' + s.value); render(); }));
       main.querySelectorAll('[data-prep]').forEach(b => b.addEventListener('click', () => { const a = D().apps.find(x => x.id === b.dataset.prep); if (a) openJobDialog(null, a); }));
     }
     if (r.view === 'todo') { const f = $('#todoForm'); if (f) f.addEventListener('submit', async (e) => { e.preventDefault(); const step = $('#todoText').value.trim(); if (!step) return; const x = { id: 'own-' + Date.now(), date: istStamp(), step, due: $('#todoDue').value || '', source: 'Added by ' + who(), status: 'Open', company: '', role: '', link: '', app_id: '', updated_at: new Date().toISOString() }; const res = await write('actions', [Object.assign({}, x, { candidate: state.cand })], 'candidate,id'); if (res.error) return toast('Not saved: ' + res.error.message); D().actions.unshift(x); toast('Added'); render(); }); }
