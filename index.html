@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <title>Job Hunt Desk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Applications, runs and interview prep for Pavan and Shreya.">
+<meta name="description" content="Shreya's applications, progress and interview prep.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap">
@@ -1106,7 +1106,7 @@ window.SEED.candidates = {
       ['Demo Edtech', 'Associate Product Manager', 'Naukri', 'Applied', 1, '20:45'], ['Example Retail GCC', 'Business Analyst', 'Company site (Workday)', 'Needs you', 1, '14:20'],
       ['Sample Health', 'Product Manager II', 'Lever', 'Interview', 4, '09:30'], ['Demo Logistics', 'Scrum Master', 'Indeed', 'Rejected', 12, '15:00']
     ];
-    return rows.map((r, i) => ({ id: 'example-' + i, date: t(r[4], r[5]), company: r[0], role: r[1], location: 'Bengaluru', platform: r[2], url: '', resume: (cand === 'shreya' ? 'Shreya_Jaiswal' : 'Pavan_Kumar_SG') + '_Resume_' + r[0].split(' ')[0] + '.pdf', status: r[3], note: 'Example row for the preview' }));
+    return rows.map((r, i) => ({ id: 'example-' + i, date: t(r[4], r[5]), company: r[0], role: r[1], location: 'Bengaluru', platform: r[2], url: '', resume: 'Shreya_Jaiswal' + '_Resume_' + r[0].split(' ')[0] + '.pdf', status: r[3], note: 'Example row for the preview' }));
   }
   function demoRuns() { return [0, 2, 4].map((h, i) => ({ id: 'example-run-' + i, started: istDate(0) + ' 0' + (8 - h) + ':50', chrome_ok: true, searches_done: 12, new_jobs_seen: 20 - h, applied: [5, 0, 3][i], needs_you: 1, skipped: 6, reason_if_zero: i === 1 ? 'Example: every new job was a senior title' : '' })); }
 
@@ -1516,7 +1516,7 @@ window.SEED.candidates = {
 
   function viewSettings() {
     const c = C(); const p = (c && c.profile) || {};
-    return `<div class="page-head"><div><h1>Settings</h1><p>Account, members, profiles and backup.</p></div></div>
+    return `<div class="page-head"><div><h1>Settings</h1><p>Account, profile and backup.</p></div></div>
       <div class="split"><div class="section">
         <div class="card section" style="gap:12px"><h2>Account</h2>${state.mode === 'live' ? `<div class="list-row" style="border:0">${icon('account_circle')}<div class="grow"><div class="t">${esc(state.user.email)}</div><div class="s">Signed in. The session stays on this browser until you sign out.</div></div><button class="btn outlined" data-act="signout">Sign out</button></div>` : `<p style="color:var(--fg-2)">Preview mode. Put your Supabase project URL and anon key in config.js and redeploy to sign in.</p>`}</div>
         <form class="card section" id="profileForm" style="gap:12px"><h2>${esc(who())}’s profile</h2>
@@ -1529,7 +1529,6 @@ window.SEED.candidates = {
             <div class="field"><label for="p-linkedin">LinkedIn</label><input id="p-linkedin" value="${esc(p.linkedin || '')}"></div>
             <div class="field full"><label for="p-targets">Targets</label><textarea id="p-targets" rows="3">${esc(p.targets || '')}</textarea></div>
           </div><div><button class="btn filled" type="submit" ${state.mode === 'live' ? '' : 'disabled'}>Save profile</button></div></form>
-        <div class="card section" style="gap:12px"><h2>Members</h2><p style="color:var(--fg-2)">Only these Google accounts can sign in and see the desk. Changes are made in Supabase.</p><div id="members">${state.mode === 'live' ? '<div class="empty" style="padding:12px">Loading...</div>' : '<p class="s">Available once Supabase is connected.</p>'}</div>
 </div>
       </div><aside class="section">
         <div class="card section" style="gap:10px"><h3>Backup</h3><p style="color:var(--fg-2);font-size:14px">Copy all of ${esc(who())}’s data as one JSON batch. Paste it on the Import page to restore.</p><button class="btn tonal" data-act="backup">${icon('content_copy')}Copy backup</button></div>
@@ -1659,8 +1658,6 @@ window.SEED.candidates = {
       const bk = main.querySelector('[data-act="backup"]'); if (bk) bk.addEventListener('click', () => { const d = D(); const c = C(); copy(JSON.stringify({ candidate: state.cand, profile: c.profile, stories: c.stories, apps: d.apps, runs: d.runs, skipped: d.skipped, companies: d.companies, jobs: d.jobs, progress: d.progress }, null, 2)); });
       const pf = $('#profileForm'); if (pf) pf.addEventListener('submit', async (e) => { e.preventDefault(); const c = C(); const profile = Object.assign({}, c.profile, { name: $('#p-name').value.trim(), headline: $('#p-headline').value.trim(), email: $('#p-email').value.trim(), phone: $('#p-phone').value.trim(), location: $('#p-location').value.trim(), linkedin: $('#p-linkedin').value.trim(), targets: $('#p-targets').value.trim() }); const res = await write('candidates', [{ id: state.cand, short: c.short, color: c.color, profile, stories: c.stories || {}, updated_at: new Date().toISOString() }], 'id'); if (!res.error) { c.profile = profile; toast('Profile saved'); } else toast('Not saved: ' + res.error.message); });
       if (state.mode === 'live') {
-        const loadMembers = async () => { const { data } = await sb.from('members').select('*').order('added_at'); $('#members').innerHTML = (data || []).map(m => `<div class="list-row">${icon('person')}<div class="grow"><div class="t">${esc(m.email)}</div><div class="s">${esc(m.name || '')}</div></div>${m.email.toLowerCase() === (state.user.email || '').toLowerCase() ? '<span class="chip neutral">You</span>' : ''}</div>`).join(''); $$('[data-rm]').forEach(b => b.addEventListener('click', async () => { await sb.from('members').delete().eq('email', b.dataset.rm); loadMembers(); })); };
-        loadMembers();
       }
     }
     if (r.view === 'job') {
